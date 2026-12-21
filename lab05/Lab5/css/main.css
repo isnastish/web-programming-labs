@@ -102,6 +102,37 @@
     --page-width: 60rem;            /* content column */
   }
 
+  /* --- Dark theme: the same tokens, new values; component rules unchanged - */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #1b1713;           /* warm near-black, like a reading lamp at night */
+      --color-surface: #26211b;
+      --color-text: #eee6d8;
+      --color-text-muted: #bcae9b;
+      --color-accent: #f0a47c;
+      --color-accent-hover: #f6c3a5;
+      --color-on-accent: #1b1713;
+      --color-border: #8e806f;
+      --color-focus: #8ab8ff;
+      --color-error: #ff8f84;
+      --color-success: #8fd19a;
+      --color-row: #2e2821;
+
+      --genre-classic-bg: #3d2f1c;
+      --genre-classic-text: #f2d3a2;
+      --genre-sci-fi-bg: #1e3247;
+      --genre-sci-fi-text: #b9d6f2;
+      --genre-fantasy-bg: #33284a;
+      --genre-fantasy-text: #d8c9f2;
+      --genre-poetry-bg: #46202f;
+      --genre-poetry-text: #f3c0d4;
+      --genre-programming-bg: #22381f;
+      --genre-programming-text: #bfe3b8;
+
+      --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.35);
+    }
+  }
+
   /* --- Document typography ---------------------------------------------- */
   body {
     background-color: var(--color-bg);
