@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог книг — Моя бібліотека | Євтушенко Олексій</title>
+  <meta name="description" content="Особиста бібліотека Олексія Євтушенка: каталог книг з жанром, роком видання, кількістю сторінок і позначкою «прочитано».">
+  <meta name="author" content="Євтушенко Олексій">
+  <!-- Styles are intentionally not connected in Lab 2; Lab 3 adds ./styles/main.css here -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <header class="site-header" id="top">
+    <p class="logo"><a href="#top">Моя бібліотека</a></p>
+    <p class="site-tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
+    <nav class="main-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#filters">Пошук і фільтри</a></li>
+        <li><a href="#about">Про проєкт</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+    <!-- Placeholder for the login modal (later labs) -->
+    <button type="button" class="login-button" id="login-button">Увійти</button>
+  </header>
+
+  <main id="main">
+    <h1>Каталог книг</h1>
+    <p class="intro">Книги, які я прочитав або збираюся прочитати: від класики й фантастики до книг про програмування.</p>
+
+    <section class="filters" id="filters" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Пошук і фільтри</h2>
+      <search>
+        <form class="filters-form" id="filters-form" method="get">
+          <p>
+            <label for="filter-query">Назва або автор</label>
+            <input type="search" id="filter-query" name="q" autocomplete="off">
+          </p>
+          <p>
+            <label for="filter-genre">Жанр</label>
+            <select id="filter-genre" name="genre">
+              <option value="">Усі жанри</option>
+              <option value="classic">Класика</option>
+              <option value="sci-fi">Фантастика</option>
+              <option value="fantasy">Фентезі</option>
+              <option value="poetry">Поезія</option>
+              <option value="programming">Програмування</option>
+            </select>
+          </p>
+          <fieldset>
+            <legend>Стан</legend>
+            <input type="radio" id="filter-status-all" name="status" value="all" checked>
+            <label for="filter-status-all">Усі</label>
+            <input type="radio" id="filter-status-read" name="status" value="read">
+            <label for="filter-status-read">Прочитані</label>
+            <input type="radio" id="filter-status-unread" name="status" value="unread">
+            <label for="filter-status-unread">Непрочитані</label>
+          </fieldset>
+          <p>
+            <label for="filter-sort">Сортувати</label>
+            <select id="filter-sort" name="sort">
+              <option value="title">за назвою</option>
+              <option value="year">за роком видання</option>
+              <option value="pages">за кількістю сторінок</option>
+            </select>
+          </p>
+          <p>
+            <button type="submit">Застосувати</button>
+            <button type="reset">Скинути</button>
+          </p>
+        </form>
+      </search>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Книги</h2>
+      <p class="catalog-count" id="catalog-count">У каталозі <data value="8">8</data> книг.</p>
+
+      <ul class="book-list" id="book-list">
+        <li>
+          <article class="book-card" id="book-1984" aria-labelledby="book-1984-title" data-genre="sci-fi" data-read="true">
+            <h3 class="book-title" id="book-1984-title">1984</h3>
+            <img class="book-cover" src="images/covers/1984-320.jpg"
+                 srcset="images/covers/1984-320.jpg 320w, images/covers/1984-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «1984» Джорджа Орвелла" title="«1984», Джордж Орвелл"
+                 fetchpriority="high">
+            <dl class="book-meta">
+              <dt>Автор</dt>
+              <dd class="book-author">Джордж Орвелл</dd>
+              <dt>Жанр</dt>
+              <dd class="book-genre">Фантастика</dd>
+              <dt>Рік видання</dt>
+              <dd class="book-year"><time datetime="1949">1949</time></dd>
+              <dt>Кількість сторінок</dt>
+              <dd class="book-pages"><data value="328">328</data></dd>
+              <dt>Стан</dt>
+              <dd class="book-status">Прочитано</dd>
+            </dl>
+            <p class="book-description">Антиутопія про державу, яка стежить за кожним кроком громадян і переписує минуле. Звідси вирази «Старший брат» і «новомова».</p>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-dune" aria-labelledby="book-dune-title" data-genre="sci-fi" data-read="true">
+            <h3 class="book-title" id="book-dune-title">Дюна</h3>
+            <img class="book-cover" src="images/covers/dune-320.jpg"
+                 srcset="images/covers/dune-320.jpg 320w, images/covers/dune-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Дюна» Френка Герберта" title="«Дюна», Френк Герберт"
+                 loading="lazy">
+            <dl class="book-meta">
+              <dt>Автор</dt>
+              <dd class="book-author">Френк Герберт</dd>
+              <dt>Жанр</dt>
+              <dd class="book-genre">Фантастика</dd>
+              <dt>Рік видання</dt>
+              <dd class="book-year"><time datetime="1965">1965</time></dd>
+              <dt>Кількість сторінок</dt>
+              <dd class="book-pages"><data value="412">412</data></dd>
+              <dt>Стан</dt>
+              <dd class="book-status">Прочитано</dd>
+            </dl>
+            <p class="book-description">Пустельна планета Арракіс, єдине джерело найціннішої речовини у Всесвіті, і боротьба знатних родів за владу над нею.</p>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-hobbit" aria-labelledby="book-hobbit-title" data-genre="fantasy" data-read="true">
+            <h3 class="book-title" id="book-hobbit-title">Гобіт, або Туди і звідти</h3>
+            <img class="book-cover" src="images/covers/hobbit-320.jpg"
+                 srcset="images/covers/hobbit-320.jpg 320w, images/covers/hobbit-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Гобіт, або Туди і звідти» Дж. Р. Р. Толкіна" title="«Гобіт, або Туди і звідти», Дж. Р. Р. Толкін"
+                 loading="lazy">
+            <dl class="book-meta">
+              <dt>Автор</dt>
+              <dd class="book-author">Дж. Р. Р. Толкін</dd>
+              <dt>Жанр</dt>
+              <dd class="book-genre">Фентезі</dd>
+              <dt>Рік видання</dt>
+              <dd class="book-year"><time datetime="1937">1937</time></dd>
+              <dt>Кількість сторінок</dt>
+              <dd class="book-pages"><data value="310">310</data></dd>
+              <dt>Стан</dt>
+              <dd class="book-status">Прочитано</dd>
+            </dl>
+            <p class="book-description">Більбо Беґінс неохоче вирушає з гномами по скарб, який охороняє дракон Смауг. Передісторія «Володаря перснів».</p>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-harry-potter" aria-labelledby="book-harry-potter-title" data-genre="fantasy" data-read="true">
+            <h3 class="book-title" id="book-harry-potter-title">Гаррі Поттер і філософський камінь</h3>
+            <img class="book-cover" src="images/covers/harry-potter-320.jpg"
+                 srcset="images/covers/harry-potter-320.jpg 320w, images/covers/harry-potter-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Гаррі Поттер і філософський камінь» Дж. К. Роулінг" title="«Гаррі Поттер і філософський камінь», Дж. К. Роулінг"
+                 loading="lazy">
+            <dl class="book-meta">
+              <dt>Автор</dt>
+              <dd class="book-author">Дж. К. Роулінг</dd>
+              <dt>Жанр</dt>
+              <dd class="book-genre">Фентезі</dd>
+              <dt>Рік видання</dt>
+              <dd class="book-year"><time datetime="1997">1997</time></dd>
+              <dt>Кількість сторінок</dt>
+              <dd class="book-pages"><data value="223">223</data></dd>
+              <dt>Стан</dt>
+              <dd class="book-status">Прочитано</dd>
+            </dl>
+            <p class="book-description">Одинадцятирічний хлопчик дізнається, що він чарівник, і вперше їде до школи магії Гоґвортс.</p>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-great-gatsby" aria-labelledby="book-great-gatsby-title" data-genre="classic" data-read="false">
+            <h3 class="book-title" id="book-great-gatsby-title">Великий Гетсбі</h3>
+            <img class="book-cover" src="images/covers/great-gatsby-320.jpg"
+                 srcset="images/covers/great-gatsby-320.jpg 320w, images/covers/great-gatsby-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Великий Гетсбі» Ф. Скотта Фіцджеральда" title="«Великий Гетсбі», Ф. Скотт Фіцджеральд"
+                 loading="lazy">
+            <dl class="book-meta">
+              <dt>Автор</dt>
+              <dd class="book-author">Ф. Скотт Фіцджеральд</dd>
+              <dt>Жанр</dt>
+              <dd class="book-genre">Класика</dd>
+              <dt>Рік видання</dt>
+              <dd class="book-year"><time datetime="1925">1925</time></dd>
+              <dt>Кількість сторінок</dt>
+              <dd class="book-pages"><data value="218">218</data></dd>
+              <dt>Стан</dt>
+              <dd class="book-status">Не прочитано</dd>
+            </dl>
+            <p class="book-description">Нью-Йорк 1920-х: таємничий мільйонер Джей Гетсбі влаштовує розкішні вечірки, щоб повернути жінку зі свого минулого.</p>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-kobzar" aria-labelledby="book-kobzar-title" data-genre="poetry" data-read="false">
+            <h3 class="book-title" id="book-kobzar-title">Кобзар</h3>
+            <img class="book-cover" src="images/covers/kobzar-320.jpg"
+                 srcset="images/covers/kobzar-320.jpg 320w, images/covers/kobzar-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Кобзар» Тараса Шевченка" title="«Кобзар», Тарас Шевченко"
+                 loading="lazy">
+            <dl class="book-meta">
+              <dt>Автор</dt>
+              <dd class="book-author">Тарас Шевченко</dd>
+              <dt>Жанр</dt>
+              <dd class="book-genre">Поезія</dd>
+              <dt>Рік видання</dt>
+              <dd class="book-year"><time datetime="1840">1840</time></dd>
+              <dt>Кількість сторінок</dt>
+              <dd class="book-pages"><data value="114">114</data></dd>
+              <dt>Стан</dt>
+              <dd class="book-status">Не прочитано</dd>
+            </dl>
+            <p class="book-description">Перша збірка поезій Шевченка, вісім творів. Згодом назва «Кобзар» перейшла на всі збірки його віршів.</p>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-clean-code" aria-labelledby="book-clean-code-title" data-genre="programming" data-read="true">
+            <h3 class="book-title" id="book-clean-code-title">Чистий код</h3>
+            <img class="book-cover" src="images/covers/clean-code-320.jpg"
+                 srcset="images/covers/clean-code-320.jpg 320w, images/covers/clean-code-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Чистий код» Роберта Мартіна" title="«Чистий код», Роберт Мартін"
+                 loading="lazy">
+            <dl class="book-meta">
+              <dt>Автор</dt>
+              <dd class="book-author">Роберт Мартін</dd>
+              <dt>Жанр</dt>
+              <dd class="book-genre">Програмування</dd>
+              <dt>Рік видання</dt>
+              <dd class="book-year"><time datetime="2008">2008</time></dd>
+              <dt>Кількість сторінок</dt>
+              <dd class="book-pages"><data value="464">464</data></dd>
+              <dt>Стан</dt>
+              <dd class="book-status">Прочитано</dd>
+            </dl>
+            <p class="book-description">Як називати змінні, ділити код на короткі функції та писати так, щоб код було легко читати й змінювати іншим.</p>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-pragmatic-programmer" aria-labelledby="book-pragmatic-programmer-title" data-genre="programming" data-read="false">
+            <h3 class="book-title" id="book-pragmatic-programmer-title">Прагматичний програміст</h3>
+            <img class="book-cover" src="images/covers/pragmatic-programmer-320.jpg"
+                 srcset="images/covers/pragmatic-programmer-320.jpg 320w, images/covers/pragmatic-programmer-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Прагматичний програміст» Ендрю Ганта і Девіда Томаса" title="«Прагматичний програміст», Ендрю Гант і Девід Томас"
+                 loading="lazy">
+            <dl class="book-meta">
+              <dt>Автор</dt>
+              <dd class="book-author">Ендрю Гант, Девід Томас</dd>
+              <dt>Жанр</dt>
+              <dd class="book-genre">Програмування</dd>
+              <dt>Рік видання</dt>
+              <dd class="book-year"><time datetime="1999">1999</time></dd>
+              <dt>Кількість сторінок</dt>
+              <dd class="book-pages"><data value="352">352</data></dd>
+              <dt>Стан</dt>
+              <dd class="book-status">Не прочитано</dd>
+            </dl>
+            <p class="book-description">Поради про ремесло розробника: відповідальність за код, принцип DRY, автоматизація рутини та постійне навчання.</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <article class="about" id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">Про проєкт</h2>
+      <img class="about-photo" src="images/avatar.png" width="120" height="120"
+           alt="Ініціали ОЄ на бірюзовому тлі" title="Аватар автора: Олексій Євтушенко"
+           loading="lazy">
+      <p>Мене звати Олексій Євтушенко, я студент групи ІНЗ-41с Сумського державного університету. У 21 рік я переїхав до Швеції.</p>
+      <h3>Навіщо цей каталог</h3>
+      <p>Каталог книг — мій проєкт на весь семестр дисципліни «Клієнтські технології вебпрограмування». У кожній наступній лабораторній роботі він стає функціональнішим.</p>
+      <h3>Що буде далі</h3>
+      <ul>
+        <li>стилі й адаптивна сітка карток;</li>
+        <li>фільтрація, пошук і сортування на JavaScript;</li>
+        <li>завантаження книг із REST API;</li>
+        <li>вхід і модальні вікна.</li>
+      </ul>
+    </article>
+  </main>
+
+  <aside class="sidebar" aria-labelledby="quote-heading">
+    <h2 id="quote-heading">Цитата</h2>
+    <figure>
+      <blockquote>
+        <p>Хто багато читає, той багато знає.</p>
+      </blockquote>
+      <figcaption>Українське прислів'я</figcaption>
+    </figure>
+  </aside>
+
+  <footer class="site-footer" id="contacts">
+    <h2>Контакти</h2>
+    <address>
+      Автор: Олексій Євтушенко, група ІНЗ-41с.<br>
+      GitHub: <a href="https://github.com/isnastish">github.com/isnastish</a>
+    </address>
+    <p><small>© <time datetime="2026">2026</time> Олексій Євтушенко. Лабораторна робота № 2.</small></p>
+  </footer>
+</body>
+</html>
