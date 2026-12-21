@@ -456,10 +456,6 @@
     list-style: none;
   }
 
-  .catalog__list > li + li {
-    margin-block-start: var(--space-l);
-  }
-
   /* --- Genre colours: each genre sets the badge tokens for its block ------- */
   [data-genre="classic"] {
     --badge-bg: var(--genre-classic-bg);
@@ -488,7 +484,6 @@
 
   /* --- Book card -------------------------------------------------------------- */
   .book-card {
-    max-inline-size: 40rem;
     padding: var(--space-l);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-l);
@@ -497,7 +492,7 @@
   }
 
   .book-card__title {
-    margin-block: 0 var(--space-m);
+    margin: 0;
     font-size: 1.375rem;
   }
 
@@ -513,37 +508,34 @@
 
   .book-card__cover {
     inline-size: 10rem;
-    margin-block-end: var(--space-m);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
     box-shadow: var(--shadow-card);
   }
 
-  /* Each term and value sit on one line: a line break is inserted before every
-     term except the first */
-  .book-card__meta {
-    line-height: 2;
+  .book-card__author {
+    margin: 0;
+    color: var(--color-text-muted);
   }
 
-  .book-card__meta dt {
-    display: inline;
+  /* Footer lists: the term is a small muted label, the value has no indent */
+  .book-card__footer dl {
+    margin: 0;
+  }
+
+  .book-card__footer dd {
+    margin: 0;
+  }
+
+  .book-card__stats dt {
     color: var(--color-text-muted);
     font-size: var(--font-size-s);
     font-weight: 400;
   }
 
-  .book-card__meta dt::after {
-    content: ":";
-  }
-
-  .book-card__meta dd {
-    display: inline;
-    margin-inline-start: 0.4em;
-  }
-
-  .book-card__meta dd + dt::before {
-    content: "\A";
-    white-space: pre;
+  .book-card__stats {
+    padding-block-start: var(--space-s);
+    border-block-start: 1px dashed var(--color-border);
   }
 
   .book-card__genre {
@@ -949,6 +941,12 @@
    ========================================================================== */
 
 @layer components {
+  /* In flex lists gap sets the spacing, so the base "li + li" margin is reset;
+     otherwise every item but the first would sit lower in a row */
+  :is(.site-nav, .breadcrumbs, .site-footer__nav, .page-toc, .catalog__list) li {
+    margin-block-start: 0;
+  }
+
   /* --- Site header: brand, navigation, search pushed to the end, login ---- */
   .site-header {
     display: flex;
@@ -1132,6 +1130,71 @@
     outline-offset: 2px;
   }
 
+  /* --- Card list: rows that wrap (replaced by a Grid in lab 7) ------------ */
+  .catalog__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l);
+  }
+
+  /* Preferred width 18rem: as many cards as fit stand in a row, the rest wrap,
+     and the cards of a row share the leftover space equally. The item is a
+     flex container too, so the card inside stretches to the row height. */
+  .catalog__list > li {
+    display: flex;
+    flex: 1 1 18rem;
+    min-inline-size: 0;
+  }
+
+  /* --- Book card: a column whose footer is pushed to the bottom ----------- */
+  .book-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-s);
+    min-inline-size: 0;
+  }
+
+  /* A long title wraps inside the card instead of widening it */
+  .book-card__title {
+    overflow-wrap: anywhere;
+  }
+
+  .book-card__cover {
+    align-self: center;
+  }
+
+  /* The auto margin takes all free height of the card above the footer */
+  .book-card__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    margin-block-start: auto;
+  }
+
+  /* Genre badge and read status in one row, centred on the cross axis */
+  .book-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-s);
+  }
+
+  /* Pages at the start, year at the end; labels and numbers on one baseline */
+  .book-card__stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-m);
+  }
+
+  .book-card__stats > div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+  }
+
   /* --- Form buttons: main and secondary action side by side, wrap if narrow */
   .form__actions {
     display: flex;
@@ -1142,9 +1205,20 @@
 
 /* ==========================================================================
    Layer: utilities
-   Single-purpose helpers that must win over components. Empty for now:
-   none of the pages needs one yet.
+   Single-purpose helpers that must win over components.
    ========================================================================== */
 
 @layer utilities {
+  /* Hidden on screen, still read by screen readers (card labels "Жанр", "Стан") */
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
 }
