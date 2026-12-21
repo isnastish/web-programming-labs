@@ -10,5 +10,6 @@
 | 3 | Таблиці, списки, медіа та навігація в HTML5 | [lab03/Lab3](lab03/Lab3/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab03/Lab3/) |
 | 4 | Вебформи та елементи керування | [lab04/Lab4](lab04/Lab4/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab04/Lab4/) |
 | 5 | Розробка стилів відображення CSS | [lab05/Lab5](lab05/Lab5/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab05/Lab5/) |
+| 6 | Компонування елементів інтерфейсу засобами Flexbox | [lab06/Lab6](lab06/Lab6/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab06/Lab6/) |
 
 Лабораторна робота № 1 виконана в окремому репозиторії `web_programming`, усі наступні — тут, кожна у своїй папці `labNN/LabN/`.
