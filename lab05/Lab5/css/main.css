@@ -806,3 +806,138 @@
     font-style: normal;
   }
 }
+
+/* ==========================================================================
+   Layer: components (continued) — forms
+   Admin add/edit forms, the visitor review form and the catalog filters.
+   ========================================================================== */
+
+@layer components {
+  .form {
+    max-inline-size: 36rem;
+    padding: var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* --- Field row: label above the control --------------------------------- */
+  .form__field {
+    margin-block: 0 var(--space-m);
+  }
+
+  /* A field followed by its hint keeps them close together */
+  .form__field:has(+ .form__hint) {
+    margin-block-end: var(--space-xs);
+  }
+
+  .form__field > label {
+    display: block;
+    margin-block-end: var(--space-xs);
+    font-weight: 600;
+  }
+
+  /* Text-like controls: same width, visible border (3:1 against the panel) */
+  .form__field > :is(input, select, textarea) {
+    display: block;
+    inline-size: 100%;
+    padding: 0.5em 0.75em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .form__field > textarea {
+    resize: vertical;
+  }
+
+  .form__field > :is(input, select, textarea):hover {
+    border-color: var(--color-text);
+  }
+
+  /* Hint linked with aria-describedby: muted and smaller */
+  .form__hint {
+    margin-block: 0 var(--space-m);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  /* --- Groups ---------------------------------------------------------------- */
+  .form__group {
+    margin: 0 0 var(--space-l);
+    padding: var(--space-s) var(--space-l) var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+  }
+
+  .form__legend {
+    padding-inline: var(--space-xs);
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  /* Radio buttons in one group sit on one line with a gap */
+  .form__group--options label {
+    display: inline-block;
+    margin-inline-end: var(--space-m);
+    padding-block: var(--space-xs);
+  }
+
+  .form__group--options input + label {
+    margin-inline-start: 0.3em;
+  }
+
+  .form__check {
+    margin-block: 0 var(--space-s);
+  }
+
+  /* Checkboxes and radios take the accent colour */
+  .form :is([type="checkbox"], [type="radio"]) {
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    margin: 0 0.4em 0 0;
+    accent-color: var(--color-accent);
+    vertical-align: -0.15em;
+  }
+
+  .form__actions {
+    margin-block: var(--space-l) 0;
+  }
+
+  /* --- Invalid value after the user has interacted with the field -----------
+     Border colour changes AND gets thicker (inset shadow), and the label gets a
+     warning sign, so the error is not shown by colour alone. */
+  .form__field > :user-invalid {
+    border-color: var(--color-error);
+    box-shadow: inset 0 0 0 1px var(--color-error);
+  }
+
+  .form__field:has(> :user-invalid) > label::before,
+  .form__check:has(:user-invalid) label::before,
+  .form__group--options:has(:user-invalid) > .form__legend::before {
+    content: "⚠ ";
+    color: var(--color-error);
+  }
+
+  .form__field:has(> :user-invalid) + .form__hint {
+    color: var(--color-error);
+  }
+
+  /* --- Catalog filters: a lighter panel ------------------------------------- */
+  .form--filters {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Layer: utilities
+   Single-purpose helpers that must win over components. Empty for now:
+   none of the pages needs one yet.
+   ========================================================================== */
+
+@layer utilities {
+}
