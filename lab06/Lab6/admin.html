@@ -43,86 +43,129 @@
 
     <section id="books" aria-labelledby="books-heading">
       <h2 id="books-heading">Книги в каталозі</h2>
-      <p>На цьому етапі кожне посилання «Редагувати» відкриває форму, заповнену даними книги «1984».</p>
-      <table class="data-table">
-        <caption>Книги каталогу: жанр, рік, кількість сторінок і стан</caption>
-        <thead>
-          <tr>
-            <th scope="col">Назва</th>
-            <th scope="col">Жанр</th>
-            <th class="data-table__num" scope="col">Рік</th>
-            <th class="data-table__num" scope="col">Сторінок</th>
-            <th scope="col">Стан</th>
-            <th scope="col">Дії</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">1984</th>
-            <td>Фантастика</td>
-            <td class="data-table__num"><data value="1949">1949</data></td>
-            <td class="data-table__num"><data value="314">314</data></td>
-            <td>Прочитано</td>
-            <td><a href="admin-edit.html?id=1984">Редагувати «1984»</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Дюна</th>
-            <td>Фантастика</td>
-            <td class="data-table__num"><data value="1965">1965</data></td>
-            <td class="data-table__num"><data value="412">412</data></td>
-            <td>Прочитано</td>
-            <td><a href="admin-edit.html?id=dune">Редагувати «Дюна»</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Гобіт, або Туди і звідти</th>
-            <td>Фентезі</td>
-            <td class="data-table__num"><data value="1937">1937</data></td>
-            <td class="data-table__num"><data value="310">310</data></td>
-            <td>Прочитано</td>
-            <td><a href="admin-edit.html?id=hobbit">Редагувати «Гобіт, або Туди і звідти»</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Гаррі Поттер і філософський камінь</th>
-            <td>Фентезі</td>
-            <td class="data-table__num"><data value="1997">1997</data></td>
-            <td class="data-table__num"><data value="223">223</data></td>
-            <td>Прочитано</td>
-            <td><a href="admin-edit.html?id=harry-potter">Редагувати «Гаррі Поттер і філософський камінь»</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Великий Гетсбі</th>
-            <td>Класика</td>
-            <td class="data-table__num"><data value="1925">1925</data></td>
-            <td class="data-table__num"><data value="218">218</data></td>
-            <td>Не прочитано</td>
-            <td><a href="admin-edit.html?id=great-gatsby">Редагувати «Великий Гетсбі»</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Кобзар</th>
-            <td>Поезія</td>
-            <td class="data-table__num"><data value="1840">1840</data></td>
-            <td class="data-table__num"><data value="114">114</data></td>
-            <td>Не прочитано</td>
-            <td><a href="admin-edit.html?id=kobzar">Редагувати «Кобзар»</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Чистий код</th>
-            <td>Програмування</td>
-            <td class="data-table__num"><data value="2008">2008</data></td>
-            <td class="data-table__num"><data value="464">464</data></td>
-            <td>Прочитано</td>
-            <td><a href="admin-edit.html?id=clean-code">Редагувати «Чистий код»</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Прагматичний програміст</th>
-            <td>Програмування</td>
-            <td class="data-table__num"><data value="1999">1999</data></td>
-            <td class="data-table__num"><data value="352">352</data></td>
-            <td>Не прочитано</td>
-            <td><a href="admin-edit.html?id=pragmatic-programmer">Редагувати «Прагматичний програміст»</a></td>
-          </tr>
-        </tbody>
-      </table>
+      <p>На цьому етапі посилання «Відкрити» ведуть на сторінку книги «1984», а «Редагувати» — на форму, заповнену її даними.</p>
+      <!-- A wide table scrolls inside this box, not the whole page -->
+      <div class="table-scroll" role="region" aria-labelledby="books-table-caption" tabindex="0">
+        <table class="data-table">
+          <caption id="books-table-caption">Книги каталогу: жанр, рік, кількість сторінок і стан</caption>
+          <thead>
+            <tr>
+              <th scope="col">Назва</th>
+              <th scope="col">Жанр</th>
+              <th class="data-table__num" scope="col">Рік</th>
+              <th class="data-table__num" scope="col">Сторінок</th>
+              <th scope="col">Стан</th>
+              <th scope="col">Дії</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1984</th>
+              <td>Фантастика</td>
+              <td class="data-table__num"><data value="1949">1949</data></td>
+              <td class="data-table__num"><data value="314">314</data></td>
+              <td>Прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=1984">Відкрити<span class="visually-hidden"> «1984»</span></a>
+                  <a href="admin-edit.html?id=1984">Редагувати<span class="visually-hidden"> «1984»</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Дюна</th>
+              <td>Фантастика</td>
+              <td class="data-table__num"><data value="1965">1965</data></td>
+              <td class="data-table__num"><data value="412">412</data></td>
+              <td>Прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=dune">Відкрити<span class="visually-hidden"> «Дюна»</span></a>
+                  <a href="admin-edit.html?id=dune">Редагувати<span class="visually-hidden"> «Дюна»</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Гобіт, або Туди і звідти</th>
+              <td>Фентезі</td>
+              <td class="data-table__num"><data value="1937">1937</data></td>
+              <td class="data-table__num"><data value="310">310</data></td>
+              <td>Прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=hobbit">Відкрити<span class="visually-hidden"> «Гобіт, або Туди і звідти»</span></a>
+                  <a href="admin-edit.html?id=hobbit">Редагувати<span class="visually-hidden"> «Гобіт, або Туди і звідти»</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Гаррі Поттер і філософський камінь</th>
+              <td>Фентезі</td>
+              <td class="data-table__num"><data value="1997">1997</data></td>
+              <td class="data-table__num"><data value="223">223</data></td>
+              <td>Прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=harry-potter">Відкрити<span class="visually-hidden"> «Гаррі Поттер і філософський камінь»</span></a>
+                  <a href="admin-edit.html?id=harry-potter">Редагувати<span class="visually-hidden"> «Гаррі Поттер і філософський камінь»</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Великий Гетсбі</th>
+              <td>Класика</td>
+              <td class="data-table__num"><data value="1925">1925</data></td>
+              <td class="data-table__num"><data value="218">218</data></td>
+              <td>Не прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=great-gatsby">Відкрити<span class="visually-hidden"> «Великий Гетсбі»</span></a>
+                  <a href="admin-edit.html?id=great-gatsby">Редагувати<span class="visually-hidden"> «Великий Гетсбі»</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Кобзар</th>
+              <td>Поезія</td>
+              <td class="data-table__num"><data value="1840">1840</data></td>
+              <td class="data-table__num"><data value="114">114</data></td>
+              <td>Не прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=kobzar">Відкрити<span class="visually-hidden"> «Кобзар»</span></a>
+                  <a href="admin-edit.html?id=kobzar">Редагувати<span class="visually-hidden"> «Кобзар»</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Чистий код</th>
+              <td>Програмування</td>
+              <td class="data-table__num"><data value="2008">2008</data></td>
+              <td class="data-table__num"><data value="464">464</data></td>
+              <td>Прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=clean-code">Відкрити<span class="visually-hidden"> «Чистий код»</span></a>
+                  <a href="admin-edit.html?id=clean-code">Редагувати<span class="visually-hidden"> «Чистий код»</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Прагматичний програміст</th>
+              <td>Програмування</td>
+              <td class="data-table__num"><data value="1999">1999</data></td>
+              <td class="data-table__num"><data value="352">352</data></td>
+              <td>Не прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=pragmatic-programmer">Відкрити<span class="visually-hidden"> «Прагматичний програміст»</span></a>
+                  <a href="admin-edit.html?id=pragmatic-programmer">Редагувати<span class="visually-hidden"> «Прагматичний програміст»</span></a>
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="add-book" aria-labelledby="add-book-heading">

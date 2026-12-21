@@ -115,49 +115,52 @@
 
       <section id="editions" aria-labelledby="editions-heading">
         <h2 id="editions-heading">Видання книги</h2>
-        <table class="data-table">
-          <caption>Видання роману «1984»: рік, кількість сторінок і мова</caption>
-          <thead>
-            <tr>
-              <th scope="col">Видання</th>
-              <th class="data-table__num" scope="col">Рік</th>
-              <th class="data-table__num" scope="col">Кількість сторінок</th>
-              <th scope="col">Мова</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Secker &amp; Warburg, Лондон (перше видання)</th>
-              <td class="data-table__num"><time datetime="1949">1949</time></td>
-              <td class="data-table__num"><data value="314">314</data></td>
-              <td>англійська</td>
-            </tr>
-            <tr>
-              <th scope="row">Harcourt, Brace and Company, Нью-Йорк (перше американське видання)</th>
-              <td class="data-table__num"><time datetime="1949">1949</time></td>
-              <td class="data-table__num"><data value="314">314</data></td>
-              <td>англійська</td>
-            </tr>
-            <tr>
-              <th scope="row">Penguin Books, Гармондсворт</th>
-              <td class="data-table__num"><time datetime="1961">1961</time></td>
-              <td class="data-table__num"><data value="250">250</data></td>
-              <td>англійська</td>
-            </tr>
-            <tr>
-              <th scope="row">Видавництво Жупанського, Київ</th>
-              <td class="data-table__num"><time datetime="2015">2015</time></td>
-              <td class="data-table__num"><data value="312">312</data></td>
-              <td>українська</td>
-            </tr>
-            <tr>
-              <th scope="row">Видавництво Жупанського, Київ (переклад Віктора Шовкуна)</th>
-              <td class="data-table__num"><time datetime="2021">2021</time></td>
-              <td class="data-table__num"><data value="320">320</data></td>
-              <td>українська</td>
-            </tr>
-          </tbody>
-        </table>
+  <!-- A wide table scrolls inside this box, not the whole page -->
+  <div class="table-scroll" role="region" aria-labelledby="editions-table-caption" tabindex="0">
+          <table class="data-table">
+            <caption id="editions-table-caption">Видання роману «1984»: рік, кількість сторінок і мова</caption>
+            <thead>
+              <tr>
+                <th scope="col">Видання</th>
+                <th class="data-table__num" scope="col">Рік</th>
+                <th class="data-table__num" scope="col">Кількість сторінок</th>
+                <th scope="col">Мова</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Secker &amp; Warburg, Лондон (перше видання)</th>
+                <td class="data-table__num"><time datetime="1949">1949</time></td>
+                <td class="data-table__num"><data value="314">314</data></td>
+                <td>англійська</td>
+              </tr>
+              <tr>
+                <th scope="row">Harcourt, Brace and Company, Нью-Йорк (перше американське видання)</th>
+                <td class="data-table__num"><time datetime="1949">1949</time></td>
+                <td class="data-table__num"><data value="314">314</data></td>
+                <td>англійська</td>
+              </tr>
+              <tr>
+                <th scope="row">Penguin Books, Гармондсворт</th>
+                <td class="data-table__num"><time datetime="1961">1961</time></td>
+                <td class="data-table__num"><data value="250">250</data></td>
+                <td>англійська</td>
+              </tr>
+              <tr>
+                <th scope="row">Видавництво Жупанського, Київ</th>
+                <td class="data-table__num"><time datetime="2015">2015</time></td>
+                <td class="data-table__num"><data value="312">312</data></td>
+                <td>українська</td>
+              </tr>
+              <tr>
+                <th scope="row">Видавництво Жупанського, Київ (переклад Віктора Шовкуна)</th>
+                <td class="data-table__num"><time datetime="2021">2021</time></td>
+                <td class="data-table__num"><data value="320">320</data></td>
+                <td>українська</td>
+              </tr>
+            </tbody>
+          </table>
+  </div>
         <p class="book-details__source"><small>Джерело даних: каталог <a href="https://openlibrary.org/works/OL1168083W">Open Library</a>, записи видань станом на <time datetime="2026-12-21">21.12.2026</time>.</small></p>
       </section>
     </article>
