@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1984, Джордж Орвелл – Моя бібліотека</title>
+  <meta name="description" content="Роман Джорджа Орвелла «1984»: опис, характеристики та порівняння видань за роком, кількістю сторінок і мовою.">
+  <meta name="author" content="Євтушенко Олексій">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- Shared header: identical on every page except aria-current -->
+  <header class="site-header">
+    <p class="site-header__logo"><a href="index.html">Моя бібліотека</a></p>
+    <p class="site-header__tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul>
+        <!-- A book page belongs to the catalog section, so the link is marked as the current section -->
+        <li><a href="index.html" aria-current="true">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+    <!-- Placeholder for the login modal (later labs) -->
+    <button type="button" class="button button--secondary site-header__login">Увійти</button>
+  </header>
+
+  <main id="main" class="page">
+    <p class="back-link"><a href="index.html#book-1984"><span aria-hidden="true">←</span> Назад до каталогу</a></p>
+
+    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+      <ol>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="index.html?genre=sci-fi">Фантастика</a></li>
+        <li aria-current="page">1984</li>
+      </ol>
+    </nav>
+
+    <nav class="page-toc" aria-labelledby="page-toc-title">
+      <p class="page-toc__title" id="page-toc-title">На цій сторінці</p>
+      <ul>
+        <li><a href="#description">Опис</a></li>
+        <li><a href="#characteristics">Характеристики</a></li>
+        <li><a href="#editions">Видання книги</a></li>
+        <li><a href="#review">Відгук</a></li>
+      </ul>
+    </nav>
+
+    <article class="book-details" id="book-1984" aria-labelledby="book-title" data-genre="sci-fi" data-read="true">
+      <h1 id="book-title">1984</h1>
+      <p class="book-details__author">Джордж Орвелл</p>
+
+      <figure class="book-details__figure">
+        <picture>
+          <source type="image/avif" srcset="images/covers/1984-480.avif 1x, images/covers/1984-960.avif 2x">
+          <source type="image/webp" srcset="images/covers/1984-480.webp 1x, images/covers/1984-960.webp 2x">
+          <img src="images/covers/1984-480.jpg" width="480" height="720"
+               alt="Обкладинка: назва «1984» і ім'я автора білими літерами на темно-червоному тлі"
+               fetchpriority="high">
+        </picture>
+        <figcaption>Обкладинка-заглушка, створена для навчального каталогу: оригінальні обкладинки захищені авторським правом.</figcaption>
+      </figure>
+
+      <section class="prose" id="description" aria-labelledby="description-heading">
+        <h2 id="description-heading">Опис</h2>
+        <p>Роман <cite>1984</cite> вийшов друком <time datetime="1949-06-08">8 червня 1949 року</time> в лондонському видавництві Secker &amp; Warburg. Це остання книга Орвелла і одна з найвідоміших антиутопій XX століття.</p>
+        <p>Дія відбувається в Океанії — державі, де партія на чолі зі Старшим братом контролює кожен крок громадян. Головний герой, Вінстон Сміт, працює в Міністерстві правди й щодня переписує старі газети, щоб минуле <em>завжди</em> збігалося з тим, що партія каже сьогодні.</p>
+        <p>Влада тримається на трьох гаслах: <q>Війна — це мир. Свобода — це рабство. Незнання — це сила</q>. Мова теж стає знаряддям контролю: <dfn>новомова</dfn> скорочує словник, щоб незгодну думку стало <strong>неможливо навіть сформулювати</strong>.</p>
+        <p>Кімнату 101, найстрашніше місце в романі, Орвелл назвав на честь конференц-зали <abbr title="British Broadcasting Corporation">BBC</abbr>, де працював у 1941–1943 роках.</p>
+      </section>
+
+      <section id="characteristics" aria-labelledby="characteristics-heading">
+        <h2 id="characteristics-heading">Характеристики</h2>
+        <dl class="meta-list">
+          <div>
+            <dt>Автор</dt>
+            <dd>Джордж Орвелл</dd>
+          </div>
+          <div>
+            <dt>Жанр</dt>
+            <dd>Фантастика (антиутопія)</dd>
+          </div>
+          <div>
+            <dt>Рік першого видання</dt>
+            <dd><time datetime="1949">1949</time></dd>
+          </div>
+          <div>
+            <dt>Кількість сторінок першого видання</dt>
+            <dd><data value="314">314</data></dd>
+          </div>
+          <div>
+            <dt>Мова оригіналу</dt>
+            <dd>Англійська</dd>
+          </div>
+          <div>
+            <dt>Стан</dt>
+            <dd class="status status--read">Прочитано</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="editions" aria-labelledby="editions-heading">
+        <h2 id="editions-heading">Видання книги</h2>
+        <table class="data-table">
+          <caption>Видання роману «1984»: рік, кількість сторінок і мова</caption>
+          <thead>
+            <tr>
+              <th scope="col">Видання</th>
+              <th class="data-table__num" scope="col">Рік</th>
+              <th class="data-table__num" scope="col">Кількість сторінок</th>
+              <th scope="col">Мова</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Secker &amp; Warburg, Лондон (перше видання)</th>
+              <td class="data-table__num"><time datetime="1949">1949</time></td>
+              <td class="data-table__num"><data value="314">314</data></td>
+              <td>англійська</td>
+            </tr>
+            <tr>
+              <th scope="row">Harcourt, Brace and Company, Нью-Йорк (перше американське видання)</th>
+              <td class="data-table__num"><time datetime="1949">1949</time></td>
+              <td class="data-table__num"><data value="314">314</data></td>
+              <td>англійська</td>
+            </tr>
+            <tr>
+              <th scope="row">Penguin Books, Гармондсворт</th>
+              <td class="data-table__num"><time datetime="1961">1961</time></td>
+              <td class="data-table__num"><data value="250">250</data></td>
+              <td>англійська</td>
+            </tr>
+            <tr>
+              <th scope="row">Видавництво Жупанського, Київ</th>
+              <td class="data-table__num"><time datetime="2015">2015</time></td>
+              <td class="data-table__num"><data value="312">312</data></td>
+              <td>українська</td>
+            </tr>
+            <tr>
+              <th scope="row">Видавництво Жупанського, Київ (переклад Віктора Шовкуна)</th>
+              <td class="data-table__num"><time datetime="2021">2021</time></td>
+              <td class="data-table__num"><data value="320">320</data></td>
+              <td>українська</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="book-details__source"><small>Джерело даних: каталог <a href="https://openlibrary.org/works/OL1168083W">Open Library</a>, записи видань станом на <time datetime="2026-12-21">21.12.2026</time>.</small></p>
+      </section>
+    </article>
+
+    <section class="review" id="review" aria-labelledby="review-heading">
+      <h2 id="review-heading">Відгук</h2>
+      <p>Розкажіть, яким для вас був роман «1984». Форма надсилається методом GET, тож відповіді видно в адресному рядку.</p>
+      <form class="form" id="review-form" method="get">
+        <input type="hidden" name="bookId" value="1984">
+        <p class="form__field">
+          <label for="review-name">Ім'я</label>
+          <input type="text" id="review-name" name="name" autocomplete="name" maxlength="60" aria-describedby="review-name-hint">
+        </p>
+        <p class="form__hint" id="review-name-hint">Необов'язково. Ім'я буде показано під відгуком.</p>
+        <p class="form__field">
+          <label for="review-email">Електронна пошта</label>
+          <input type="email" id="review-email" name="email" autocomplete="email" required maxlength="254" aria-describedby="review-email-hint">
+        </p>
+        <p class="form__hint" id="review-email-hint">Не публікується, потрібна лише для зв'язку щодо відгуку.</p>
+        <p class="form__field">
+          <label for="review-phone">Телефон</label>
+          <input type="tel" id="review-phone" name="phone" autocomplete="tel" pattern="\+380[0-9]{9}" maxlength="13" aria-describedby="review-phone-hint">
+        </p>
+        <p class="form__hint" id="review-phone-hint">Необов'язково. Формат: +380 і 9 цифр без пробілів, наприклад +380501112233.</p>
+        <fieldset class="form__group form__group--options">
+          <legend class="form__legend">Оцінка від 1 (погано) до 5 (чудово)</legend>
+          <label><input type="radio" name="rating" value="1" required> 1</label>
+          <label><input type="radio" name="rating" value="2"> 2</label>
+          <label><input type="radio" name="rating" value="3"> 3</label>
+          <label><input type="radio" name="rating" value="4"> 4</label>
+          <label><input type="radio" name="rating" value="5"> 5</label>
+        </fieldset>
+        <p class="form__field">
+          <label for="review-format">У якому форматі читали</label>
+          <input type="text" id="review-format" name="format" list="review-formats" maxlength="40" aria-describedby="review-format-hint">
+        </p>
+        <p class="form__hint" id="review-format-hint">Оберіть зі списку або введіть свій варіант.</p>
+        <datalist id="review-formats">
+          <option value="Паперова книга"></option>
+          <option value="Електронна книга"></option>
+          <option value="Аудіокнига"></option>
+        </datalist>
+        <p class="form__field">
+          <label for="review-comment">Коментар</label>
+          <textarea id="review-comment" name="comment" rows="5" cols="50" minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
+        </p>
+        <p class="form__hint" id="review-comment-hint">Необов'язково. Якщо пишете коментар, залиште від 10 до 500 символів.</p>
+        <p class="form__check">
+          <label><input type="checkbox" name="recommend" value="true"> Рекомендую цю книгу</label>
+        </p>
+        <p class="form__check">
+          <label><input type="checkbox" name="consent" value="true" required> Погоджуюся з правилами публікації відгуку</label>
+        </p>
+        <p class="form__actions">
+          <button type="submit" class="button button--primary">Надіслати відгук</button>
+        </p>
+      </form>
+    </section>
+
+    <p class="back-link"><a href="index.html#book-1984"><span aria-hidden="true">←</span> Повернутися до каталогу</a></p>
+  </main>
+
+  <!-- Shared footer: identical on every page except aria-current -->
+  <footer class="site-footer">
+    <p class="site-footer__about">Моя бібліотека — навчальний проєкт з дисципліни «Клієнтські технології вебпрограмування».</p>
+    <nav class="site-footer__nav" aria-label="Посилання в підвалі">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+        <li><a href="admin.html">Адміністрування</a></li>
+      </ul>
+    </nav>
+    <address class="site-footer__address">
+      Автор: Олексій Євтушенко, група ІНЗ-41с.
+      GitHub: <a href="https://github.com/isnastish">github.com/isnastish</a>
+    </address>
+    <p class="site-footer__copyright"><small>© <time datetime="2026">2026</time> Олексій Євтушенко</small></p>
+  </footer>
+</body>
+</html>

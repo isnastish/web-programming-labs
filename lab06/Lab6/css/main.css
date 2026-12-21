@@ -1,0 +1,974 @@
+/* ==========================================================================
+   Моя бібліотека — main stylesheet
+   One file for every page. Rules live in cascade layers, so a later layer
+   wins over an earlier one regardless of selector specificity.
+   No id selectors, no !important, no style attributes in the markup.
+   ========================================================================== */
+
+@layer reset, base, components, utilities;
+
+/* ==========================================================================
+   Layer: reset
+   Predictable box model and form controls; no visual decisions here.
+   ========================================================================== */
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  img,
+  video {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* Form controls do not inherit the page font by default */
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+/* ==========================================================================
+   Layer: base
+   Design tokens and document-level typography.
+   ========================================================================== */
+
+@layer base {
+  /* --- Design tokens (light theme) -------------------------------------- */
+  :root {
+    color-scheme: light dark;
+
+    /* Colours: warm paper palette */
+    --color-bg: #f6f0e4;            /* page background, old paper */
+    --color-surface: #fffdf8;       /* cards, header, footer, form panels */
+    --color-text: #2a2119;          /* main text, headings */
+    --color-text-muted: #5c4f42;    /* hints, captions, secondary data */
+    --color-accent: #8f3a1c;        /* links, primary button, current page, numbers */
+    --color-accent-hover: #6f2b13;  /* accent on hover */
+    --color-on-accent: #fffdf8;     /* text on an accent background */
+    --color-border: #8c7b68;        /* card, field and table borders (3:1 or more) */
+    --color-focus: #1d5fb0;         /* keyboard focus ring */
+    --color-error: #b02a1f;         /* invalid field border and marker */
+    --color-success: #2e6a3a;       /* "read" status */
+    --color-row: #f1e8d6;           /* striped table rows, hover backgrounds */
+
+    /* Genre badges: background and text for each genre */
+    --genre-classic-bg: #f3e2c4;
+    --genre-classic-text: #6b3f0c;
+    --genre-sci-fi-bg: #dce8f4;
+    --genre-sci-fi-text: #1b4670;
+    --genre-fantasy-bg: #e9e0f5;
+    --genre-fantasy-text: #4a3474;
+    --genre-poetry-bg: #f5dde8;
+    --genre-poetry-text: #74193f;
+    --genre-programming-bg: #dcedd8;
+    --genre-programming-text: #285628;
+
+    /* Fonts: serif headings for the book theme, system sans for text */
+    --font-heading: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-size-s: 0.875rem;
+    --font-size-m: 1rem;
+    --font-size-l: 1.25rem;
+    --line-height: 1.6;
+
+    /* Spacing scale */
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2.5rem;
+
+    /* Radii and shadows */
+    --radius-s: 0.25rem;
+    --radius-m: 0.5rem;
+    --radius-l: 0.75rem;
+    --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgb(42 33 25 / 0.08), 0 4px 14px rgb(42 33 25 / 0.08);
+
+    /* Sizes */
+    --measure: 65ch;                /* readable line length */
+    --page-width: 60rem;            /* content column */
+  }
+
+  /* --- Dark theme: the same tokens, new values; component rules unchanged - */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #1b1713;           /* warm near-black, like a reading lamp at night */
+      --color-surface: #26211b;
+      --color-text: #eee6d8;
+      --color-text-muted: #bcae9b;
+      --color-accent: #f0a47c;
+      --color-accent-hover: #f6c3a5;
+      --color-on-accent: #1b1713;
+      --color-border: #8e806f;
+      --color-focus: #8ab8ff;
+      --color-error: #ff8f84;
+      --color-success: #8fd19a;
+      --color-row: #2e2821;
+
+      --genre-classic-bg: #3d2f1c;
+      --genre-classic-text: #f2d3a2;
+      --genre-sci-fi-bg: #1e3247;
+      --genre-sci-fi-text: #b9d6f2;
+      --genre-fantasy-bg: #33284a;
+      --genre-fantasy-text: #d8c9f2;
+      --genre-poetry-bg: #46202f;
+      --genre-poetry-text: #f3c0d4;
+      --genre-programming-bg: #22381f;
+      --genre-programming-text: #bfe3b8;
+
+      --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.35);
+    }
+  }
+
+  /* --- Document typography ---------------------------------------------- */
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-m);
+    line-height: var(--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin-block: var(--space-l) var(--space-s);
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  h1 {
+    margin-block-start: 0;
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: var(--font-size-l);
+  }
+
+  p,
+  ul,
+  ol,
+  dl,
+  figure,
+  blockquote,
+  table {
+    margin-block: 0 var(--space-m);
+  }
+
+  figure,
+  blockquote {
+    margin-inline: 0;
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 1.5em;
+  }
+
+  li + li {
+    margin-block-start: var(--space-xs);
+  }
+
+  ::marker {
+    color: var(--color-accent);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin-inline-start: 0;
+  }
+
+  small {
+    font-size: var(--font-size-s);
+  }
+
+  code {
+    padding-inline: 0.3em;
+    border-radius: var(--radius-s);
+    background-color: var(--color-row);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* --- Links ------------------------------------------------------------- */
+  a {
+    color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    color: var(--color-accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Visible keyboard focus everywhere; the outline is replaced, never removed */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* --- Tables (striping and alignment live in the data-table component) -- */
+  table {
+    border-collapse: collapse;
+  }
+
+  caption {
+    padding-block: var(--space-s);
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding: var(--space-s) var(--space-m);
+    text-align: start;
+    vertical-align: top;
+  }
+}
+
+/* ==========================================================================
+   Layer: components
+   BEM blocks. Every selector is a class (plus attributes or pseudo-classes
+   for states that the markup already describes).
+   Layout of blocks into rows and grids comes in labs 6-7 (Flexbox, Grid).
+   ========================================================================== */
+
+@layer components {
+  /* --- Skip link: hidden until it receives keyboard focus ---------------- */
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-s);
+    inset-inline-start: var(--space-s);
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius-m);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* --- Page column -------------------------------------------------------- */
+  .page {
+    max-inline-size: var(--page-width);
+    margin-inline: auto;
+    padding: var(--space-xl) var(--space-m);
+  }
+
+  .page__intro {
+    max-inline-size: var(--measure);
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+  }
+
+  /* Text pages: limit the line length of running text */
+  .page--text :is(p, li, figcaption, address) {
+    max-inline-size: var(--measure);
+  }
+
+  .prose p {
+    max-inline-size: var(--measure);
+  }
+
+  /* --- Site header -------------------------------------------------------- */
+  .site-header {
+    padding-block: var(--space-m);
+    padding-inline: max(var(--space-m), calc((100% - var(--page-width)) / 2 + var(--space-m)));
+    border-block-end: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .site-header__logo {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .site-header__logo a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header__logo a::before {
+    content: "❦ ";
+    color: var(--color-accent);
+  }
+
+  .site-header__tagline {
+    margin-block: var(--space-xs) var(--space-s);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  .site-header__login {
+    margin-block-start: var(--space-s);
+  }
+
+  /* --- Main navigation: the current page is taken from aria-current ------ */
+  .site-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav li {
+    display: inline-block;
+    margin: 0 var(--space-xs) 0 0;
+  }
+
+  .site-nav a {
+    display: inline-block;
+    padding: 0.4em 1em;
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-nav a:hover {
+    border-color: var(--color-border);
+    background-color: var(--color-row);
+  }
+
+  /* "page" on the page itself, "true" on a book page inside the catalog */
+  .site-nav a:is([aria-current="page"], [aria-current="true"]) {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* --- Buttons: primary (submit) and secondary (reset, other) ------------- */
+  .button {
+    display: inline-block;
+    padding: 0.55em 1.25em;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button--primary {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .button--primary:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+  }
+
+  .button--secondary {
+    background-color: transparent;
+    color: var(--color-accent);
+  }
+
+  .button--secondary:hover {
+    background-color: var(--color-row);
+    color: var(--color-accent-hover);
+  }
+
+  .button:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .button + .button {
+    margin-inline-start: var(--space-s);
+  }
+
+  /* --- Back link and breadcrumbs ------------------------------------------ */
+  .back-link a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .back-link a:hover {
+    text-decoration: underline;
+  }
+
+  .breadcrumbs ol {
+    margin: 0 0 var(--space-m);
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-size-s);
+  }
+
+  .breadcrumbs li {
+    display: inline;
+  }
+
+  /* Separator comes from CSS, not from a character in the markup */
+  .breadcrumbs li + li::before {
+    content: "›";
+    margin-inline: 0.5em;
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumbs [aria-current="page"] {
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  /* --- "On this page" box --------------------------------------------------- */
+  .page-toc {
+    max-inline-size: 24rem;
+    margin-block-end: var(--space-l);
+    padding: var(--space-m) var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .page-toc__title {
+    margin-block-end: var(--space-xs);
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  .page-toc ul {
+    margin: 0;
+  }
+
+  /* --- Catalog ---------------------------------------------------------------- */
+  .catalog__count {
+    color: var(--color-text-muted);
+  }
+
+  .catalog__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .catalog__list > li + li {
+    margin-block-start: var(--space-l);
+  }
+
+  /* --- Genre colours: each genre sets the badge tokens for its block ------- */
+  [data-genre="classic"] {
+    --badge-bg: var(--genre-classic-bg);
+    --badge-text: var(--genre-classic-text);
+  }
+
+  [data-genre="sci-fi"] {
+    --badge-bg: var(--genre-sci-fi-bg);
+    --badge-text: var(--genre-sci-fi-text);
+  }
+
+  [data-genre="fantasy"] {
+    --badge-bg: var(--genre-fantasy-bg);
+    --badge-text: var(--genre-fantasy-text);
+  }
+
+  [data-genre="poetry"] {
+    --badge-bg: var(--genre-poetry-bg);
+    --badge-text: var(--genre-poetry-text);
+  }
+
+  [data-genre="programming"] {
+    --badge-bg: var(--genre-programming-bg);
+    --badge-text: var(--genre-programming-text);
+  }
+
+  /* --- Book card -------------------------------------------------------------- */
+  .book-card {
+    max-inline-size: 40rem;
+    padding: var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .book-card__title {
+    margin-block: 0 var(--space-m);
+    font-size: 1.375rem;
+  }
+
+  .book-card__title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .book-card__title a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .book-card__cover {
+    inline-size: 10rem;
+    margin-block-end: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Each term and value sit on one line: a line break is inserted before every
+     term except the first */
+  .book-card__meta {
+    line-height: 2;
+  }
+
+  .book-card__meta dt {
+    display: inline;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+    font-weight: 400;
+  }
+
+  .book-card__meta dt::after {
+    content: ":";
+  }
+
+  .book-card__meta dd {
+    display: inline;
+    margin-inline-start: 0.4em;
+  }
+
+  .book-card__meta dd + dt::before {
+    content: "\A";
+    white-space: pre;
+  }
+
+  .book-card__genre {
+    padding: 0.15em 0.7em;
+    border-radius: var(--radius-pill);
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    font-size: var(--font-size-s);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Numbers stand out: accent colour, bold, digits of equal width */
+  .book-card__pages,
+  .book-card__year {
+    color: var(--color-accent);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .book-card__description {
+    max-inline-size: var(--measure);
+    margin: 0;
+  }
+
+  /* --- Read status: a symbol and the word, never colour alone -------------- */
+  .book-card__status,
+  .status {
+    font-weight: 600;
+  }
+
+  .book-card__status--read,
+  .status--read {
+    color: var(--color-success);
+  }
+
+  .book-card__status--read::before,
+  .status--read::before {
+    content: "✓ ";
+  }
+
+  .book-card__status--unread {
+    color: var(--color-text-muted);
+  }
+
+  .book-card__status--unread::before {
+    content: "○ ";
+  }
+
+  /* A card of an unread book looks different: dashed border, no shadow,
+     muted cover. :has() lets the card react to its status inside. */
+  .book-card:has(.book-card__status--unread) {
+    border-style: dashed;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .book-card:has(.book-card__status--unread) .book-card__cover {
+    filter: grayscale(0.7);
+    opacity: 0.85;
+  }
+
+  /* --- Quote aside on the catalog page --------------------------------------- */
+  .quote {
+    max-inline-size: var(--page-width);
+    margin-inline: auto;
+    padding: 0 var(--space-m) var(--space-l);
+  }
+
+  .quote__text {
+    margin-block-end: var(--space-xs);
+    padding-inline-start: var(--space-m);
+    border-inline-start: 4px solid var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-l);
+    font-style: italic;
+  }
+
+  .quote__text p {
+    margin: 0;
+  }
+
+  .quote__source {
+    color: var(--color-text-muted);
+  }
+
+  .quote__source::before {
+    content: "— ";
+  }
+
+  /* --- Book details page --------------------------------------------------------- */
+  .book-details__author {
+    margin-block-start: calc(-1 * var(--space-xs));
+    color: var(--color-text-muted);
+    font-size: var(--font-size-l);
+  }
+
+  .book-details__figure img {
+    inline-size: 18rem;
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-card);
+  }
+
+  .book-details__figure figcaption,
+  .book-details__source {
+    max-inline-size: var(--measure);
+    margin-block-start: var(--space-s);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  /* --- Definition list: each term/value pair is a separate row --------------- */
+  .meta-list {
+    max-inline-size: 36rem;
+    padding: var(--space-s) var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .meta-list > div {
+    padding-block: var(--space-s);
+  }
+
+  .meta-list > div + div {
+    border-block-start: 1px dashed var(--color-border);
+  }
+
+  .meta-list dt {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .meta-list dd {
+    font-weight: 600;
+  }
+
+  /* --- Data table --------------------------------------------------------------- */
+  .data-table {
+    inline-size: 100%;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .data-table caption {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .data-table thead th {
+    border-block-end: 2px solid var(--color-text);
+    background-color: var(--color-row);
+    font-weight: 700;
+  }
+
+  .data-table tbody tr:nth-child(even) {
+    background-color: var(--color-row);
+  }
+
+  .data-table tbody th {
+    font-weight: 600;
+  }
+
+  .data-table__num {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  /* --- Video and disclosures (about page) ----------------------------------- */
+  .video__player {
+    display: block;
+    border-radius: var(--radius-m);
+    background-color: #000;
+  }
+
+  .video__caption {
+    margin-block-start: var(--space-s);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  .disclosure {
+    max-inline-size: 48rem;
+    margin-block-end: var(--space-s);
+    padding-inline: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .disclosure__summary {
+    padding-block: var(--space-s);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Own marker instead of the triangle: plus when closed, minus when open */
+  .disclosure__summary::marker {
+    content: "+  ";
+    font-weight: 700;
+  }
+
+  .disclosure[open] > .disclosure__summary::marker {
+    content: "−  ";
+  }
+
+  .disclosure[open] > .disclosure__summary {
+    border-block-end: 1px dashed var(--color-border);
+  }
+
+  .disclosure > p {
+    margin-block: var(--space-s) var(--space-m);
+  }
+
+  /* --- Author block (about page) ------------------------------------------------ */
+  .author__avatar {
+    display: block;
+    margin-block-end: var(--space-m);
+    border: 3px solid var(--color-surface);
+    border-radius: 50%;
+    box-shadow: var(--shadow-card);
+  }
+
+  .author__contacts {
+    font-style: normal;
+  }
+
+  /* --- Review section on the book page ------------------------------------------ */
+  .review {
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  /* --- Site footer ----------------------------------------------------------------- */
+  .site-footer {
+    padding-block: var(--space-l);
+    padding-inline: max(var(--space-m), calc((100% - var(--page-width)) / 2 + var(--space-m)));
+    border-block-start: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  .site-footer p {
+    margin-block-end: var(--space-s);
+  }
+
+  .site-footer__nav ul {
+    margin: 0 0 var(--space-s);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__nav li {
+    display: inline-block;
+    margin: 0 var(--space-m) 0 0;
+  }
+
+  .site-footer__nav a[aria-current="page"] {
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+  }
+
+  .site-footer__address {
+    margin-block-end: var(--space-s);
+    font-style: normal;
+  }
+}
+
+/* ==========================================================================
+   Layer: components (continued) — forms
+   Admin add/edit forms, the visitor review form and the catalog filters.
+   ========================================================================== */
+
+@layer components {
+  .form {
+    max-inline-size: 36rem;
+    padding: var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* --- Field row: label above the control --------------------------------- */
+  .form__field {
+    margin-block: 0 var(--space-m);
+  }
+
+  /* A field followed by its hint keeps them close together */
+  .form__field:has(+ .form__hint) {
+    margin-block-end: var(--space-xs);
+  }
+
+  .form__field > label {
+    display: block;
+    margin-block-end: var(--space-xs);
+    font-weight: 600;
+  }
+
+  /* Text-like controls: same width, visible border (3:1 against the panel) */
+  .form__field > :is(input, select, textarea) {
+    display: block;
+    inline-size: 100%;
+    padding: 0.5em 0.75em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .form__field > textarea {
+    resize: vertical;
+  }
+
+  .form__field > :is(input, select, textarea):hover {
+    border-color: var(--color-text);
+  }
+
+  /* Hint linked with aria-describedby: muted and smaller */
+  .form__hint {
+    margin-block: 0 var(--space-m);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  /* --- Groups ---------------------------------------------------------------- */
+  .form__group {
+    margin: 0 0 var(--space-l);
+    padding: var(--space-s) var(--space-l) var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+  }
+
+  .form__legend {
+    padding-inline: var(--space-xs);
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  /* Radio buttons in one group sit on one line with a gap */
+  .form__group--options label {
+    display: inline-block;
+    margin-inline-end: var(--space-m);
+    padding-block: var(--space-xs);
+  }
+
+  .form__group--options input + label {
+    margin-inline-start: 0.3em;
+  }
+
+  .form__check {
+    margin-block: 0 var(--space-s);
+  }
+
+  /* Checkboxes and radios take the accent colour */
+  .form :is([type="checkbox"], [type="radio"]) {
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    margin: 0 0.4em 0 0;
+    accent-color: var(--color-accent);
+    vertical-align: -0.15em;
+  }
+
+  .form__actions {
+    margin-block: var(--space-l) 0;
+  }
+
+  /* --- Invalid value after the user has interacted with the field -----------
+     Border colour changes AND gets thicker (inset shadow), and the label gets a
+     warning sign, so the error is not shown by colour alone. */
+  .form__field > :user-invalid {
+    border-color: var(--color-error);
+    box-shadow: inset 0 0 0 1px var(--color-error);
+  }
+
+  .form__field:has(> :user-invalid) > label::before,
+  .form__check:has(:user-invalid) label::before,
+  .form__group--options:has(:user-invalid) > .form__legend::before {
+    content: "⚠ ";
+    color: var(--color-error);
+  }
+
+  .form__field:has(> :user-invalid) + .form__hint {
+    color: var(--color-error);
+  }
+
+  /* --- Catalog filters: a lighter panel ------------------------------------- */
+  .form--filters {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Layer: utilities
+   Single-purpose helpers that must win over components. Empty for now:
+   none of the pages needs one yet.
+   ========================================================================== */
+
+@layer utilities {
+}
