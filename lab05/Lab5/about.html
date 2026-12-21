@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Про проєкт – Моя бібліотека</title>
+  <meta name="description" content="Про каталог «Моя бібліотека»: як ним користуватися, що з'явиться в наступних версіях, відеоогляд і відповіді на часті запитання.">
+  <meta name="author" content="Євтушенко Олексій">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <!-- Styles are intentionally not connected yet; the CSS topic adds them -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- Shared header: identical on every page except aria-current -->
+  <header class="site-header">
+    <p class="logo"><a href="index.html">Моя бібліотека</a></p>
+    <p class="site-tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
+    <nav class="main-nav" aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="about.html" aria-current="page">Про проєкт</a></li>
+      </ul>
+    </nav>
+    <!-- Placeholder for the login modal (later labs) -->
+    <button type="button" class="login-button">Увійти</button>
+  </header>
+
+  <main id="main">
+    <h1>Про проєкт</h1>
+    <p class="intro">«Моя бібліотека» — каталог книг, які я прочитав або збираюся прочитати. Мета проєкту — зібрати книги в одному місці й швидко знаходити потрібну за назвою, жанром чи станом. Це навчальний проєкт дисципліни «Клієнтські технології вебпрограмування»: з кожною лабораторною роботою каталог стає функціональнішим.</p>
+
+    <section id="how-to" aria-labelledby="how-to-heading">
+      <h2 id="how-to-heading">Як користуватися каталогом</h2>
+      <ol>
+        <li>Відкрийте <a href="index.html">каталог</a> — там зібрано всі книги.</li>
+        <li>Введіть назву або автора в <a href="index.html#filters">формі пошуку</a> чи оберіть жанр і стан.</li>
+        <li>Оберіть порядок сортування: за назвою, роком видання або кількістю сторінок.</li>
+        <li>Натисніть назву книги в картці, щоб перейти на сторінку з повним описом.</li>
+        <li>На сторінці книги порівняйте її видання в таблиці й поверніться до каталогу посиланням «Назад до каталогу».</li>
+      </ol>
+    </section>
+
+    <section id="roadmap" aria-labelledby="roadmap-heading">
+      <h2 id="roadmap-heading">Що з'явиться в наступних версіях</h2>
+      <ul>
+        <li>оформлення сторінок і адаптивна сітка карток;</li>
+        <li>пошук, фільтрація й сортування книг на JavaScript;</li>
+        <li>сторінка книги, яка наповнюється даними обраної книги;</li>
+        <li>завантаження каталогу з сервера через REST API;</li>
+        <li>вхід до особистого кабінету в модальному вікні.</li>
+      </ul>
+    </section>
+
+    <section id="video" aria-labelledby="video-heading">
+      <h2 id="video-heading">Відеоогляд каталогу</h2>
+      <figure>
+        <video controls width="640" height="360" preload="metadata" poster="media/overview-poster.jpg">
+          <source src="media/overview.webm" type="video/webm">
+          <source src="media/overview.mp4" type="video/mp4">
+          <track kind="captions" src="media/overview.uk.vtt" srclang="uk" label="Українська" default>
+          <p>Ваш браузер не відтворює відео. <a href="media/overview.mp4">Завантажте відеофайл (MP4, 0,7 МБ)</a>.</p>
+        </video>
+        <figcaption>Огляд каталогу за 53 секунди: головна сторінка, пошук і сторінка книги. Власне відео: слайди створено програмно, озвучення — синтезатор мовлення macOS (голос Lesya).</figcaption>
+      </figure>
+      <details>
+        <summary>Текстова версія відео</summary>
+        <p>Вітаю! Це короткий огляд каталогу «Моя бібліотека» — навчального проєкту з дисципліни «Клієнтські технології вебпрограмування». На головній сторінці зібрано вісім книг. Картка показує назву, обкладинку, автора і жанр, рік видання, кількість сторінок і позначку «прочитано». Форма пошуку відбирає книги за назвою, жанром і станом; фільтрація запрацює, коли до проєкту додамо JavaScript. Назва книги в картці веде на сторінку деталей, де є повний опис, характеристики й таблиця видань книги. Далі каталог отримає стилі, адаптивну сітку і дані з сервера. Дякую за перегляд!</p>
+      </details>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Часті запитання</h2>
+      <details name="faq" open>
+        <summary>Чому сторінки без оформлення?</summary>
+        <p>Спершу будується правильна структура HTML. Стилі буде додано в темі «Каскадні таблиці стилів», і розмітку для цього змінювати не доведеться.</p>
+      </details>
+      <details name="faq">
+        <summary>Чому форма пошуку ще не фільтрує книги?</summary>
+        <p>Форма вже передає параметри в адресі сторінки, наприклад <code>?genre=sci-fi</code>. Обробляти їх і показувати лише потрібні картки буде JavaScript у наступних роботах.</p>
+      </details>
+      <details name="faq">
+        <summary>Звідки взято дані про видання книг?</summary>
+        <p>З відкритого каталогу <a href="https://openlibrary.org/">Open Library</a>. Рік і кількість сторінок можуть відрізнятися між виданнями однієї книги, тому в таблиці кожне видання має окремий рядок.</p>
+      </details>
+      <details name="faq">
+        <summary>Чи можна використовувати обкладинки та відео?</summary>
+        <p>Так: усі зображення й відео на сайті створено автором проєкту. Справжні обкладинки книг захищені авторським правом, тому замість них використано власні заглушки.</p>
+      </details>
+    </section>
+
+    <section id="author" aria-labelledby="author-heading">
+      <h2 id="author-heading">Автор і контакти</h2>
+      <img src="images/avatar.png" width="120" height="120"
+           alt="Ініціали ОЄ на бірюзовому тлі" loading="lazy">
+      <p>Мене звати Олексій Євтушенко, я студент групи ІНЗ-41с Сумського державного університету. У 21 рік я переїхав до Швеції.</p>
+      <address>
+        Олексій Євтушенко, група ІНЗ-41с, Сумський державний університет.<br>
+        GitHub: <a href="https://github.com/isnastish">github.com/isnastish</a><br>
+        Код проєкту: <a href="https://github.com/isnastish/web-programming-labs">github.com/isnastish/web-programming-labs</a>
+      </address>
+    </section>
+  </main>
+
+  <!-- Shared footer: identical on every page except aria-current -->
+  <footer class="site-footer">
+    <p>Моя бібліотека — навчальний проєкт з дисципліни «Клієнтські технології вебпрограмування».</p>
+    <nav aria-label="Посилання в підвалі">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="about.html" aria-current="page">Про проєкт</a></li>
+        <li><a href="admin.html">Адміністрування</a></li>
+      </ul>
+    </nav>
+    <address>
+      Автор: Олексій Євтушенко, група ІНЗ-41с.
+      GitHub: <a href="https://github.com/isnastish">github.com/isnastish</a>
+    </address>
+    <p><small>© <time datetime="2026">2026</time> Олексій Євтушенко</small></p>
+  </footer>
+</body>
+</html>
