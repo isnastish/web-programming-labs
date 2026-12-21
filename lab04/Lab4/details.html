@@ -44,6 +44,7 @@
         <li><a href="#description">Опис</a></li>
         <li><a href="#characteristics">Характеристики</a></li>
         <li><a href="#editions">Видання книги</a></li>
+        <li><a href="#review">Відгук</a></li>
       </ul>
     </nav>
 
@@ -148,6 +149,61 @@
         <p class="source"><small>Джерело даних: каталог <a href="https://openlibrary.org/works/OL1168083W">Open Library</a>, записи видань станом на <time datetime="2026-12-21">21.12.2026</time>.</small></p>
       </section>
     </article>
+
+    <section id="review" aria-labelledby="review-heading">
+      <h2 id="review-heading">Відгук</h2>
+      <p>Розкажіть, яким для вас був роман «1984». Форма надсилається методом GET, тож відповіді видно в адресному рядку.</p>
+      <form id="review-form" method="get">
+        <input type="hidden" name="bookId" value="1984">
+        <p>
+          <label for="review-name">Ім'я</label>
+          <input type="text" id="review-name" name="name" autocomplete="name" maxlength="60" aria-describedby="review-name-hint">
+        </p>
+        <p id="review-name-hint">Необов'язково. Ім'я буде показано під відгуком.</p>
+        <p>
+          <label for="review-email">Електронна пошта</label>
+          <input type="email" id="review-email" name="email" autocomplete="email" required maxlength="254" aria-describedby="review-email-hint">
+        </p>
+        <p id="review-email-hint">Не публікується, потрібна лише для зв'язку щодо відгуку.</p>
+        <p>
+          <label for="review-phone">Телефон</label>
+          <input type="tel" id="review-phone" name="phone" autocomplete="tel" pattern="\+380[0-9]{9}" maxlength="13" aria-describedby="review-phone-hint">
+        </p>
+        <p id="review-phone-hint">Необов'язково. Формат: +380 і 9 цифр без пробілів, наприклад +380501112233.</p>
+        <fieldset>
+          <legend>Оцінка від 1 (погано) до 5 (чудово)</legend>
+          <label><input type="radio" name="rating" value="1" required> 1</label>
+          <label><input type="radio" name="rating" value="2"> 2</label>
+          <label><input type="radio" name="rating" value="3"> 3</label>
+          <label><input type="radio" name="rating" value="4"> 4</label>
+          <label><input type="radio" name="rating" value="5"> 5</label>
+        </fieldset>
+        <p>
+          <label for="review-format">У якому форматі читали</label>
+          <input type="text" id="review-format" name="format" list="review-formats" maxlength="40" aria-describedby="review-format-hint">
+        </p>
+        <p id="review-format-hint">Оберіть зі списку або введіть свій варіант.</p>
+        <datalist id="review-formats">
+          <option value="Паперова книга"></option>
+          <option value="Електронна книга"></option>
+          <option value="Аудіокнига"></option>
+        </datalist>
+        <p>
+          <label for="review-comment">Коментар</label>
+          <textarea id="review-comment" name="comment" rows="5" cols="50" minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
+        </p>
+        <p id="review-comment-hint">Необов'язково. Якщо пишете коментар, залиште від 10 до 500 символів.</p>
+        <p>
+          <label><input type="checkbox" name="recommend" value="true"> Рекомендую цю книгу</label>
+        </p>
+        <p>
+          <label><input type="checkbox" name="consent" value="true" required> Погоджуюся з правилами публікації відгуку</label>
+        </p>
+        <p>
+          <button type="submit">Надіслати відгук</button>
+        </p>
+      </form>
+    </section>
 
     <p class="back-link"><a href="index.html#book-1984"><span aria-hidden="true">←</span> Повернутися до каталогу</a></p>
   </main>
