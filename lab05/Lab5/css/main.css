@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Моя бібліотека — main stylesheet
+   One file for every page. Rules live in cascade layers, so a later layer
+   wins over an earlier one regardless of selector specificity.
+   No id selectors, no !important, no style attributes in the markup.
+   ========================================================================== */
+
+@layer reset, base, components, utilities;
+
+/* ==========================================================================
+   Layer: reset
+   Predictable box model and form controls; no visual decisions here.
+   ========================================================================== */
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  img,
+  video {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* Form controls do not inherit the page font by default */
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+/* ==========================================================================
+   Layer: base
+   Design tokens and document-level typography.
+   ========================================================================== */
+
+@layer base {
+  /* --- Design tokens (light theme) -------------------------------------- */
+  :root {
+    color-scheme: light dark;
+
+    /* Colours: warm paper palette */
+    --color-bg: #f6f0e4;            /* page background, old paper */
+    --color-surface: #fffdf8;       /* cards, header, footer, form panels */
+    --color-text: #2a2119;          /* main text, headings */
+    --color-text-muted: #5c4f42;    /* hints, captions, secondary data */
+    --color-accent: #8f3a1c;        /* links, primary button, current page, numbers */
+    --color-accent-hover: #6f2b13;  /* accent on hover */
+    --color-on-accent: #fffdf8;     /* text on an accent background */
+    --color-border: #8c7b68;        /* card, field and table borders (3:1 or more) */
+    --color-focus: #1d5fb0;         /* keyboard focus ring */
+    --color-error: #b02a1f;         /* invalid field border and marker */
+    --color-success: #2e6a3a;       /* "read" status */
+    --color-row: #f1e8d6;           /* striped table rows, hover backgrounds */
+
+    /* Genre badges: background and text for each genre */
+    --genre-classic-bg: #f3e2c4;
+    --genre-classic-text: #6b3f0c;
+    --genre-sci-fi-bg: #dce8f4;
+    --genre-sci-fi-text: #1b4670;
+    --genre-fantasy-bg: #e9e0f5;
+    --genre-fantasy-text: #4a3474;
+    --genre-poetry-bg: #f5dde8;
+    --genre-poetry-text: #74193f;
+    --genre-programming-bg: #dcedd8;
+    --genre-programming-text: #285628;
+
+    /* Fonts: serif headings for the book theme, system sans for text */
+    --font-heading: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-size-s: 0.875rem;
+    --font-size-m: 1rem;
+    --font-size-l: 1.25rem;
+    --line-height: 1.6;
+
+    /* Spacing scale */
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2.5rem;
+
+    /* Radii and shadows */
+    --radius-s: 0.25rem;
+    --radius-m: 0.5rem;
+    --radius-l: 0.75rem;
+    --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgb(42 33 25 / 0.08), 0 4px 14px rgb(42 33 25 / 0.08);
+
+    /* Sizes */
+    --measure: 65ch;                /* readable line length */
+    --page-width: 60rem;            /* content column */
+  }
+}

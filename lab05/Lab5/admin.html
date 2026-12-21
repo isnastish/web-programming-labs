@@ -9,40 +9,40 @@
   <!-- Asks search engines not to index the page; this is not access control -->
   <meta name="robots" content="noindex">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-  <!-- Styles are intentionally not connected yet; the CSS topic adds them -->
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до змісту</a>
 
   <!-- Shared header: identical on every page except aria-current -->
   <header class="site-header">
-    <p class="logo"><a href="index.html">Моя бібліотека</a></p>
-    <p class="site-tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
-    <nav class="main-nav" aria-label="Основна навігація">
+    <p class="site-header__logo"><a href="index.html">Моя бібліотека</a></p>
+    <p class="site-header__tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
+    <nav class="site-nav" aria-label="Основна навігація">
       <ul>
         <li><a href="index.html">Каталог</a></li>
         <li><a href="about.html">Про проєкт</a></li>
       </ul>
     </nav>
     <!-- Placeholder for the login modal (later labs) -->
-    <button type="button" class="login-button">Увійти</button>
+    <button type="button" class="button button--secondary site-header__login">Увійти</button>
   </header>
 
-  <main id="main">
+  <main id="main" class="page">
     <h1>Адміністрування каталогу</h1>
-    <p>Ця сторінка — навчальна імітація адміністративного інтерфейсу. Її може відкрити будь-хто за прямою адресою, а перевірка полів у браузері не захищає дані: контроль доступу та остаточна перевірка виконуються на сервері.</p>
+    <p class="page__intro">Ця сторінка — навчальна імітація адміністративного інтерфейсу. Її може відкрити будь-хто за прямою адресою, а перевірка полів у браузері не захищає дані: контроль доступу та остаточна перевірка виконуються на сервері.</p>
 
     <section id="books" aria-labelledby="books-heading">
       <h2 id="books-heading">Книги в каталозі</h2>
       <p>На цьому етапі кожне посилання «Редагувати» відкриває форму, заповнену даними книги «1984».</p>
-      <table>
+      <table class="data-table">
         <caption>Книги каталогу: жанр, рік, кількість сторінок і стан</caption>
         <thead>
           <tr>
             <th scope="col">Назва</th>
             <th scope="col">Жанр</th>
-            <th scope="col">Рік</th>
-            <th scope="col">Сторінок</th>
+            <th class="data-table__num" scope="col">Рік</th>
+            <th class="data-table__num" scope="col">Сторінок</th>
             <th scope="col">Стан</th>
             <th scope="col">Дії</th>
           </tr>
@@ -51,64 +51,64 @@
           <tr>
             <th scope="row">1984</th>
             <td>Фантастика</td>
-            <td><data value="1949">1949</data></td>
-            <td><data value="314">314</data></td>
+            <td class="data-table__num"><data value="1949">1949</data></td>
+            <td class="data-table__num"><data value="314">314</data></td>
             <td>Прочитано</td>
             <td><a href="admin-edit.html?id=1984">Редагувати «1984»</a></td>
           </tr>
           <tr>
             <th scope="row">Дюна</th>
             <td>Фантастика</td>
-            <td><data value="1965">1965</data></td>
-            <td><data value="412">412</data></td>
+            <td class="data-table__num"><data value="1965">1965</data></td>
+            <td class="data-table__num"><data value="412">412</data></td>
             <td>Прочитано</td>
             <td><a href="admin-edit.html?id=dune">Редагувати «Дюна»</a></td>
           </tr>
           <tr>
             <th scope="row">Гобіт, або Туди і звідти</th>
             <td>Фентезі</td>
-            <td><data value="1937">1937</data></td>
-            <td><data value="310">310</data></td>
+            <td class="data-table__num"><data value="1937">1937</data></td>
+            <td class="data-table__num"><data value="310">310</data></td>
             <td>Прочитано</td>
             <td><a href="admin-edit.html?id=hobbit">Редагувати «Гобіт, або Туди і звідти»</a></td>
           </tr>
           <tr>
             <th scope="row">Гаррі Поттер і філософський камінь</th>
             <td>Фентезі</td>
-            <td><data value="1997">1997</data></td>
-            <td><data value="223">223</data></td>
+            <td class="data-table__num"><data value="1997">1997</data></td>
+            <td class="data-table__num"><data value="223">223</data></td>
             <td>Прочитано</td>
             <td><a href="admin-edit.html?id=harry-potter">Редагувати «Гаррі Поттер і філософський камінь»</a></td>
           </tr>
           <tr>
             <th scope="row">Великий Гетсбі</th>
             <td>Класика</td>
-            <td><data value="1925">1925</data></td>
-            <td><data value="218">218</data></td>
+            <td class="data-table__num"><data value="1925">1925</data></td>
+            <td class="data-table__num"><data value="218">218</data></td>
             <td>Не прочитано</td>
             <td><a href="admin-edit.html?id=great-gatsby">Редагувати «Великий Гетсбі»</a></td>
           </tr>
           <tr>
             <th scope="row">Кобзар</th>
             <td>Поезія</td>
-            <td><data value="1840">1840</data></td>
-            <td><data value="114">114</data></td>
+            <td class="data-table__num"><data value="1840">1840</data></td>
+            <td class="data-table__num"><data value="114">114</data></td>
             <td>Не прочитано</td>
             <td><a href="admin-edit.html?id=kobzar">Редагувати «Кобзар»</a></td>
           </tr>
           <tr>
             <th scope="row">Чистий код</th>
             <td>Програмування</td>
-            <td><data value="2008">2008</data></td>
-            <td><data value="464">464</data></td>
+            <td class="data-table__num"><data value="2008">2008</data></td>
+            <td class="data-table__num"><data value="464">464</data></td>
             <td>Прочитано</td>
             <td><a href="admin-edit.html?id=clean-code">Редагувати «Чистий код»</a></td>
           </tr>
           <tr>
             <th scope="row">Прагматичний програміст</th>
             <td>Програмування</td>
-            <td><data value="1999">1999</data></td>
-            <td><data value="352">352</data></td>
+            <td class="data-table__num"><data value="1999">1999</data></td>
+            <td class="data-table__num"><data value="352">352</data></td>
             <td>Не прочитано</td>
             <td><a href="admin-edit.html?id=pragmatic-programmer">Редагувати «Прагматичний програміст»</a></td>
           </tr>
@@ -118,18 +118,18 @@
 
     <section id="add-book" aria-labelledby="add-book-heading">
       <h2 id="add-book-heading">Додати книгу</h2>
-      <form id="book-form" method="get" autocomplete="off">
-        <fieldset>
-          <legend>Основні дані</legend>
-          <p>
+      <form class="form" id="book-form" method="get" autocomplete="off">
+        <fieldset class="form__group">
+          <legend class="form__legend">Основні дані</legend>
+          <p class="form__field">
             <label for="book-form-title">Назва</label>
             <input type="text" id="book-form-title" name="title" required minlength="1" maxlength="120">
           </p>
-          <p>
+          <p class="form__field">
             <label for="book-form-author">Автор</label>
             <input type="text" id="book-form-author" name="author" required minlength="2" maxlength="100" list="book-form-authors" aria-describedby="book-form-author-hint">
           </p>
-          <p id="book-form-author-hint">Оберіть автора зі списку або введіть нового.</p>
+          <p class="form__hint" id="book-form-author-hint">Оберіть автора зі списку або введіть нового.</p>
           <datalist id="book-form-authors">
           <option value="Джордж Орвелл"></option>
           <option value="Френк Герберт"></option>
@@ -140,12 +140,12 @@
           <option value="Роберт Мартін"></option>
           <option value="Ендрю Гант, Девід Томас"></option>
           </datalist>
-          <p>
+          <p class="form__field">
             <label for="book-form-isbn">ISBN</label>
             <input type="text" id="book-form-isbn" name="isbn" required pattern="97[89](-?[0-9]){10}" maxlength="17" aria-describedby="book-form-isbn-hint">
           </p>
-          <p id="book-form-isbn-hint">13 цифр, що починаються з 978 або 979; дефіси необов'язкові. Наприклад: 978-966-2355-57-4.</p>
-          <p>
+          <p class="form__hint" id="book-form-isbn-hint">13 цифр, що починаються з 978 або 979; дефіси необов'язкові. Наприклад: 978-966-2355-57-4.</p>
+          <p class="form__field">
             <label for="book-form-genre">Жанр</label>
             <select id="book-form-genre" name="genre" required>
               <option value="">Оберіть жанр</option>
@@ -156,41 +156,41 @@
             <option value="programming">Програмування</option>
             </select>
           </p>
-          <p>
+          <p class="form__field">
             <label for="book-form-year">Рік першого видання</label>
             <input type="number" id="book-form-year" name="year" required min="1450" max="2026" step="1" aria-describedby="book-form-year-hint">
           </p>
-          <p id="book-form-year-hint">Ціле число від 1450 до 2026.</p>
-          <p>
+          <p class="form__hint" id="book-form-year-hint">Ціле число від 1450 до 2026.</p>
+          <p class="form__field">
             <label for="book-form-pages">Кількість сторінок</label>
             <input type="number" id="book-form-pages" name="pages" required min="1" max="5000" step="1" aria-describedby="book-form-pages-hint">
           </p>
-          <p id="book-form-pages-hint">Ціле число від 1 до 5000.</p>
-          <p>
+          <p class="form__hint" id="book-form-pages-hint">Ціле число від 1 до 5000.</p>
+          <p class="form__field">
             <label for="book-form-added-at">Дата додавання до каталогу</label>
             <input type="date" id="book-form-added-at" name="addedAt" required min="2024-01-01" max="2026-12-31" aria-describedby="book-form-added-at-hint">
           </p>
-          <p id="book-form-added-at-hint">Дата від 01.01.2024 до 31.12.2026.</p>
+          <p class="form__hint" id="book-form-added-at-hint">Дата від 01.01.2024 до 31.12.2026.</p>
         </fieldset>
-        <fieldset>
-          <legend>Опис і стан</legend>
-          <p>
+        <fieldset class="form__group">
+          <legend class="form__legend">Опис і стан</legend>
+          <p class="form__field">
             <label for="book-form-cover">Обкладинка</label>
             <input type="file" id="book-form-cover" name="cover" accept=".jpg,.jpeg,.webp,.avif" aria-describedby="book-form-cover-hint">
           </p>
-          <p id="book-form-cover-hint">Файл JPEG, WebP або AVIF, необов'язкове.</p>
-          <p>
+          <p class="form__hint" id="book-form-cover-hint">Файл JPEG, WebP або AVIF, необов'язкове.</p>
+          <p class="form__field">
             <label for="book-form-description">Опис</label>
             <textarea id="book-form-description" name="description" rows="4" cols="50" maxlength="500" aria-describedby="book-form-description-hint"></textarea>
           </p>
-          <p id="book-form-description-hint">До 500 символів.</p>
-          <p>
+          <p class="form__hint" id="book-form-description-hint">До 500 символів.</p>
+          <p class="form__check">
             <label><input type="checkbox" name="isRead" value="true"> Прочитано</label>
           </p>
         </fieldset>
-        <p>
-          <button type="submit">Додати</button>
-          <button type="reset">Очистити</button>
+        <p class="form__actions">
+          <button type="submit" class="button button--primary">Додати</button>
+          <button type="reset" class="button button--secondary">Очистити</button>
         </p>
       </form>
     </section>
@@ -198,19 +198,19 @@
 
   <!-- Shared footer: identical on every page except aria-current -->
   <footer class="site-footer">
-    <p>Моя бібліотека — навчальний проєкт з дисципліни «Клієнтські технології вебпрограмування».</p>
-    <nav aria-label="Посилання в підвалі">
+    <p class="site-footer__about">Моя бібліотека — навчальний проєкт з дисципліни «Клієнтські технології вебпрограмування».</p>
+    <nav class="site-footer__nav" aria-label="Посилання в підвалі">
       <ul>
         <li><a href="index.html">Каталог</a></li>
         <li><a href="about.html">Про проєкт</a></li>
         <li><a href="admin.html" aria-current="page">Адміністрування</a></li>
       </ul>
     </nav>
-    <address>
+    <address class="site-footer__address">
       Автор: Олексій Євтушенко, група ІНЗ-41с.
       GitHub: <a href="https://github.com/isnastish">github.com/isnastish</a>
     </address>
-    <p><small>© <time datetime="2026">2026</time> Олексій Євтушенко</small></p>
+    <p class="site-footer__copyright"><small>© <time datetime="2026">2026</time> Олексій Євтушенко</small></p>
   </footer>
 </body>
 </html>
