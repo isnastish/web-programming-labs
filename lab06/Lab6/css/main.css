@@ -327,13 +327,9 @@
   }
 
   .site-header__tagline {
-    margin-block: var(--space-xs) var(--space-s);
+    margin-block: var(--space-xs) 0;
     color: var(--color-text-muted);
     font-size: var(--font-size-s);
-  }
-
-  .site-header__login {
-    margin-block-start: var(--space-s);
   }
 
   /* --- Main navigation: the current page is taken from aria-current ------ */
@@ -341,11 +337,6 @@
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .site-nav li {
-    display: inline-block;
-    margin: 0 var(--space-xs) 0 0;
   }
 
   .site-nav a {
@@ -405,10 +396,6 @@
     outline-offset: 3px;
   }
 
-  .button + .button {
-    margin-inline-start: var(--space-s);
-  }
-
   /* --- Back link and breadcrumbs ------------------------------------------ */
   .back-link a {
     font-weight: 600;
@@ -426,14 +413,10 @@
     font-size: var(--font-size-s);
   }
 
-  .breadcrumbs li {
-    display: inline;
-  }
-
   /* Separator comes from CSS, not from a character in the markup */
   .breadcrumbs li + li::before {
     content: "›";
-    margin-inline: 0.5em;
+    margin-inline-end: 0.5em;
     color: var(--color-text-muted);
   }
 
@@ -812,18 +795,13 @@
   }
 
   .site-footer p {
-    margin-block-end: var(--space-s);
+    margin: 0;
   }
 
   .site-footer__nav ul {
-    margin: 0 0 var(--space-s);
+    margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .site-footer__nav li {
-    display: inline-block;
-    margin: 0 var(--space-m) 0 0;
   }
 
   .site-footer__nav a[aria-current="page"] {
@@ -833,7 +811,6 @@
   }
 
   .site-footer__address {
-    margin-block-end: var(--space-s);
     font-style: normal;
   }
 }
@@ -961,6 +938,114 @@
   .form--filters {
     background-color: transparent;
     box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Layer: components (continued) — Flexbox layout (lab 6)
+   One-dimensional layout of the components. Space between items always comes
+   from gap; an auto margin is used only to push an item to the end of an axis.
+   The visual order always follows the markup: no order, no *-reverse.
+   ========================================================================== */
+
+@layer components {
+  /* --- Site header: brand, navigation, search pushed to the end, login ---- */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  .site-header__brand {
+    flex: 0 1 16rem;
+    min-inline-size: 0;
+  }
+
+  /* The auto margin takes all free space of the row, so the search and the
+     login button move to its end */
+  .site-header__search {
+    flex: 0 1 17rem;
+    margin-inline-start: auto;
+  }
+
+  .site-header__login {
+    flex: none;
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  /* Search form: label on its own line, the field takes the rest of the row */
+  .header-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-s);
+  }
+
+  .header-search__label {
+    flex-basis: 100%;
+    font-size: var(--font-size-s);
+    font-weight: 600;
+  }
+
+  .header-search__input {
+    flex: 1 1 8rem;
+    min-inline-size: 0;
+    padding: 0.5em 1em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .header-search .button {
+    flex: none;
+  }
+
+  /* --- Breadcrumbs: the separator is inside its item, so they wrap together */
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) 0.5em;
+  }
+
+  .breadcrumbs li {
+    display: flex;
+    align-items: baseline;
+  }
+
+  /* --- Site footer: blocks spread along the row, copyright on its own row -- */
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-m) var(--space-xl);
+  }
+
+  .site-footer__about {
+    flex: 1 1 16rem;
+  }
+
+  .site-footer__address {
+    flex: 1 1 14rem;
+  }
+
+  .site-footer__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-m);
+  }
+
+  .site-footer__copyright {
+    flex-basis: 100%;
   }
 }
 

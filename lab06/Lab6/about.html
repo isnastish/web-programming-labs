@@ -14,14 +14,23 @@
 
   <!-- Shared header: identical on every page except aria-current -->
   <header class="site-header">
-    <p class="site-header__logo"><a href="index.html">Моя бібліотека</a></p>
-    <p class="site-header__tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
+    <div class="site-header__brand">
+      <p class="site-header__logo"><a href="index.html">Моя бібліотека</a></p>
+      <p class="site-header__tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
+    </div>
     <nav class="site-nav" aria-label="Основна навігація">
       <ul>
         <li><a href="index.html">Каталог</a></li>
         <li><a href="about.html" aria-current="page">Про проєкт</a></li>
       </ul>
     </nav>
+    <search class="site-header__search">
+      <form class="header-search" action="index.html" method="get">
+        <label class="header-search__label" for="site-search">Пошук книги</label>
+        <input class="header-search__input" type="search" id="site-search" name="q" placeholder="Назва, автор" autocomplete="off">
+        <button type="submit" class="button button--primary">Знайти</button>
+      </form>
+    </search>
     <!-- Placeholder for the login modal (later labs) -->
     <button type="button" class="button button--secondary site-header__login">Увійти</button>
   </header>
