@@ -8,5 +8,6 @@
 | 1 | Налаштування середовища розробки, Git і GitHub Pages | [web_programming](https://github.com/isnastish/web_programming) | [відкрити](https://isnastish.github.io/web_programming/) |
 | 2 | Семантична структура та перевірка валідності HTML | [lab02/Lab2](lab02/Lab2/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab02/Lab2/) |
 | 3 | Таблиці, списки, медіа та навігація в HTML5 | [lab03/Lab3](lab03/Lab3/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab03/Lab3/) |
+| 4 | Вебформи та елементи керування | [lab04/Lab4](lab04/Lab4/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab04/Lab4/) |
 
 Лабораторна робота № 1 виконана в окремому репозиторії `web_programming`, усі наступні — тут, кожна у своїй папці `labNN/LabN/`.
