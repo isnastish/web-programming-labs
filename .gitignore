@@ -1,0 +1,18 @@
+# Lab 1 lives in its own repo: github.com/isnastish/web_programming
+lab01/
+
+# Code only: reports, screenshots and notes stay local
+*/report-draft.md
+*/defence.md
+*/YOUR-STEPS.md
+*/screenshots/
+*.docx
+*.pdf
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+*.log
