@@ -43,31 +43,11 @@
       <h2 id="filters-heading">Пошук і фільтри</h2>
       <search>
         <form class="form form--filters" id="filters-form" method="get">
-          <p class="form__field">
+          <p class="form__field form__field--query">
             <label for="filter-query">Назва або автор</label>
             <input type="search" id="filter-query" name="q" autocomplete="off">
           </p>
-          <p class="form__field">
-            <label for="filter-genre">Жанр</label>
-            <select id="filter-genre" name="genre">
-              <option value="">Усі жанри</option>
-              <option value="classic">Класика</option>
-              <option value="sci-fi">Фантастика</option>
-              <option value="fantasy">Фентезі</option>
-              <option value="poetry">Поезія</option>
-              <option value="programming">Програмування</option>
-            </select>
-          </p>
-          <fieldset class="form__group form__group--options">
-            <legend class="form__legend">Стан</legend>
-            <input type="radio" id="filter-status-all" name="status" value="all" checked>
-            <label for="filter-status-all">Усі</label>
-            <input type="radio" id="filter-status-read" name="status" value="read">
-            <label for="filter-status-read">Прочитані</label>
-            <input type="radio" id="filter-status-unread" name="status" value="unread">
-            <label for="filter-status-unread">Непрочитані</label>
-          </fieldset>
-          <p class="form__field">
+          <p class="form__field form__field--sort">
             <label for="filter-sort">Сортувати</label>
             <select id="filter-sort" name="sort">
               <option value="title">за назвою</option>
@@ -75,6 +55,26 @@
               <option value="pages">за кількістю сторінок</option>
             </select>
           </p>
+          <!-- Chips are ordinary radio buttons: keyboard arrows, no JavaScript -->
+          <fieldset class="form__group form__group--chips">
+            <legend class="form__legend">Жанр</legend>
+            <div class="chips">
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="" checked> Усі</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="classic"> Класика</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="sci-fi"> Фантастика</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="fantasy"> Фентезі</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="poetry"> Поезія</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="programming"> Програмування</label>
+            </div>
+          </fieldset>
+          <fieldset class="form__group form__group--chips">
+            <legend class="form__legend">Стан</legend>
+            <div class="chips">
+              <label class="chip"><input class="chip__input" type="radio" name="status" value="all" checked> Усі</label>
+              <label class="chip"><input class="chip__input" type="radio" name="status" value="read"> Прочитані</label>
+              <label class="chip"><input class="chip__input" type="radio" name="status" value="unread"> Непрочитані</label>
+            </div>
+          </fieldset>
           <p class="form__actions">
             <button type="submit" class="button button--primary">Застосувати</button>
             <button type="reset" class="button button--secondary">Скинути</button>

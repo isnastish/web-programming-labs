@@ -1047,6 +1047,97 @@
   .site-footer__copyright {
     flex-basis: 100%;
   }
+
+  /* --- Catalog filters: query and sort share a row, chip groups below ----- */
+  .form--filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-m) var(--space-l);
+    max-inline-size: none;
+  }
+
+  .form--filters > :is(.form__field, .form__group, .form__actions) {
+    margin: 0;
+  }
+
+  /* The query field gets twice as much of the free space as the sort field */
+  .form__field--query {
+    flex: 2 1 16rem;
+  }
+
+  .form__field--sort {
+    flex: 1 1 12rem;
+  }
+
+  /* A chip group is as wide as its chips; groups that do not fit wrap */
+  .form__group--chips {
+    flex: 1 1 auto;
+  }
+
+  .form--filters > .form__actions {
+    flex-basis: 100%;
+  }
+
+  /* --- Chips: radio buttons that look like pills --------------------------- */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35em 1em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* The radio is hidden visually but stays focusable and in the accessibility
+     tree; display: none would remove it from both. It covers the whole chip. */
+  .chip > .chip__input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    border-color: var(--color-text);
+    background-color: var(--color-row);
+  }
+
+  /* Selected: filled with the accent AND marked with a tick, not colour alone */
+  .chip:has(.chip__input:checked) {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .chip:has(.chip__input:checked)::before {
+    content: "✓";
+    margin-inline-end: 0.4em;
+  }
+
+  .chip:has(.chip__input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* --- Form buttons: main and secondary action side by side, wrap if narrow */
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
 }
 
 /* ==========================================================================
