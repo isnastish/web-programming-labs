@@ -427,7 +427,6 @@
 
   /* --- "On this page" box --------------------------------------------------- */
   .page-toc {
-    max-inline-size: 24rem;
     margin-block-end: var(--space-l);
     padding: var(--space-m) var(--space-l);
     border: 1px solid var(--color-border);
@@ -436,7 +435,7 @@
   }
 
   .page-toc__title {
-    margin-block-end: var(--space-xs);
+    margin: 0;
     font-family: var(--font-heading);
     font-weight: 700;
   }
@@ -636,7 +635,7 @@
   }
 
   .book-details__figure img {
-    inline-size: 18rem;
+    inline-size: 100%;
     border-radius: var(--radius-m);
     box-shadow: var(--shadow-card);
   }
@@ -1193,6 +1192,61 @@
     display: flex;
     align-items: baseline;
     gap: 0.4em;
+  }
+
+  /* --- Book details: cover and characteristics side by side --------------- */
+  .book-details__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-l) var(--space-xl);
+    margin-block-end: var(--space-l);
+  }
+
+  /* The cover does not grow past 18rem; the characteristics take the rest
+     and move under the cover when less than 20rem is left */
+  .book-details__figure {
+    flex: 0 1 18rem;
+    margin: 0;
+  }
+
+  .book-details__summary > section {
+    flex: 1 1 20rem;
+    min-inline-size: 0;
+  }
+
+  /* Each term/value pair is a row; every term has the same width, so the
+     values start on one line. On a narrow screen the value wraps under. */
+  .meta-list > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-m);
+  }
+
+  .meta-list dt {
+    flex: 0 0 11rem;
+  }
+
+  .meta-list dd {
+    flex: 1 1 8rem;
+    min-inline-size: 0;
+  }
+
+  /* "On this page": title and links in one row that wraps */
+  .page-toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-l);
+  }
+
+  .page-toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    padding: 0;
+    list-style: none;
   }
 
   /* --- Form buttons: main and secondary action side by side, wrap if narrow */
