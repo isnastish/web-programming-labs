@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Каталог книг — Моя бібліотека | Євтушенко Олексій</title>
+  <title>Каталог книг – Моя бібліотека</title>
   <meta name="description" content="Особиста бібліотека Олексія Євтушенка: каталог книг з жанром, роком видання, кількістю сторінок і позначкою «прочитано».">
   <meta name="author" content="Євтушенко Олексій">
-  <!-- Styles are intentionally not connected in Lab 2; Lab 3 adds ./styles/main.css here -->
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <!-- Styles are intentionally not connected yet; the CSS topic adds them -->
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до змісту</a>
 
-  <header class="site-header" id="top">
-    <p class="logo"><a href="#top">Моя бібліотека</a></p>
+  <!-- Shared header: identical on every page except aria-current -->
+  <header class="site-header">
+    <p class="logo"><a href="index.html">Моя бібліотека</a></p>
     <p class="site-tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
-    <nav class="main-nav" aria-label="Головне меню">
+    <nav class="main-nav" aria-label="Основна навігація">
       <ul>
-        <li><a href="#catalog">Каталог</a></li>
-        <li><a href="#filters">Пошук і фільтри</a></li>
-        <li><a href="#about">Про проєкт</a></li>
-        <li><a href="#contacts">Контакти</a></li>
+        <li><a href="index.html" aria-current="page">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
       </ul>
     </nav>
     <!-- Placeholder for the login modal (later labs) -->
-    <button type="button" class="login-button" id="login-button">Увійти</button>
+    <button type="button" class="login-button">Увійти</button>
   </header>
 
   <main id="main">
@@ -81,7 +81,7 @@
       <ul class="book-list" id="book-list">
         <li>
           <article class="book-card" id="book-1984" aria-labelledby="book-1984-title" data-genre="sci-fi" data-read="true">
-            <h3 class="book-title" id="book-1984-title">1984</h3>
+            <h3 class="book-title" id="book-1984-title"><a href="details.html?id=1984">1984</a></h3>
             <img class="book-cover" src="images/covers/1984-320.jpg"
                  srcset="images/covers/1984-320.jpg 320w, images/covers/1984-640.jpg 640w"
                  sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
@@ -95,7 +95,7 @@
               <dt>Рік видання</dt>
               <dd class="book-year"><time datetime="1949">1949</time></dd>
               <dt>Кількість сторінок</dt>
-              <dd class="book-pages"><data value="328">328</data></dd>
+              <dd class="book-pages"><data value="314">314</data></dd>
               <dt>Стан</dt>
               <dd class="book-status">Прочитано</dd>
             </dl>
@@ -104,7 +104,7 @@
         </li>
         <li>
           <article class="book-card" id="book-dune" aria-labelledby="book-dune-title" data-genre="sci-fi" data-read="true">
-            <h3 class="book-title" id="book-dune-title">Дюна</h3>
+            <h3 class="book-title" id="book-dune-title"><a href="details.html?id=dune">Дюна</a></h3>
             <img class="book-cover" src="images/covers/dune-320.jpg"
                  srcset="images/covers/dune-320.jpg 320w, images/covers/dune-640.jpg 640w"
                  sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
@@ -127,7 +127,7 @@
         </li>
         <li>
           <article class="book-card" id="book-hobbit" aria-labelledby="book-hobbit-title" data-genre="fantasy" data-read="true">
-            <h3 class="book-title" id="book-hobbit-title">Гобіт, або Туди і звідти</h3>
+            <h3 class="book-title" id="book-hobbit-title"><a href="details.html?id=hobbit">Гобіт, або Туди і звідти</a></h3>
             <img class="book-cover" src="images/covers/hobbit-320.jpg"
                  srcset="images/covers/hobbit-320.jpg 320w, images/covers/hobbit-640.jpg 640w"
                  sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
@@ -150,7 +150,7 @@
         </li>
         <li>
           <article class="book-card" id="book-harry-potter" aria-labelledby="book-harry-potter-title" data-genre="fantasy" data-read="true">
-            <h3 class="book-title" id="book-harry-potter-title">Гаррі Поттер і філософський камінь</h3>
+            <h3 class="book-title" id="book-harry-potter-title"><a href="details.html?id=harry-potter">Гаррі Поттер і філософський камінь</a></h3>
             <img class="book-cover" src="images/covers/harry-potter-320.jpg"
                  srcset="images/covers/harry-potter-320.jpg 320w, images/covers/harry-potter-640.jpg 640w"
                  sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
@@ -173,7 +173,7 @@
         </li>
         <li>
           <article class="book-card" id="book-great-gatsby" aria-labelledby="book-great-gatsby-title" data-genre="classic" data-read="false">
-            <h3 class="book-title" id="book-great-gatsby-title">Великий Гетсбі</h3>
+            <h3 class="book-title" id="book-great-gatsby-title"><a href="details.html?id=great-gatsby">Великий Гетсбі</a></h3>
             <img class="book-cover" src="images/covers/great-gatsby-320.jpg"
                  srcset="images/covers/great-gatsby-320.jpg 320w, images/covers/great-gatsby-640.jpg 640w"
                  sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
@@ -196,7 +196,7 @@
         </li>
         <li>
           <article class="book-card" id="book-kobzar" aria-labelledby="book-kobzar-title" data-genre="poetry" data-read="false">
-            <h3 class="book-title" id="book-kobzar-title">Кобзар</h3>
+            <h3 class="book-title" id="book-kobzar-title"><a href="details.html?id=kobzar">Кобзар</a></h3>
             <img class="book-cover" src="images/covers/kobzar-320.jpg"
                  srcset="images/covers/kobzar-320.jpg 320w, images/covers/kobzar-640.jpg 640w"
                  sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
@@ -219,7 +219,7 @@
         </li>
         <li>
           <article class="book-card" id="book-clean-code" aria-labelledby="book-clean-code-title" data-genre="programming" data-read="true">
-            <h3 class="book-title" id="book-clean-code-title">Чистий код</h3>
+            <h3 class="book-title" id="book-clean-code-title"><a href="details.html?id=clean-code">Чистий код</a></h3>
             <img class="book-cover" src="images/covers/clean-code-320.jpg"
                  srcset="images/covers/clean-code-320.jpg 320w, images/covers/clean-code-640.jpg 640w"
                  sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
@@ -242,7 +242,7 @@
         </li>
         <li>
           <article class="book-card" id="book-pragmatic-programmer" aria-labelledby="book-pragmatic-programmer-title" data-genre="programming" data-read="false">
-            <h3 class="book-title" id="book-pragmatic-programmer-title">Прагматичний програміст</h3>
+            <h3 class="book-title" id="book-pragmatic-programmer-title"><a href="details.html?id=pragmatic-programmer">Прагматичний програміст</a></h3>
             <img class="book-cover" src="images/covers/pragmatic-programmer-320.jpg"
                  srcset="images/covers/pragmatic-programmer-320.jpg 320w, images/covers/pragmatic-programmer-640.jpg 640w"
                  sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
@@ -265,23 +265,6 @@
         </li>
       </ul>
     </section>
-
-    <article class="about" id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">Про проєкт</h2>
-      <img class="about-photo" src="images/avatar.png" width="120" height="120"
-           alt="Ініціали ОЄ на бірюзовому тлі" title="Аватар автора: Олексій Євтушенко"
-           loading="lazy">
-      <p>Мене звати Олексій Євтушенко, я студент групи ІНЗ-41с Сумського державного університету. У 21 рік я переїхав до Швеції.</p>
-      <h3>Навіщо цей каталог</h3>
-      <p>Каталог книг — мій проєкт на весь семестр дисципліни «Клієнтські технології вебпрограмування». У кожній наступній лабораторній роботі він стає функціональнішим.</p>
-      <h3>Що буде далі</h3>
-      <ul>
-        <li>стилі й адаптивна сітка карток;</li>
-        <li>фільтрація, пошук і сортування на JavaScript;</li>
-        <li>завантаження книг із REST API;</li>
-        <li>вхід і модальні вікна.</li>
-      </ul>
-    </article>
   </main>
 
   <aside class="sidebar" aria-labelledby="quote-heading">
@@ -294,13 +277,14 @@
     </figure>
   </aside>
 
-  <footer class="site-footer" id="contacts">
-    <h2>Контакти</h2>
+  <!-- Shared footer: identical on every page -->
+  <footer class="site-footer">
+    <p>Моя бібліотека — навчальний проєкт з дисципліни «Клієнтські технології вебпрограмування».</p>
     <address>
-      Автор: Олексій Євтушенко, група ІНЗ-41с.<br>
+      Автор: Олексій Євтушенко, група ІНЗ-41с.
       GitHub: <a href="https://github.com/isnastish">github.com/isnastish</a>
     </address>
-    <p><small>© <time datetime="2026">2026</time> Олексій Євтушенко. Лабораторна робота № 2.</small></p>
+    <p><small>© <time datetime="2026">2026</time> Олексій Євтушенко</small></p>
   </footer>
 </body>
 </html>
