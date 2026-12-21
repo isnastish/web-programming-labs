@@ -221,3 +221,588 @@
     vertical-align: top;
   }
 }
+
+/* ==========================================================================
+   Layer: components
+   BEM blocks. Every selector is a class (plus attributes or pseudo-classes
+   for states that the markup already describes).
+   Layout of blocks into rows and grids comes in labs 6-7 (Flexbox, Grid).
+   ========================================================================== */
+
+@layer components {
+  /* --- Skip link: hidden until it receives keyboard focus ---------------- */
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-s);
+    inset-inline-start: var(--space-s);
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius-m);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* --- Page column -------------------------------------------------------- */
+  .page {
+    max-inline-size: var(--page-width);
+    margin-inline: auto;
+    padding: var(--space-xl) var(--space-m);
+  }
+
+  .page__intro {
+    max-inline-size: var(--measure);
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+  }
+
+  /* Text pages: limit the line length of running text */
+  .page--text :is(p, li, figcaption, address) {
+    max-inline-size: var(--measure);
+  }
+
+  .prose p {
+    max-inline-size: var(--measure);
+  }
+
+  /* --- Site header -------------------------------------------------------- */
+  .site-header {
+    padding-block: var(--space-m);
+    padding-inline: max(var(--space-m), calc((100% - var(--page-width)) / 2 + var(--space-m)));
+    border-block-end: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .site-header__logo {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .site-header__logo a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header__logo a::before {
+    content: "❦ ";
+    color: var(--color-accent);
+  }
+
+  .site-header__tagline {
+    margin-block: var(--space-xs) var(--space-s);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  .site-header__login {
+    margin-block-start: var(--space-s);
+  }
+
+  /* --- Main navigation: the current page is taken from aria-current ------ */
+  .site-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav li {
+    display: inline-block;
+    margin: 0 var(--space-xs) 0 0;
+  }
+
+  .site-nav a {
+    display: inline-block;
+    padding: 0.4em 1em;
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-nav a:hover {
+    border-color: var(--color-border);
+    background-color: var(--color-row);
+  }
+
+  /* "page" on the page itself, "true" on a book page inside the catalog */
+  .site-nav a:is([aria-current="page"], [aria-current="true"]) {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* --- Buttons: primary (submit) and secondary (reset, other) ------------- */
+  .button {
+    display: inline-block;
+    padding: 0.55em 1.25em;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button--primary {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .button--primary:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+  }
+
+  .button--secondary {
+    background-color: transparent;
+    color: var(--color-accent);
+  }
+
+  .button--secondary:hover {
+    background-color: var(--color-row);
+    color: var(--color-accent-hover);
+  }
+
+  .button:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .button + .button {
+    margin-inline-start: var(--space-s);
+  }
+
+  /* --- Back link and breadcrumbs ------------------------------------------ */
+  .back-link a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .back-link a:hover {
+    text-decoration: underline;
+  }
+
+  .breadcrumbs ol {
+    margin: 0 0 var(--space-m);
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-size-s);
+  }
+
+  .breadcrumbs li {
+    display: inline;
+  }
+
+  /* Separator comes from CSS, not from a character in the markup */
+  .breadcrumbs li + li::before {
+    content: "›";
+    margin-inline: 0.5em;
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumbs [aria-current="page"] {
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  /* --- "On this page" box --------------------------------------------------- */
+  .page-toc {
+    max-inline-size: 24rem;
+    margin-block-end: var(--space-l);
+    padding: var(--space-m) var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .page-toc__title {
+    margin-block-end: var(--space-xs);
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  .page-toc ul {
+    margin: 0;
+  }
+
+  /* --- Catalog ---------------------------------------------------------------- */
+  .catalog__count {
+    color: var(--color-text-muted);
+  }
+
+  .catalog__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .catalog__list > li + li {
+    margin-block-start: var(--space-l);
+  }
+
+  /* --- Genre colours: each genre sets the badge tokens for its block ------- */
+  [data-genre="classic"] {
+    --badge-bg: var(--genre-classic-bg);
+    --badge-text: var(--genre-classic-text);
+  }
+
+  [data-genre="sci-fi"] {
+    --badge-bg: var(--genre-sci-fi-bg);
+    --badge-text: var(--genre-sci-fi-text);
+  }
+
+  [data-genre="fantasy"] {
+    --badge-bg: var(--genre-fantasy-bg);
+    --badge-text: var(--genre-fantasy-text);
+  }
+
+  [data-genre="poetry"] {
+    --badge-bg: var(--genre-poetry-bg);
+    --badge-text: var(--genre-poetry-text);
+  }
+
+  [data-genre="programming"] {
+    --badge-bg: var(--genre-programming-bg);
+    --badge-text: var(--genre-programming-text);
+  }
+
+  /* --- Book card -------------------------------------------------------------- */
+  .book-card {
+    max-inline-size: 40rem;
+    padding: var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .book-card__title {
+    margin-block: 0 var(--space-m);
+    font-size: 1.375rem;
+  }
+
+  .book-card__title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .book-card__title a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .book-card__cover {
+    inline-size: 10rem;
+    margin-block-end: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Each term and value sit on one line: a line break is inserted before every
+     term except the first */
+  .book-card__meta {
+    line-height: 2;
+  }
+
+  .book-card__meta dt {
+    display: inline;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+    font-weight: 400;
+  }
+
+  .book-card__meta dt::after {
+    content: ":";
+  }
+
+  .book-card__meta dd {
+    display: inline;
+    margin-inline-start: 0.4em;
+  }
+
+  .book-card__meta dd + dt::before {
+    content: "\A";
+    white-space: pre;
+  }
+
+  .book-card__genre {
+    padding: 0.15em 0.7em;
+    border-radius: var(--radius-pill);
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    font-size: var(--font-size-s);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Numbers stand out: accent colour, bold, digits of equal width */
+  .book-card__pages,
+  .book-card__year {
+    color: var(--color-accent);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .book-card__description {
+    max-inline-size: var(--measure);
+    margin: 0;
+  }
+
+  /* --- Read status: a symbol and the word, never colour alone -------------- */
+  .book-card__status,
+  .status {
+    font-weight: 600;
+  }
+
+  .book-card__status--read,
+  .status--read {
+    color: var(--color-success);
+  }
+
+  .book-card__status--read::before,
+  .status--read::before {
+    content: "✓ ";
+  }
+
+  .book-card__status--unread {
+    color: var(--color-text-muted);
+  }
+
+  .book-card__status--unread::before {
+    content: "○ ";
+  }
+
+  /* A card of an unread book looks different: dashed border, no shadow,
+     muted cover. :has() lets the card react to its status inside. */
+  .book-card:has(.book-card__status--unread) {
+    border-style: dashed;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .book-card:has(.book-card__status--unread) .book-card__cover {
+    filter: grayscale(0.7);
+    opacity: 0.85;
+  }
+
+  /* --- Quote aside on the catalog page --------------------------------------- */
+  .quote {
+    max-inline-size: var(--page-width);
+    margin-inline: auto;
+    padding: 0 var(--space-m) var(--space-l);
+  }
+
+  .quote__text {
+    margin-block-end: var(--space-xs);
+    padding-inline-start: var(--space-m);
+    border-inline-start: 4px solid var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-l);
+    font-style: italic;
+  }
+
+  .quote__text p {
+    margin: 0;
+  }
+
+  .quote__source {
+    color: var(--color-text-muted);
+  }
+
+  .quote__source::before {
+    content: "— ";
+  }
+
+  /* --- Book details page --------------------------------------------------------- */
+  .book-details__author {
+    margin-block-start: calc(-1 * var(--space-xs));
+    color: var(--color-text-muted);
+    font-size: var(--font-size-l);
+  }
+
+  .book-details__figure img {
+    inline-size: 18rem;
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-card);
+  }
+
+  .book-details__figure figcaption,
+  .book-details__source {
+    max-inline-size: var(--measure);
+    margin-block-start: var(--space-s);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  /* --- Definition list: each term/value pair is a separate row --------------- */
+  .meta-list {
+    max-inline-size: 36rem;
+    padding: var(--space-s) var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .meta-list > div {
+    padding-block: var(--space-s);
+  }
+
+  .meta-list > div + div {
+    border-block-start: 1px dashed var(--color-border);
+  }
+
+  .meta-list dt {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .meta-list dd {
+    font-weight: 600;
+  }
+
+  /* --- Data table --------------------------------------------------------------- */
+  .data-table {
+    inline-size: 100%;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .data-table caption {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .data-table thead th {
+    border-block-end: 2px solid var(--color-text);
+    background-color: var(--color-row);
+    font-weight: 700;
+  }
+
+  .data-table tbody tr:nth-child(even) {
+    background-color: var(--color-row);
+  }
+
+  .data-table tbody th {
+    font-weight: 600;
+  }
+
+  .data-table__num {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  /* --- Video and disclosures (about page) ----------------------------------- */
+  .video__player {
+    display: block;
+    border-radius: var(--radius-m);
+    background-color: #000;
+  }
+
+  .video__caption {
+    margin-block-start: var(--space-s);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  .disclosure {
+    max-inline-size: 48rem;
+    margin-block-end: var(--space-s);
+    padding-inline: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .disclosure__summary {
+    padding-block: var(--space-s);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Own marker instead of the triangle: plus when closed, minus when open */
+  .disclosure__summary::marker {
+    content: "+  ";
+    font-weight: 700;
+  }
+
+  .disclosure[open] > .disclosure__summary::marker {
+    content: "−  ";
+  }
+
+  .disclosure[open] > .disclosure__summary {
+    border-block-end: 1px dashed var(--color-border);
+  }
+
+  .disclosure > p {
+    margin-block: var(--space-s) var(--space-m);
+  }
+
+  /* --- Author block (about page) ------------------------------------------------ */
+  .author__avatar {
+    display: block;
+    margin-block-end: var(--space-m);
+    border: 3px solid var(--color-surface);
+    border-radius: 50%;
+    box-shadow: var(--shadow-card);
+  }
+
+  .author__contacts {
+    font-style: normal;
+  }
+
+  /* --- Review section on the book page ------------------------------------------ */
+  .review {
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  /* --- Site footer ----------------------------------------------------------------- */
+  .site-footer {
+    padding-block: var(--space-l);
+    padding-inline: max(var(--space-m), calc((100% - var(--page-width)) / 2 + var(--space-m)));
+    border-block-start: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  .site-footer p {
+    margin-block-end: var(--space-s);
+  }
+
+  .site-footer__nav ul {
+    margin: 0 0 var(--space-s);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__nav li {
+    display: inline-block;
+    margin: 0 var(--space-m) 0 0;
+  }
+
+  .site-footer__nav a[aria-current="page"] {
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+  }
+
+  .site-footer__address {
+    margin-block-end: var(--space-s);
+    font-style: normal;
+  }
+}
