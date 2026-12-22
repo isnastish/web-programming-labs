@@ -6,25 +6,23 @@ import { setupFormValidation } from './form-validation.js';
 import { toIsoDate } from './format.js';
 import { renderPreview } from './preview.js';
 import { BOOK_DEPENDENTS, BOOK_RULES } from './validators.js';
-
 const form = requireElement('#book-form');
 const preview = requireElement('#book-form-preview');
 const template = requireElement('#book-card-template');
-
 function hidePreview() {
-  preview.hidden = true;
+    preview.hidden = true;
 }
-
 setupFormValidation(form, {
-  rules: BOOK_RULES,
-  dependents: BOOK_DEPENDENTS,
-  summary: requireElement('#book-form-summary'),
-  getContext: () => ({ items: books, currentId: null, today: toIsoDate(new Date()) }),
-  // The catalog itself does not change: the new book is only shown
-  onValid: (formData) => {
-    const item = formDataToItem(formData, crypto.randomUUID());
-    renderPreview(preview, item, { template, file: formData.get('cover') });
-  },
-  onInvalid: hidePreview,
-  onReset: hidePreview,
+    rules: BOOK_RULES,
+    dependents: BOOK_DEPENDENTS,
+    summary: requireElement('#book-form-summary'),
+    getContext: () => ({ items: books, currentId: null, today: toIsoDate(new Date()) }),
+    // The catalog itself does not change: the new book is only shown
+    onValid: (formData) => {
+        const item = formDataToItem(formData, crypto.randomUUID());
+        renderPreview(preview, item, { template, file: formData.get('cover') });
+    },
+    onInvalid: hidePreview,
+    onReset: hidePreview,
 });
+//# sourceMappingURL=admin-page.js.map
