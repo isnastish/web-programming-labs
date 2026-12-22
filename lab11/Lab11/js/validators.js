@@ -2,8 +2,7 @@
 // Everything that can change comes in the context: catalog, today's date,
 // values of other fields and limits from the field attributes.
 import { normalize } from './collection.js';
-import { normalizeText } from './form-data.js';
-import { formatSymbolCount } from './format.js';
+import { formatSymbolCount, normalizeText } from './format.js';
 const isSameText = (a, b) => normalize(normalizeText(a)) === normalize(normalizeText(b));
 // minlength counts spaces and ignores values set by a script; this rule does not
 export function validateTrimmedLength(value, context) {

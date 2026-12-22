@@ -2,8 +2,7 @@
 // Everything that can change comes in the context: catalog, today's date,
 // values of other fields and limits from the field attributes.
 import { normalize } from './collection.js';
-import { normalizeText } from './form-data.js';
-import { formatSymbolCount } from './format.js';
+import { formatSymbolCount, normalizeText } from './format.js';
 
 const isSameText = (a, b) => normalize(normalizeText(a)) === normalize(normalizeText(b));
 

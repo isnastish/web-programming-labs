@@ -1,13 +1,6 @@
 import { SORT_KEYS } from './collection.js';
-import { GENRES, STATUS_FILTERS } from './format.js';
-// State of the filters. Its keys are the name attributes of the form fields,
-// and DEFAULT_STATE repeats the initial values in the markup.
-export const DEFAULT_STATE = Object.freeze({
-    query: '',
-    genre: 'all',
-    status: 'all',
-    sort: 'title-asc',
-});
+import { GENRES } from './types/book.js';
+import { DEFAULT_STATE, STATUS_FILTERS } from './types/filter-state.js';
 export function readFilterState(form) {
     const data = new FormData(form);
     return {

@@ -1,9 +1,5 @@
 // Pure conversion between form values and the book model (docs/model.md).
-
-// Trims the text and replaces repeated spaces with one
-export function normalizeText(text) {
-  return text.trim().replace(/\s+/g, ' ');
-}
+import { normalizeText } from './format.js';
 
 function toText(value) {
   const text = normalizeText(String(value ?? ''));

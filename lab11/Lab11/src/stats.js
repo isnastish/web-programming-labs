@@ -1,5 +1,6 @@
 import { calculateStats, countByCategory } from './collection.js';
-import { formatAverage, formatGenre, formatNumber, GENRES } from './format.js';
+import { formatAverage, formatGenre, formatNumber } from './format.js';
+import { GENRES } from './types/book.js';
 
 const NO_VALUE = '–';
 

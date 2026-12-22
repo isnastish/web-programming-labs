@@ -6,20 +6,17 @@ const averageFormat = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 }
 // otherwise a time zone behind UTC would show the previous day.
 const dateFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'long', timeZone: 'UTC' });
 const pluralRules = new Intl.PluralRules(LOCALE);
-const GENRE_LABELS = {
-    classic: 'Класика',
-    modern: 'Сучасна проза',
-    'sci-fi': 'Фантастика',
-    fantasy: 'Фентезі',
-    poetry: 'Поезія',
-    detective: 'Детектив',
-    programming: 'Програмування',
+const STATUS_FILTER_LABELS = {
+    all: 'Усі',
+    read: 'Прочитані',
+    unread: 'Непрочитані',
 };
-export const GENRES = Object.keys(GENRE_LABELS);
-const STATUS_FILTER_LABELS = { all: 'Усі', read: 'Прочитані', unread: 'Непрочитані' };
-export const STATUS_FILTERS = Object.keys(STATUS_FILTER_LABELS);
 const SYMBOL_FORMS = { one: 'символ', few: 'символи', many: 'символів', other: 'символу' };
 const BOOK_FORMS = { one: 'книга', few: 'книги', many: 'книг', other: 'книги' };
+// Trims the text and replaces repeated spaces with one
+export function normalizeText(text) {
+    return text.trim().replace(/\s+/g, ' ');
+}
 export function formatNumber(value) {
     return numberFormat.format(value);
 }
@@ -35,8 +32,17 @@ export function toIsoDate(date) {
     const day = String(date.getDate()).padStart(2, '0');
     return `${date.getFullYear()}-${month}-${day}`;
 }
+// select() is typed for all languages, so "zero" and "two" need a branch too
 export function pluralize(count, forms) {
-    return forms[pluralRules.select(count)];
+    const rule = pluralRules.select(count);
+    switch (rule) {
+        case 'one':
+        case 'few':
+        case 'many':
+            return forms[rule];
+        default:
+            return forms.other;
+    }
 }
 export function formatBookCount(count) {
     return `${formatNumber(count)} ${pluralize(count, BOOK_FORMS)}`;
@@ -47,11 +53,31 @@ export function formatSymbolCount(count) {
 export function formatFoundCount(found, total) {
     return `Знайдено: ${formatBookCount(found)} з ${formatNumber(total)}.`;
 }
+// A genre without its own case makes the assignment to never an error
 export function formatGenre(genre) {
-    return GENRE_LABELS[genre] ?? genre;
+    switch (genre) {
+        case 'classic':
+            return 'Класика';
+        case 'modern':
+            return 'Сучасна проза';
+        case 'sci-fi':
+            return 'Фантастика';
+        case 'fantasy':
+            return 'Фентезі';
+        case 'poetry':
+            return 'Поезія';
+        case 'detective':
+            return 'Детектив';
+        case 'programming':
+            return 'Програмування';
+        default: {
+            const unexpected = genre;
+            return unexpected;
+        }
+    }
 }
 export function formatStatusFilter(status) {
-    return STATUS_FILTER_LABELS[status] ?? status;
+    return STATUS_FILTER_LABELS[status];
 }
 export function formatReadStatus(isRead) {
     return isRead ? 'Прочитано' : 'Не прочитано';
