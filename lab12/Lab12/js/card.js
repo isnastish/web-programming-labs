@@ -27,8 +27,8 @@ export function createCard(book, template, { query = '', isFavorite = false } = 
     card.id = `book-${book.id}`;
     card.dataset.id = book.id;
     card.dataset.genre = book.genre;
-    card.setAttribute('aria-labelledby', titleId);
     showReadStatus(card, book.isRead);
+    card.setAttribute('aria-labelledby', titleId);
     const title = requireElement('.book-card__title', HTMLHeadingElement, card);
     title.id = titleId;
     const link = requireElement('a', HTMLAnchorElement, title);
