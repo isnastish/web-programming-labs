@@ -1402,7 +1402,37 @@
     gap: var(--space-xs) var(--space-s);
   }
 
-  /* ==== end of grid block ==== */
+  /* --- Pseudo-classes and pseudo-elements on grid items --------------------- */
+  /* Every second term/value pair is shaded, so a row is easy to follow */
+  .meta-list > div:nth-child(even) {
+    background-color: var(--color-row);
+  }
+
+  /* The only book left after filtering stands in the middle of the list */
+  .catalog__item:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: 20rem;
+  }
+
+  /* Genre strip on the top edge of a card. ::before of a grid container is a
+     grid item: without position: absolute it takes the first row and moves
+     the title, cover and the other parts one row down. */
+  .book-card {
+    position: relative;
+  }
+
+  .book-card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: var(--space-l);
+    block-size: 0.375rem;
+    border-end-start-radius: var(--radius-m);
+    border-end-end-radius: var(--radius-m);
+    background-color: var(--badge-text);
+  }
 }
 
 /* ==========================================================================
