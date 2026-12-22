@@ -3,6 +3,9 @@
 
 const LOCALE = 'uk-UA';
 
+// Created once: a new collator for every comparison would be slow
+const collator = new Intl.Collator(LOCALE);
+
 export function normalize(text) {
   return text.trim().toLocaleLowerCase(LOCALE);
 }
@@ -25,4 +28,43 @@ export function filterByCategory(books, genre) {
 
 export function filterByStatus(books, status) {
   return status === 'all' ? books : books.filter((book) => book.isRead === (status === 'read'));
+}
+
+export function compareByTitle(a, b) {
+  return collator.compare(a.title, b.title);
+}
+
+export function compareByPagesAsc(a, b) {
+  return a.pages - b.pages;
+}
+
+export function compareByYearAsc(a, b) {
+  return a.year - b.year;
+}
+
+// Dates are YYYY-MM-DD strings, so alphabetical order is chronological
+export function compareByDateDesc(a, b) {
+  return b.addedAt.localeCompare(a.addedAt);
+}
+
+// Keys are the values of the sort list in the filter form
+const COMPARATORS = {
+  'title-asc': compareByTitle,
+  'year-asc': compareByYearAsc,
+  'pages-asc': compareByPagesAsc,
+  'pages-desc': (a, b) => compareByPagesAsc(b, a),
+  'date-desc': compareByDateDesc,
+};
+
+export const SORT_KEYS = Object.keys(COMPARATORS);
+
+export function getComparator(sortKey) {
+  return COMPARATORS[sortKey] ?? compareByTitle;
+}
+
+// Filters first, then sorts what is left. Always returns a new array.
+export function applyFilters(books, state) {
+  const found = filterByQuery(books, state.query);
+  return filterByStatus(filterByCategory(found, state.genre), state.status)
+    .toSorted(getComparator(state.sort));
 }
