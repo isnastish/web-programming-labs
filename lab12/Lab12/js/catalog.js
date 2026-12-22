@@ -35,8 +35,7 @@ export function createNothingFound(state, formId) {
     item.append(createResetButton(formId));
     return item;
 }
-// Replaces the whole list in one call. total is the size of the whole catalog:
-// it tells "no books at all" from "no books for these filters".
+// Replaces the whole list in one call. The total tells "no books at all" from "no books for these filters".
 export function renderCatalog(list, books, template, { state, total, favorites, formId }) {
     if (total === 0) {
         list.replaceChildren(createEmptyState('У каталозі ще немає книг.'));

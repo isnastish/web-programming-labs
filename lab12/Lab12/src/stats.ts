@@ -1,10 +1,11 @@
 import { calculateStats, countByCategory } from './collection.js';
 import { formatAverage, formatGenre, formatNumber } from './format.js';
 import { GENRES } from './types/book.js';
+import type { Book } from './types/book.js';
 
 const NO_VALUE = '–';
 
-function createStat(term, value) {
+function createStat(term: string, value: string): HTMLDivElement {
   const pair = document.createElement('div');
   const dt = document.createElement('dt');
   const dd = document.createElement('dd');
@@ -14,12 +15,12 @@ function createStat(term, value) {
   return pair;
 }
 
-function formatOrDash(value, format) {
+function formatOrDash(value: number | null, format: (value: number) => string): string {
   return value === null ? NO_VALUE : format(value);
 }
 
 // Describes exactly the books it is given: the ones shown in the catalog.
-export function renderStats(container, books) {
+export function renderStats(container: HTMLElement, books: readonly Book[]): void {
   const stats = calculateStats(books);
   const counts = countByCategory(books);
   const genres = GENRES.filter((genre) => counts[genre] > 0);

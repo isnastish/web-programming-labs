@@ -1,7 +1,16 @@
 import { createCard } from './card.js';
 import { formatGenre, formatStatusFilter } from './format.js';
+import type { Book } from './types/book.js';
+import type { FilterState } from './types/filter-state.js';
 
-export function createEmptyState(message) {
+export interface CatalogView {
+  state: FilterState;
+  total: number;                   // size of the whole catalog
+  favorites: ReadonlySet<string>;  // book ids
+  formId: string;
+}
+
+export function createEmptyState(message: string): HTMLLIElement {
   const item = document.createElement('li');
   item.className = 'catalog__empty';
   const text = document.createElement('p');
@@ -11,8 +20,8 @@ export function createEmptyState(message) {
 }
 
 // Names the conditions, for example: запит «кава», жанр «Детектив»
-export function describeFilters(state) {
-  const parts = [];
+export function describeFilters(state: FilterState): string {
+  const parts: string[] = [];
   const query = state.query.trim();
   if (query !== '') {
     parts.push(`запит «${query}»`);
@@ -25,7 +34,7 @@ export function describeFilters(state) {
 }
 
 // type="reset" with the form attribute resets the filter form from outside it
-function createResetButton(formId) {
+function createResetButton(formId: string): HTMLButtonElement {
   const button = document.createElement('button');
   button.type = 'reset';
   button.setAttribute('form', formId);
@@ -34,15 +43,19 @@ function createResetButton(formId) {
   return button;
 }
 
-export function createNothingFound(state, formId) {
+export function createNothingFound(state: FilterState, formId: string): HTMLLIElement {
   const item = createEmptyState(`Нічого не знайдено: ${describeFilters(state)}.`);
   item.append(createResetButton(formId));
   return item;
 }
 
-// Replaces the whole list in one call. total is the size of the whole catalog:
-// it tells "no books at all" from "no books for these filters".
-export function renderCatalog(list, books, template, { state, total, favorites, formId }) {
+// Replaces the whole list in one call. The total tells "no books at all" from "no books for these filters".
+export function renderCatalog(
+  list: HTMLUListElement,
+  books: readonly Book[],
+  template: HTMLTemplateElement,
+  { state, total, favorites, formId }: CatalogView,
+): void {
   if (total === 0) {
     list.replaceChildren(createEmptyState('У каталозі ще немає книг.'));
     return;
