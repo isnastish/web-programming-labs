@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог книг – Моя бібліотека</title>
+  <meta name="description" content="Особиста бібліотека Олексія Євтушенка: каталог книг з жанром, роком видання, кількістю сторінок і позначкою «прочитано».">
+  <meta name="author" content="Євтушенко Олексій">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="layout">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- Shared header: identical on every page except aria-current -->
+  <header class="site-header">
+    <div class="site-header__brand">
+      <p class="site-header__logo"><a href="index.html">Моя бібліотека</a></p>
+      <p class="site-header__tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
+    </div>
+    <div class="site-header__menu">
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul>
+          <li><a href="index.html" aria-current="page">Каталог</a></li>
+          <li><a href="about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+      <!-- Live region: js/actions.js changes only its text -->
+      <p class="site-header__favorites" id="favorites-count" aria-live="polite">У вибраному 0 книг</p>
+    </div>
+    <search class="site-header__search">
+      <form class="header-search" action="index.html" method="get">
+        <label class="header-search__label" for="site-search">Пошук книги</label>
+        <input class="header-search__input" type="search" id="site-search" name="q" placeholder="Назва, автор" autocomplete="off">
+        <button type="submit" class="button button--primary">Знайти</button>
+      </form>
+    </search>
+    <!-- Placeholder for the login modal (later labs) -->
+    <button type="button" class="button button--secondary site-header__login">Увійти</button>
+  </header>
+
+  <main id="main" class="page">
+    <h1>Каталог книг</h1>
+    <p class="page__intro">Книги, які я прочитав або збираюся прочитати: від класики й фантастики до книг про програмування.</p>
+
+    <section class="filters" id="filters" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Пошук і фільтри</h2>
+      <search>
+        <form class="form form--filters" id="filters-form" method="get">
+          <p class="form__field form__field--query">
+            <label for="filter-query">Назва або автор</label>
+            <input type="search" id="filter-query" name="q" autocomplete="off">
+          </p>
+          <p class="form__field form__field--sort">
+            <label for="filter-sort">Сортувати</label>
+            <select id="filter-sort" name="sort">
+              <option value="title">за назвою</option>
+              <option value="year">за роком видання</option>
+              <option value="pages">за кількістю сторінок</option>
+            </select>
+          </p>
+          <!-- Chips are ordinary radio buttons: keyboard arrows, no JavaScript -->
+          <fieldset class="form__group form__group--chips">
+            <legend class="form__legend">Жанр</legend>
+            <div class="chips">
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="" checked> Усі</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="classic"> Класика</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="sci-fi"> Фантастика</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="fantasy"> Фентезі</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="poetry"> Поезія</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="programming"> Програмування</label>
+            </div>
+          </fieldset>
+          <fieldset class="form__group form__group--chips">
+            <legend class="form__legend">Стан</legend>
+            <div class="chips">
+              <label class="chip"><input class="chip__input" type="radio" name="status" value="all" checked> Усі</label>
+              <label class="chip"><input class="chip__input" type="radio" name="status" value="read"> Прочитані</label>
+              <label class="chip"><input class="chip__input" type="radio" name="status" value="unread"> Непрочитані</label>
+            </div>
+          </fieldset>
+          <p class="form__actions">
+            <button type="submit" class="button button--primary">Застосувати</button>
+            <button type="reset" class="button button--secondary">Скинути</button>
+          </p>
+        </form>
+      </search>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Книги</h2>
+      <p class="catalog__count" id="catalog-count"></p>
+      <noscript>
+        <p class="notice">Каталог будує JavaScript. Увімкніть його в налаштуваннях браузера, щоб побачити книги.</p>
+      </noscript>
+
+      <!-- Filled by js/main.js -->
+      <ul class="catalog__list" id="book-list"></ul>
+
+      <!-- One card without data: js/card.js clones it for every book -->
+      <template id="book-card-template">
+        <li class="catalog__item">
+          <article class="book-card">
+            <h3 class="book-card__title"><a href="details.html"></a></h3>
+            <img class="book-card__cover" src="data:," sizes="240px" width="160" height="240" alt="" loading="lazy">
+            <p class="book-card__author"></p>
+            <!-- Keeps its grid row even while the description is hidden -->
+            <div class="book-card__text">
+              <p class="book-card__description" hidden></p>
+            </div>
+            <div class="book-card__actions">
+              <button type="button" class="card-button card-button--favorite" data-action="favorite" aria-pressed="false">У вибране</button>
+              <button type="button" class="card-button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+            </div>
+            <div class="book-card__footer">
+              <dl class="book-card__tags">
+                <div>
+                  <dt class="visually-hidden">Жанр</dt>
+                  <dd class="book-card__genre"></dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">Стан</dt>
+                  <dd class="book-card__status"></dd>
+                </div>
+              </dl>
+              <dl class="book-card__stats">
+                <div>
+                  <dt>Сторінок</dt>
+                  <dd class="book-card__pages"><data value=""></data></dd>
+                </div>
+                <div>
+                  <dt>Рік</dt>
+                  <dd class="book-card__year"><time datetime="2026"></time></dd>
+                </div>
+              </dl>
+              <p class="book-card__added">Додано <time datetime="2026-01-01"></time></p>
+            </div>
+          </article>
+        </li>
+      </template>
+    </section>
+  </main>
+
+  <aside class="quote" aria-labelledby="quote-heading">
+    <h2 id="quote-heading">Цитата</h2>
+    <figure class="quote__figure">
+      <blockquote class="quote__text">
+        <p>Хто багато читає, той багато знає.</p>
+      </blockquote>
+      <figcaption class="quote__source">Українське прислів'я</figcaption>
+    </figure>
+  </aside>
+
+  <!-- Shared footer: identical on every page except aria-current -->
+  <footer class="site-footer">
+    <p class="site-footer__about">Моя бібліотека — навчальний проєкт з дисципліни «Клієнтські технології вебпрограмування».</p>
+    <nav class="site-footer__nav" aria-label="Посилання в підвалі">
+      <ul>
+        <li><a href="index.html" aria-current="page">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+        <li><a href="admin.html">Адміністрування</a></li>
+      </ul>
+    </nav>
+    <address class="site-footer__address">
+      Автор: Олексій Євтушенко, група ІНЗ-41с.
+      GitHub: <a href="https://github.com/isnastish">github.com/isnastish</a>
+    </address>
+    <p class="site-footer__copyright"><small>© <time datetime="2026">2026</time> Олексій Євтушенко</small></p>
+  </footer>
+</body>
+</html>

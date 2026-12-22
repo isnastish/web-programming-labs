@@ -1,0 +1,50 @@
+// Pure functions: values in, strings out. No DOM access.
+
+const LOCALE = 'uk-UA';
+
+const numberFormat = new Intl.NumberFormat(LOCALE);
+// Dates are parsed as midnight UTC, so they are formatted in UTC too;
+// otherwise a time zone behind UTC would show the previous day.
+const dateFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'long', timeZone: 'UTC' });
+const pluralRules = new Intl.PluralRules(LOCALE);
+
+const GENRE_LABELS = {
+  classic: 'Класика',
+  'sci-fi': 'Фантастика',
+  fantasy: 'Фентезі',
+  poetry: 'Поезія',
+  programming: 'Програмування',
+};
+
+const BOOK_FORMS = { one: 'книга', few: 'книги', many: 'книг', other: 'книги' };
+
+export function formatNumber(value) {
+  return numberFormat.format(value);
+}
+
+export function formatDate(isoDate) {
+  return dateFormat.format(new Date(isoDate));
+}
+
+export function pluralize(count, forms) {
+  return forms[pluralRules.select(count)];
+}
+
+export function formatBookCount(count) {
+  return `${formatNumber(count)} ${pluralize(count, BOOK_FORMS)}`;
+}
+
+export function formatGenre(genre) {
+  return GENRE_LABELS[genre] ?? genre;
+}
+
+export function formatReadStatus(isRead) {
+  return isRead ? 'Прочитано' : 'Не прочитано';
+}
+
+// baseUrl is a parameter, so the function does not depend on the current page.
+export function buildDetailsUrl(id, baseUrl) {
+  const url = new URL('details.html', baseUrl);
+  url.searchParams.set('id', id);
+  return url.href;
+}
