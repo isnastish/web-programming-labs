@@ -15,5 +15,6 @@
 | 8 | Динамічні сторінки на JavaScript | [lab08/Lab8](lab08/Lab8/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab08/Lab8/) |
 | 9 | Пошук, фільтрація, сортування та статистика каталогу | [lab09/Lab9](lab09/Lab9/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab09/Lab9/) |
 | 10 | Валідація даних користувача засобами JavaScript | [lab10/Lab10](lab10/Lab10/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab10/Lab10/) |
+| 11 | Переведення клієнтського коду на TypeScript | [lab11/Lab11](lab11/Lab11/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab11/Lab11/) |
 
 Лабораторна робота № 1 виконана в окремому репозиторії `web_programming`, усі наступні — тут, кожна у своїй папці `labNN/LabN/`.

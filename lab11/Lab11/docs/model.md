@@ -8,7 +8,7 @@
 
 | `name` | Що це | Тип даних | Тип TypeScript | Елемент керування | Вбудовані обмеження | Власні правила (ЛР10) |
 |---|---|---|---|---|---|---|
-| `id` | ідентифікатор книги | рядок | `readonly string` | `input type="hidden"` (лише у формі редагування) | — | нова книга отримує `crypto.randomUUID()` |
+| `id` | ідентифікатор книги | рядок | `string` (`readonly`) | `input type="hidden"` (лише у формі редагування) | — | нова книга отримує `crypto.randomUUID()` |
 | `title` | назва | рядок | `string` | `input type="text"` | `required`, `minlength="1"`, `maxlength="120"` | довжина після `trim`; унікальна в межах одного автора |
 | `author` | автор | рядок | `string` | `input type="text"` + `datalist` наявних авторів | `required`, `minlength="2"`, `maxlength="100"` | довжина після `trim`; зміна автора повторно перевіряє `title` |
 | `isbn` | ISBN одного з видань | рядок | `string` | `input type="text"` | `required`, `pattern="97[89](-?[0-9]){10}"`: 13 цифр, починається з 978 або 979, дефіси необов'язкові | контрольна цифра ISBN-13 |
@@ -49,7 +49,7 @@
 
 | `name` | Що це | Тип даних | Тип TypeScript | Елемент керування | Вбудовані обмеження | Власні правила (ЛР10) |
 |---|---|---|---|---|---|---|
-| `bookId` | книга, до якої відгук | рядок | `readonly string` | `input type="hidden"` | значення `id` книги | — |
+| `bookId` | книга, до якої відгук | рядок | `string` (`readonly`) | `input type="hidden"` | значення `id` книги | — |
 | `name` | ім'я відвідувача | рядок | `string \| null` | `input type="text"` | `autocomplete="name"`, `maxlength="60"`, необов'язкове | — |
 | `email` | електронна пошта | рядок | `string` | `input type="email"` | `required`, `autocomplete="email"`, `maxlength="254"` | — |
 | `phone` | телефон | рядок | `string \| null` | `input type="tel"` | `autocomplete="tel"`, `pattern="\+380[0-9]{9}"`, необов'язкове | — |
