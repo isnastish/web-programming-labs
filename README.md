@@ -16,5 +16,6 @@
 | 9 | Пошук, фільтрація, сортування та статистика каталогу | [lab09/Lab9](lab09/Lab9/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab09/Lab9/) |
 | 10 | Валідація даних користувача засобами JavaScript | [lab10/Lab10](lab10/Lab10/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab10/Lab10/) |
 | 11 | Переведення клієнтського коду на TypeScript | [lab11/Lab11](lab11/Lab11/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab11/Lab11/) |
+| 12 | Типізація роботи з DOM і подіями: завершення переведення проєкту на TypeScript | [lab12/Lab12](lab12/Lab12/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab12/Lab12/) |
 
 Лабораторна робота № 1 виконана в окремому репозиторії `web_programming`, усі наступні — тут, кожна у своїй папці `labNN/LabN/`.

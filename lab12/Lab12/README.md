@@ -1,26 +1,29 @@
-# Лабораторна робота № 11 — Переведення клієнтського коду на TypeScript
+# Лабораторна робота № 12 — Типізація роботи з DOM і подіями: завершення переведення проєкту на TypeScript
 
 **Дисципліна:** Клієнтські технології вебпрограмування
 **Виконавець:** Євтушенко Олексій, група ІНЗ-41с
 **Проєкт семестру:** варіант 1 — бібліотека книг
 
 ## Опис
-Модулі без звернень до DOM переведено на TypeScript. Модулі DOM і точки входу лишилися на JavaScript до ЛР12. Сайт працює так само, як після ЛР10.
+Увесь код у `src/` написано на TypeScript, параметри `allowJs` і `checkJs` вилучено. Сайт працює так само, як після ЛР10; у картці з'явилася кнопка «Позначити прочитаною».
 
-- типи моделі, стану фільтрів і контексту валідації — у `src/types/`, словник — у `docs/model.md`;
-- переліки значень записано один раз масивами `as const`, типи виведено з них;
-- компілятор перевіряє, що кожен жанр має підпис і лічильник, а кожен ключ сортування — функцію;
-- `lookupItem` повертає розрізнюване об'єднання «знайдено / не знайдено».
+- `requireElement` перевіряє клас елемента під час виконання;
+- значення з форм, адреси й атрибутів проходять перевірки з `guards.ts`;
+- дії картки — перелік `as const` і вичерпний `switch`;
+- `formDataToItem` повертає книгу або назву поля з помилкою.
 
 ## Структура
 ```
-Lab11/
+Lab12/
 ├── index.html, details.html, about.html, admin.html, admin-edit.html
 ├── css/main.css
-├── src/                  – вихідний код
+├── src/
 │   ├── types/            – book.ts, review.ts, filter-state.ts, validation.ts
 │   ├── data.ts, format.ts, collection.ts, debounce.ts, validators.ts
-│   └── *.js              – модулі DOM і точки входу (до ЛР12)
+│   ├── guards.ts, form-values.ts, form-fields.ts, dom.ts
+│   ├── card.ts, catalog.ts, stats.ts, highlight.ts, actions.ts, filters.ts, details.ts
+│   ├── messages.ts, form-validation.ts, form-data.ts, preview.ts
+│   └── main.ts, details-page.ts, admin-page.ts, admin-edit-page.ts, feedback.ts – точки входу
 ├── js/                   – результат компіляції, не редагувати
 ├── docs/model.md         – словник полів моделі
 ├── package.json, package-lock.json, tsconfig.json
