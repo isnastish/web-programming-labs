@@ -1,0 +1,8 @@
+{
+  "name": "web-programming-lab11",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
