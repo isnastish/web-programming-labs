@@ -1284,13 +1284,13 @@
   }
 
   /* --- Card: subgrid on two levels ------------------------------------------ */
-  /* Five rows: title, cover, author, description, footer. A subgrid passes its
+  /* Six rows: title, cover, author, text, buttons, footer. A subgrid passes its
      tracks only to direct children, so the list item takes the rows of the
      catalog first and then hands them over to the card inside it. */
   .catalog__item,
   .book-card {
     display: grid;
-    grid-row: span 5;
+    grid-row: span 6;
     grid-template-rows: subgrid;
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--space-s);
@@ -1445,6 +1445,57 @@
     margin: 0;
     color: var(--color-text-muted);
     font-size: var(--font-size-s);
+  }
+
+  .book-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  /* The state lives in ARIA attributes; the look follows them */
+  .card-button {
+    flex: 1 1 auto;
+    padding: var(--space-xs) var(--space-s);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-m);
+    background-color: transparent;
+    color: var(--color-accent);
+    font: inherit;
+    font-size: var(--font-size-s);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .card-button:hover {
+    background-color: var(--color-row);
+  }
+
+  .card-button[aria-pressed="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .card-button[aria-expanded="true"] {
+    border-style: dashed;
+    background-color: var(--color-row);
+  }
+
+  /* The star changes shape too, so the state is not shown by colour alone */
+  .card-button--favorite::before {
+    content: "☆ ";
+  }
+
+  .card-button--favorite[aria-pressed="true"]::before {
+    content: "★ ";
+  }
+
+  .site-header__favorites {
+    margin: 0;
+    padding-inline: var(--space-m);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+    font-weight: 600;
   }
 
   /* Message for visitors without JavaScript */

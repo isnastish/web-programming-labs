@@ -44,7 +44,14 @@ export function createCard(book, template) {
   added.textContent = formatDate(book.addedAt);
 
   const description = card.querySelector('.book-card__description');
+  description.id = `description-${book.id}`;
   description.textContent = book.description;
+
+  // The buttons have the same text in every card, so each refers to its title
+  for (const button of card.querySelectorAll('[data-action]')) {
+    button.setAttribute('aria-describedby', titleId);
+  }
+  card.querySelector('[data-action="toggle-description"]').setAttribute('aria-controls', description.id);
 
   return fragment.firstElementChild;
 }

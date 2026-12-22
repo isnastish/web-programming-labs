@@ -19,12 +19,16 @@
       <p class="site-header__logo"><a href="index.html">Моя бібліотека</a></p>
       <p class="site-header__tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
     </div>
-    <nav class="site-nav" aria-label="Основна навігація">
-      <ul>
-        <li><a href="index.html" aria-current="page">Каталог</a></li>
-        <li><a href="about.html">Про проєкт</a></li>
-      </ul>
-    </nav>
+    <div class="site-header__menu">
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul>
+          <li><a href="index.html" aria-current="page">Каталог</a></li>
+          <li><a href="about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+      <!-- Live region: js/actions.js changes only its text -->
+      <p class="site-header__favorites" id="favorites-count" aria-live="polite">У вибраному 0 книг</p>
+    </div>
     <search class="site-header__search">
       <form class="header-search" action="index.html" method="get">
         <label class="header-search__label" for="site-search">Пошук книги</label>
@@ -103,7 +107,11 @@
             <p class="book-card__author"></p>
             <!-- Keeps its grid row even while the description is hidden -->
             <div class="book-card__text">
-              <p class="book-card__description"></p>
+              <p class="book-card__description" hidden></p>
+            </div>
+            <div class="book-card__actions">
+              <button type="button" class="card-button card-button--favorite" data-action="favorite" aria-pressed="false">У вибране</button>
+              <button type="button" class="card-button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
             </div>
             <div class="book-card__footer">
               <dl class="book-card__tags">
