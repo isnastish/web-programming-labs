@@ -6,7 +6,13 @@ import { applyFilters } from './collection.js';
 import { books } from './data.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
-import { DEFAULT_STATE, readFilterState } from './filters.js';
+import {
+  buildFilterUrl,
+  DEFAULT_STATE,
+  parseFilterState,
+  readFilterState,
+  writeFilterState,
+} from './filters.js';
 import { formatFoundCount } from './format.js';
 import { renderStats } from './stats.js';
 
@@ -20,7 +26,7 @@ const catalogCount = requireElement('#catalog-count');
 const favoritesCount = requireElement('#favorites-count');
 
 const favorites = new Set();
-let state = DEFAULT_STATE;
+let state = parseFilterState(window.location.search);
 
 function updatePage(nextState) {
   state = nextState;
@@ -33,6 +39,7 @@ function updatePage(nextState) {
   });
   renderStats(stats, found);
   catalogCount.textContent = formatFoundCount(found.length, books.length);
+  history.replaceState(null, '', buildFilterUrl(state, window.location.href));
 }
 
 const updateAfterPause = debounce(() => updatePage(readFilterState(form)), SEARCH_DELAY_MS);
@@ -69,4 +76,5 @@ form.addEventListener('reset', () => {
 
 list.addEventListener('click', createCatalogClickHandler(favoritesCount, favorites));
 
+writeFilterState(form, state);
 updatePage(state);
