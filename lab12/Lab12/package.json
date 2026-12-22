@@ -1,0 +1,14 @@
+{
+  "name": "web-programming-lab12",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "checks": "tsc && node js/checks.js"
+  }
+}
