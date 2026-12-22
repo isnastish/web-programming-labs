@@ -1321,13 +1321,9 @@
     margin-block: 0;
   }
 
-  /* The author stands right under the title, the back link away from the form */
+  /* The author stands right under the title */
   .book-details > .book-details__author {
     margin-block-start: calc(-1 * var(--space-m));
-  }
-
-  .book-details {
-    margin-block-end: var(--space-l);
   }
 
   .book-details__figure {
@@ -1400,6 +1396,11 @@
   .form--grid > .form__group--options {
     grid-template-columns: repeat(auto-fill, 3.5rem);
     gap: var(--space-xs) var(--space-s);
+  }
+
+  /* The link after a form does not touch its border */
+  :is(section, article) + .back-link {
+    margin-block-start: var(--space-l);
   }
 
   /* --- Pseudo-classes and pseudo-elements on grid items --------------------- */
