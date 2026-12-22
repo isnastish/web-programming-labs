@@ -284,6 +284,7 @@
 
   /* --- Page column -------------------------------------------------------- */
   .page {
+    inline-size: 100%;
     max-inline-size: var(--page-width);
     margin-inline: auto;
     padding: var(--space-xl) var(--space-m);
@@ -605,6 +606,7 @@
 
   /* --- Quote aside on the catalog page --------------------------------------- */
   .quote {
+    inline-size: 100%;
     max-inline-size: var(--page-width);
     margin-inline: auto;
     padding: 0 var(--space-m) var(--space-l);
@@ -1286,6 +1288,56 @@
     flex-wrap: wrap;
     gap: var(--space-s);
   }
+}
+
+/* ==========================================================================
+   Layer: components (continued) — CSS Grid layout (lab 7)
+   Two-dimensional layout: page frame, catalog, book page, form fields.
+   No media queries: auto-fill, auto-fit, minmax() and min() choose the number
+   of columns. The visual order always follows the markup.
+   ========================================================================== */
+
+@layer components {
+  /* --- Page frame: the 1fr row pushes the footer to the window bottom ------ */
+  /* minmax(0, 1fr) lets the column be narrower than its longest content */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    min-block-size: 100dvh;
+  }
+
+  /* The catalog page also has a quote between the main content and the footer */
+  .layout:has(> .quote) {
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "quote"
+      "footer";
+  }
+
+  .layout > .site-header {
+    grid-area: header;
+  }
+
+  .layout > .page {
+    grid-area: main;
+  }
+
+  .layout > .quote {
+    grid-area: quote;
+  }
+
+  .layout > .site-footer {
+    grid-area: footer;
+  }
+
+  /* ==== end of grid block ==== */
 }
 
 /* ==========================================================================
