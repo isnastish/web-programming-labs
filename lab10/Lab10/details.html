@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="css/main.css">
   <script type="module" src="js/details-page.js"></script>
+  <script type="module" src="js/feedback.js"></script>
 </head>
 <body class="layout">
   <a class="skip-link" href="#main">Перейти до змісту</a>
@@ -109,7 +110,7 @@
 
     <section class="review" id="review" aria-labelledby="review-heading" hidden>
       <h2 id="review-heading">Відгук</h2>
-      <p>Розкажіть, якою для вас була книга «<span data-book-title></span>». Форма надсилається методом GET, тож відповіді видно в адресному рядку.</p>
+      <p>Розкажіть, якою для вас була книга «<span data-book-title></span>».</p>
       <!-- Filled by js/form-validation.js after a failed submit; tabindex lets the script focus it -->
       <div class="form-summary" id="review-form-summary" role="group" tabindex="-1" hidden></div>
       <form class="form form--grid" id="review-form" method="get">
@@ -181,6 +182,8 @@
           <button type="submit" class="button button--primary">Надіслати відгук</button>
         </p>
       </form>
+      <!-- Live region: js/feedback.js changes only its text -->
+      <p class="form__status" id="review-status" aria-live="polite"></p>
       <p class="back-link"><a href="index.html#catalog"><span aria-hidden="true">←</span> Повернутися до каталогу</a></p>
     </section>
   </main>
