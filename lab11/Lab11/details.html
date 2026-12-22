@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Книга – Моя бібліотека</title>
+  <meta name="description" content="Сторінка книги: опис, характеристики та порівняння видань за роком, кількістю сторінок і мовою.">
+  <meta name="author" content="Євтушенко Олексій">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/details-page.js"></script>
+  <script type="module" src="js/feedback.js"></script>
+</head>
+<body class="layout">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- Shared header: identical on every page except aria-current -->
+  <header class="site-header">
+    <div class="site-header__brand">
+      <p class="site-header__logo"><a href="index.html">Моя бібліотека</a></p>
+      <p class="site-header__tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
+    </div>
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul>
+        <!-- A book page belongs to the catalog section, so the link is marked as the current section -->
+        <li><a href="index.html" aria-current="true">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+    <search class="site-header__search">
+      <form class="header-search" action="index.html" method="get">
+        <label class="header-search__label" for="site-search">Пошук книги</label>
+        <input class="header-search__input" type="search" id="site-search" name="query" placeholder="Назва, автор" autocomplete="off">
+        <button type="submit" class="button button--primary">Знайти</button>
+      </form>
+    </search>
+    <!-- Placeholder for the login modal (later labs) -->
+    <button type="button" class="button button--secondary site-header__login">Увійти</button>
+  </header>
+
+  <main id="main" class="page">
+    <p class="back-link"><a href="index.html#catalog"><span aria-hidden="true">←</span> Назад до каталогу</a></p>
+
+    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+      <ol>
+        <li><a href="index.html">Каталог</a></li>
+        <!-- Filled by js/details-page.js -->
+        <li data-crumb="genre" hidden><a href="index.html">Жанр</a></li>
+        <li aria-current="page">Книга</li>
+      </ol>
+    </nav>
+
+    <noscript>
+      <p class="notice">Сторінку книги будує JavaScript. Увімкніть його в налаштуваннях браузера або <a href="index.html">поверніться до каталогу</a>.</p>
+    </noscript>
+
+    <!-- Filled by js/details-page.js with a book or the "not found" message -->
+    <div id="book-root"></div>
+
+    <template id="book-details-template">
+      <article class="book-details" aria-labelledby="book-title">
+        <h1 id="book-title"></h1>
+        <p class="book-details__author"></p>
+
+        <nav class="page-toc" aria-labelledby="page-toc-title">
+          <p class="page-toc__title" id="page-toc-title">На цій сторінці</p>
+          <ul>
+            <li><a href="#characteristics">Характеристики</a></li>
+            <li><a href="#description">Опис</a></li>
+            <li><a href="#editions">Видання книги</a></li>
+            <li><a href="#review">Відгук</a></li>
+          </ul>
+        </nav>
+
+        <figure class="book-details__figure">
+          <img src="data:," width="480" height="720" alt="" fetchpriority="high">
+          <figcaption>Обкладинка-заглушка, створена для навчального каталогу: оригінальні обкладинки захищені авторським правом.</figcaption>
+        </figure>
+
+        <section class="book-details__characteristics" id="characteristics" aria-labelledby="characteristics-heading">
+          <h2 id="characteristics-heading">Характеристики</h2>
+          <dl class="meta-list"></dl>
+        </section>
+
+        <section class="prose" id="description" aria-labelledby="description-heading">
+          <h2 id="description-heading">Опис</h2>
+        </section>
+
+        <section id="editions" aria-labelledby="editions-heading">
+          <h2 id="editions-heading">Видання книги</h2>
+          <!-- A wide table scrolls inside this box, not the whole page -->
+          <div class="table-scroll" role="region" aria-labelledby="editions-table-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="editions-table-caption"></caption>
+              <thead>
+                <tr>
+                  <th scope="col">Видання</th>
+                  <th class="data-table__num" scope="col">Рік</th>
+                  <th class="data-table__num" scope="col">Кількість сторінок</th>
+                  <th scope="col">Мова</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="book-details__source"><small>Джерело даних: каталог <a href="https://openlibrary.org/">Open Library</a>.</small></p>
+        </section>
+      </article>
+    </template>
+
+    <section class="review" id="review" aria-labelledby="review-heading" hidden>
+      <h2 id="review-heading">Відгук</h2>
+      <p>Розкажіть, якою для вас була книга «<span data-book-title></span>».</p>
+      <!-- Filled by js/form-validation.js after a failed submit; tabindex lets the script focus it -->
+      <div class="form-summary" id="review-form-summary" role="group" tabindex="-1" hidden></div>
+      <form class="form form--grid" id="review-form" method="get">
+        <input type="hidden" name="bookId" value="">
+        <div class="form__cell">
+          <p class="form__field">
+            <label for="review-name">Ім'я</label>
+            <input type="text" id="review-name" name="name" autocomplete="name" maxlength="60" aria-describedby="review-name-hint review-name-error">
+          </p>
+          <p class="form__hint" id="review-name-hint">Необов'язково. Ім'я буде показано під відгуком.</p>
+          <p class="form__error" id="review-name-error"></p>
+        </div>
+        <div class="form__cell">
+          <p class="form__field">
+            <label for="review-email">Електронна пошта</label>
+            <input type="email" id="review-email" name="email" autocomplete="email" required data-missing-message="Введіть адресу електронної пошти" maxlength="254" aria-describedby="review-email-hint review-email-error">
+          </p>
+          <p class="form__hint" id="review-email-hint">Не публікується, потрібна лише для зв'язку щодо відгуку.</p>
+          <p class="form__error" id="review-email-error"></p>
+        </div>
+        <div class="form__cell">
+          <p class="form__field">
+            <label for="review-phone">Телефон</label>
+            <input type="tel" id="review-phone" name="phone" autocomplete="tel" pattern="\+380[0-9]{9}" data-pattern-message="Введіть +380 і 9 цифр без пробілів, наприклад +380501112233" maxlength="13" aria-describedby="review-phone-hint review-phone-error">
+          </p>
+          <p class="form__hint" id="review-phone-hint">Необов'язково. Формат: +380 і 9 цифр без пробілів, наприклад +380501112233.</p>
+          <p class="form__error" id="review-phone-error"></p>
+        </div>
+        <fieldset class="form__group form__group--options" role="radiogroup" aria-describedby="review-rating-error">
+          <legend class="form__legend">Оцінка від 1 (погано) до 5 (чудово)</legend>
+          <label><input type="radio" id="review-rating" name="rating" value="1" required data-missing-message="Оберіть оцінку"> 1</label>
+          <label><input type="radio" name="rating" value="2"> 2</label>
+          <label><input type="radio" name="rating" value="3"> 3</label>
+          <label><input type="radio" name="rating" value="4"> 4</label>
+          <label><input type="radio" name="rating" value="5"> 5</label>
+          <p class="form__error" id="review-rating-error"></p>
+        </fieldset>
+        <div class="form__cell">
+          <p class="form__field">
+            <label for="review-format">У якому форматі читали</label>
+            <input type="text" id="review-format" name="format" list="review-formats" maxlength="40" aria-describedby="review-format-hint review-format-error">
+          </p>
+          <p class="form__hint" id="review-format-hint">Оберіть зі списку або введіть свій варіант.</p>
+          <p class="form__error" id="review-format-error"></p>
+        </div>
+        <datalist id="review-formats">
+          <option value="Паперова книга"></option>
+          <option value="Електронна книга"></option>
+          <option value="Аудіокнига"></option>
+        </datalist>
+        <div class="form__cell form__cell--wide">
+          <p class="form__field">
+            <label for="review-comment">Коментар</label>
+            <textarea id="review-comment" name="comment" rows="5" cols="50" minlength="20" maxlength="500" aria-describedby="review-comment-hint review-comment-error"></textarea>
+          </p>
+          <p class="form__hint" id="review-comment-hint">Необов'язково. Якщо пишете коментар, залиште від 20 до 500 символів.</p>
+          <p class="form__error" id="review-comment-error"></p>
+        </div>
+        <p class="form__check">
+          <label><input type="checkbox" name="recommend" value="true"> Рекомендую цю книгу</label>
+        </p>
+        <div class="form__cell form__cell--wide">
+          <p class="form__check">
+            <label><input type="checkbox" id="review-consent" name="consent" value="true" required data-missing-message="Погодьтеся з правилами публікації: ім'я, оцінку й коментар побачать усі відвідувачі сайту" aria-describedby="review-consent-error"> Погоджуюся з правилами публікації відгуку</label>
+          </p>
+          <p class="form__error" id="review-consent-error"></p>
+        </div>
+        <p class="form__actions">
+          <button type="submit" class="button button--primary">Надіслати відгук</button>
+        </p>
+      </form>
+      <!-- Live region: js/feedback.js changes only its text -->
+      <p class="form__status" id="review-status" aria-live="polite"></p>
+      <p class="back-link"><a href="index.html#catalog"><span aria-hidden="true">←</span> Повернутися до каталогу</a></p>
+    </section>
+  </main>
+
+  <!-- Shared footer: identical on every page except aria-current -->
+  <footer class="site-footer">
+    <p class="site-footer__about">Моя бібліотека — навчальний проєкт з дисципліни «Клієнтські технології вебпрограмування».</p>
+    <nav class="site-footer__nav" aria-label="Посилання в підвалі">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+        <li><a href="admin.html">Адміністрування</a></li>
+      </ul>
+    </nav>
+    <address class="site-footer__address">
+      Автор: Олексій Євтушенко, група ІНЗ-41с.
+      GitHub: <a href="https://github.com/isnastish">github.com/isnastish</a>
+    </address>
+    <p class="site-footer__copyright"><small>© <time datetime="2026">2026</time> Олексій Євтушенко</small></p>
+  </footer>
+</body>
+</html>
