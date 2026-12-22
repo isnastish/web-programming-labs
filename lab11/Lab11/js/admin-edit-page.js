@@ -1,6 +1,7 @@
 // Entry point of admin-edit.html?id=<book id>: the form filled with a book.
+import { lookupItem } from './collection.js';
 import { books } from './data.js';
-import { findBook, renderNotFound } from './details.js';
+import { renderNotFound } from './details.js';
 import { requireElement } from './dom.js';
 import { fillForm, formDataToItem } from './form-data.js';
 import { setupFormValidation } from './form-validation.js';
@@ -46,12 +47,12 @@ function showBook(book) {
         },
     });
 }
-const book = findBook(books, new URLSearchParams(window.location.search).get('id'));
-if (book === null) {
+const result = lookupItem(books, new URLSearchParams(window.location.search).get('id'));
+if (result.status === 'not-found') {
     setPageTitle('Позицію не знайдено');
     renderNotFound(root, { url: 'admin.html', text: 'Повернутися до адміністрування' });
 }
 else {
-    showBook(book);
+    showBook(result.item);
 }
 //# sourceMappingURL=admin-edit-page.js.map

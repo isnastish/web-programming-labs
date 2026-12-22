@@ -1,6 +1,5 @@
-import { SORT_KEYS } from './collection.js';
 import { GENRES } from './types/book.js';
-import { DEFAULT_STATE, STATUS_FILTERS } from './types/filter-state.js';
+import { DEFAULT_STATE, SORT_KEYS, STATUS_FILTERS } from './types/filter-state.js';
 
 export function readFilterState(form) {
   const data = new FormData(form);

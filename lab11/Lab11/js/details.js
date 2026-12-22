@@ -1,8 +1,4 @@
 import { formatDate, formatGenre, formatNumber, formatReadStatus } from './format.js';
-// Pure: returns the book with this id or null (also when id is null).
-export function findBook(books, id) {
-    return books.find((book) => book.id === id) ?? null;
-}
 function createParagraph(text) {
     const paragraph = document.createElement('p');
     paragraph.textContent = text;

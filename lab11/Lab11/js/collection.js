@@ -35,7 +35,7 @@ export function compareByYearAsc(a, b) {
 export function compareByDateDesc(a, b) {
     return b.addedAt.localeCompare(a.addedAt);
 }
-// Keys are the values of the sort list in the filter form
+// satisfies checks that every sort key has a function
 const COMPARATORS = {
     'title-asc': compareByTitle,
     'year-asc': compareByYearAsc,
@@ -43,9 +43,8 @@ const COMPARATORS = {
     'pages-desc': (a, b) => compareByPagesAsc(b, a),
     'date-desc': compareByDateDesc,
 };
-export const SORT_KEYS = Object.keys(COMPARATORS);
 export function getComparator(sortKey) {
-    return COMPARATORS[sortKey] ?? compareByTitle;
+    return COMPARATORS[sortKey];
 }
 // Filters first, then sorts what is left. Always returns a new array.
 export function applyFilters(books, state) {
@@ -84,11 +83,31 @@ export function calculateStats(books) {
         readCount: result.readCount,
     };
 }
-// { genre: number of books }; a genre without books has no key
+// Every genre must be listed, so a genre without books is counted as 0
+function createEmptyCounts() {
+    return {
+        classic: 0,
+        modern: 0,
+        'sci-fi': 0,
+        fantasy: 0,
+        poetry: 0,
+        detective: 0,
+        programming: 0,
+    };
+}
 export function countByCategory(books) {
-    return books.reduce((counts, book) => ({
-        ...counts,
-        [book.genre]: (counts[book.genre] ?? 0) + 1,
-    }), {});
+    const counts = createEmptyCounts();
+    for (const book of books) {
+        counts[book.genre] += 1;
+    }
+    return counts;
+}
+export function findById(items, id) {
+    return items.find((item) => item.id === id);
+}
+// id comes from the address: it may be missing or unknown
+export function lookupItem(items, id) {
+    const item = id === null ? undefined : findById(items, id);
+    return item === undefined ? { status: 'not-found', id } : { status: 'found', item };
 }
 //# sourceMappingURL=collection.js.map
