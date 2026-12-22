@@ -511,7 +511,10 @@
   }
 
   .book-card__cover {
-    inline-size: 10rem;
+    inline-size: 100%;
+    max-inline-size: 15rem;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
     box-shadow: var(--shadow-card);
@@ -1136,46 +1139,15 @@
     outline-offset: 2px;
   }
 
-  /* --- Card list: rows that wrap (replaced by a Grid in lab 7) ------------ */
-  .catalog__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-l);
-  }
-
-  /* Preferred width 18rem: as many cards as fit stand in a row, the rest wrap,
-     and the cards of a row share the leftover space equally. The item is a
-     flex container too, so the card inside stretches to the row height. */
-  .catalog__list > li {
-    display: flex;
-    flex: 1 1 18rem;
-    min-inline-size: 0;
-  }
-
-  /* --- Book card: a column whose footer is pushed to the bottom ----------- */
-  .book-card {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: var(--space-s);
-    min-inline-size: 0;
-  }
-
   /* A long title wraps inside the card instead of widening it */
   .book-card__title {
     overflow-wrap: anywhere;
   }
 
-  .book-card__cover {
-    align-self: center;
-  }
-
-  /* The auto margin takes all free height of the card above the footer */
   .book-card__footer {
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
-    margin-block-start: auto;
   }
 
   /* Genre badge and read status in one row, centred on the cross axis */
@@ -1335,6 +1307,25 @@
 
   .layout > .site-footer {
     grid-area: footer;
+  }
+
+  /* --- Catalog: as many columns of at least 16rem as fit ------------------- */
+  /* auto-fill keeps empty columns, so a few cards do not stretch; min(100%, …)
+     prevents overflow when the list itself is narrower than 16rem */
+  .catalog__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-l);
+  }
+
+  /* Empty state ("nothing found"): the whole width of the grid */
+  .catalog__empty {
+    grid-column: 1 / -1;
+    padding: var(--space-xl) var(--space-m);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-l);
+    color: var(--color-text-muted);
+    text-align: center;
   }
 
   /* ==== end of grid block ==== */
