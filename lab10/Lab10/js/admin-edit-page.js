@@ -1,0 +1,63 @@
+// Entry point of admin-edit.html?id=<book id>: the form filled with a book.
+import { books } from './data.js';
+import { findBook, renderNotFound } from './details.js';
+import { requireElement } from './dom.js';
+import { fillForm, formDataToItem } from './form-data.js';
+import { setupFormValidation } from './form-validation.js';
+import { toIsoDate } from './format.js';
+import { renderPreview } from './preview.js';
+import { BOOK_DEPENDENTS, BOOK_RULES } from './validators.js';
+
+const SITE_NAME = 'Моя бібліотека';
+
+const root = requireElement('#edit-root');
+const breadcrumb = requireElement('.breadcrumbs [aria-current="page"]');
+
+function setPageTitle(text) {
+  document.title = `${text} – ${SITE_NAME}`;
+  breadcrumb.textContent = text;
+}
+
+function showBook(book) {
+  const form = requireElement('#book-edit-form');
+  const preview = requireElement('#book-edit-form-preview');
+  const template = requireElement('#book-card-template');
+  const title = `Редагування: ${book.title}`;
+
+  setPageTitle(title);
+  requireElement('h1', root).textContent = title;
+  requireElement('[data-current-cover]').textContent = book.cover.split('/').at(-1);
+  fillForm(form, book);
+
+  setupFormValidation(form, {
+    rules: BOOK_RULES,
+    dependents: BOOK_DEPENDENTS,
+    summary: requireElement('#book-edit-form-summary'),
+    getContext: () => ({ items: books, currentId: book.id, today: toIsoDate(new Date()) }),
+    onValid: (formData) => {
+      const item = formDataToItem(formData, formData.get('id'));
+      // No new file: the book keeps its cover
+      renderPreview(preview, { ...item, cover: item.cover ?? book.cover }, {
+        template,
+        file: formData.get('cover'),
+        currentCover: { cover: book.cover, coverLarge: book.coverLarge, imageAlt: book.imageAlt },
+      });
+    },
+    onInvalid: () => { preview.hidden = true; },
+    // The default reset would leave the form empty
+    onReset: (event) => {
+      event.preventDefault();
+      fillForm(form, book);
+      preview.hidden = true;
+    },
+  });
+}
+
+const book = findBook(books, new URLSearchParams(window.location.search).get('id'));
+
+if (book === null) {
+  setPageTitle('Позицію не знайдено');
+  renderNotFound(root, { url: 'admin.html', text: 'Повернутися до адміністрування' });
+} else {
+  showBook(book);
+}

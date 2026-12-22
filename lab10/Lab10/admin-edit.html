@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Редагування: 1984 – Моя бібліотека</title>
-  <meta name="description" content="Навчальна форма редагування книги «1984» в каталозі: поля заповнені наявними значеннями.">
+  <title>Редагування книги – Моя бібліотека</title>
+  <meta name="description" content="Навчальна форма редагування книги каталогу: поля заповнюються даними обраної книги.">
   <meta name="author" content="Євтушенко Олексій">
   <!-- Asks search engines not to index the page; this is not access control -->
   <meta name="robots" content="noindex">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/admin-edit-page.js"></script>
 </head>
 <body class="layout">
   <a class="skip-link" href="#main">Перейти до змісту</a>
@@ -41,129 +42,187 @@
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
       <ol>
         <li><a href="admin.html">Адміністрування</a></li>
-        <li aria-current="page">Редагування: 1984</li>
+        <li aria-current="page">Редагування книги</li>
       </ol>
     </nav>
 
-    <h1>Редагування: 1984</h1>
-    <p class="page__intro">Поля заповнено поточними даними книги. Кнопка «Скасувати зміни» повертає саме ці значення, а не порожні поля.</p>
+    <noscript>
+      <p class="notice">Поля форми заповнює JavaScript. Увімкніть його в налаштуваннях браузера або <a href="admin.html">поверніться до адміністрування</a>.</p>
+    </noscript>
 
-    <section id="edit-book" aria-labelledby="edit-book-heading">
-      <h2 id="edit-book-heading">Дані книги</h2>
-      <!-- Filled by js/form-validation.js after a failed submit; tabindex lets the script focus it -->
-      <div class="form-summary" id="book-edit-form-summary" role="group" tabindex="-1" hidden></div>
-      <form class="form form--grid" id="book-edit-form" method="get" autocomplete="off">
-        <input type="hidden" name="id" value="1984">
-        <fieldset class="form__group">
-          <legend class="form__legend">Основні дані</legend>
-          <div class="form__cell">
-            <p class="form__field">
-              <label for="book-edit-form-title">Назва</label>
-              <input type="text" id="book-edit-form-title" name="title" required minlength="1" maxlength="120" value="1984" aria-describedby="book-edit-form-title-error">
+    <!-- js/admin-edit-page.js replaces the content if there is no such book -->
+    <div id="edit-root">
+      <h1>Редагування книги</h1>
+      <p class="page__intro">Поля заповнено поточними даними книги. Кнопка «Скасувати зміни» повертає саме ці значення, а не порожні поля.</p>
+
+      <section id="edit-book" aria-labelledby="edit-book-heading">
+        <h2 id="edit-book-heading">Дані книги</h2>
+        <!-- Filled by js/form-validation.js after a failed submit; tabindex lets the script focus it -->
+        <div class="form-summary" id="book-edit-form-summary" role="group" tabindex="-1" hidden></div>
+        <form class="form form--grid" id="book-edit-form" method="get" autocomplete="off">
+          <input type="hidden" name="id" value="">
+          <fieldset class="form__group">
+            <legend class="form__legend">Основні дані</legend>
+            <div class="form__cell">
+              <p class="form__field">
+                <label for="book-edit-form-title">Назва</label>
+                <input type="text" id="book-edit-form-title" name="title" required minlength="1" maxlength="120" aria-describedby="book-edit-form-title-error">
+              </p>
+              <p class="form__error" id="book-edit-form-title-error"></p>
+            </div>
+            <div class="form__cell">
+              <p class="form__field">
+                <label for="book-edit-form-author">Автор</label>
+                <input type="text" id="book-edit-form-author" name="author" required minlength="2" maxlength="100" list="book-edit-form-authors" aria-describedby="book-edit-form-author-hint book-edit-form-author-error">
+              </p>
+              <p class="form__hint" id="book-edit-form-author-hint">Оберіть автора зі списку або введіть нового.</p>
+              <p class="form__error" id="book-edit-form-author-error"></p>
+            </div>
+            <datalist id="book-edit-form-authors">
+            <option value="Джордж Орвелл"></option>
+            <option value="Френк Герберт"></option>
+            <option value="Дж. Р. Р. Толкін"></option>
+            <option value="Дж. К. Роулінг"></option>
+            <option value="Ф. Скотт Фіцджеральд"></option>
+            <option value="Тарас Шевченко"></option>
+            <option value="Роберт Мартін"></option>
+            <option value="Ендрю Гант, Девід Томас"></option>
+            <option value="Жозе Сарамаго"></option>
+            <option value="Сергій Жадан"></option>
+            <option value="Елізабет Гілберт"></option>
+            <option value="Ірен Роздобудько"></option>
+            </datalist>
+            <div class="form__cell">
+              <p class="form__field">
+                <label for="book-edit-form-isbn">ISBN</label>
+                <input type="text" id="book-edit-form-isbn" name="isbn" required pattern="97[89](-?[0-9]){10}" data-pattern-message="Введіть 13 цифр, що починаються з 978 або 979, наприклад 978-966-2355-57-4" maxlength="17" aria-describedby="book-edit-form-isbn-hint book-edit-form-isbn-error">
+              </p>
+              <p class="form__hint" id="book-edit-form-isbn-hint">13 цифр, що починаються з 978 або 979; дефіси необов'язкові. Наприклад: 978-966-2355-57-4.</p>
+              <p class="form__error" id="book-edit-form-isbn-error"></p>
+            </div>
+            <div class="form__cell">
+              <p class="form__field">
+                <label for="book-edit-form-genre">Жанр</label>
+                <select id="book-edit-form-genre" name="genre" required data-missing-message="Оберіть жанр" aria-describedby="book-edit-form-genre-error">
+                  <option value="">Оберіть жанр</option>
+                <option value="classic">Класика</option>
+                <option value="modern">Сучасна проза</option>
+                <option value="sci-fi">Фантастика</option>
+                <option value="fantasy">Фентезі</option>
+                <option value="poetry">Поезія</option>
+                <option value="detective">Детектив</option>
+                <option value="programming">Програмування</option>
+                </select>
+              </p>
+              <p class="form__error" id="book-edit-form-genre-error"></p>
+            </div>
+            <div class="form__cell">
+              <p class="form__field">
+                <label for="book-edit-form-year">Рік першого видання</label>
+                <input type="number" id="book-edit-form-year" name="year" required min="1450" max="2099" step="1" aria-describedby="book-edit-form-year-hint book-edit-form-year-error">
+              </p>
+              <p class="form__hint" id="book-edit-form-year-hint">Ціле число від 1450 до поточного року.</p>
+              <p class="form__error" id="book-edit-form-year-error"></p>
+            </div>
+            <div class="form__cell">
+              <p class="form__field">
+                <label for="book-edit-form-pages">Кількість сторінок</label>
+                <input type="number" id="book-edit-form-pages" name="pages" required min="1" max="5000" step="1" aria-describedby="book-edit-form-pages-hint book-edit-form-pages-error">
+              </p>
+              <p class="form__hint" id="book-edit-form-pages-hint">Ціле число від 1 до 5000.</p>
+              <p class="form__error" id="book-edit-form-pages-error"></p>
+            </div>
+            <div class="form__cell">
+              <p class="form__field">
+                <label for="book-edit-form-added-at">Дата додавання до каталогу</label>
+                <input type="date" id="book-edit-form-added-at" name="addedAt" required min="2024-01-01" max="2099-12-31" aria-describedby="book-edit-form-added-at-hint book-edit-form-added-at-error">
+              </p>
+              <p class="form__hint" id="book-edit-form-added-at-hint">Дата від 01.01.2024 до сьогодні.</p>
+              <p class="form__error" id="book-edit-form-added-at-error"></p>
+            </div>
+          </fieldset>
+          <fieldset class="form__group">
+            <legend class="form__legend">Опис і стан</legend>
+            <div class="form__cell">
+              <p class="form__field">
+                <label for="book-edit-form-cover">Обкладинка</label>
+                <input type="file" id="book-edit-form-cover" name="cover" accept=".jpg,.jpeg,.webp,.avif" aria-describedby="book-edit-form-cover-hint book-edit-form-cover-error">
+              </p>
+              <p class="form__hint" id="book-edit-form-cover-hint">Поточна обкладинка: <span data-current-cover>немає</span>. Залиште поле порожнім, щоб її не змінювати. Файл JPEG, WebP або AVIF, необов'язкове.</p>
+              <p class="form__error" id="book-edit-form-cover-error"></p>
+            </div>
+            <div class="form__cell form__cell--wide">
+              <p class="form__field">
+                <label for="book-edit-form-description">Опис</label>
+                <textarea id="book-edit-form-description" name="description" rows="4" cols="50" maxlength="500" aria-describedby="book-edit-form-description-hint book-edit-form-description-error"></textarea>
+              </p>
+              <p class="form__hint" id="book-edit-form-description-hint">До 500 символів.</p>
+              <p class="form__error" id="book-edit-form-description-error"></p>
+            </div>
+            <p class="form__check">
+              <label><input type="checkbox" name="isRead" value="true"> Прочитано</label>
             </p>
-            <p class="form__error" id="book-edit-form-title-error"></p>
-          </div>
-          <div class="form__cell">
-            <p class="form__field">
-              <label for="book-edit-form-author">Автор</label>
-              <input type="text" id="book-edit-form-author" name="author" required minlength="2" maxlength="100" list="book-edit-form-authors" aria-describedby="book-edit-form-author-hint book-edit-form-author-error" value="Джордж Орвелл">
-            </p>
-            <p class="form__hint" id="book-edit-form-author-hint">Оберіть автора зі списку або введіть нового.</p>
-            <p class="form__error" id="book-edit-form-author-error"></p>
-          </div>
-          <datalist id="book-edit-form-authors">
-          <option value="Джордж Орвелл"></option>
-          <option value="Френк Герберт"></option>
-          <option value="Дж. Р. Р. Толкін"></option>
-          <option value="Дж. К. Роулінг"></option>
-          <option value="Ф. Скотт Фіцджеральд"></option>
-          <option value="Тарас Шевченко"></option>
-          <option value="Роберт Мартін"></option>
-          <option value="Ендрю Гант, Девід Томас"></option>
-          <option value="Жозе Сарамаго"></option>
-          <option value="Сергій Жадан"></option>
-          <option value="Елізабет Гілберт"></option>
-          <option value="Ірен Роздобудько"></option>
-          </datalist>
-          <div class="form__cell">
-            <p class="form__field">
-              <label for="book-edit-form-isbn">ISBN</label>
-              <input type="text" id="book-edit-form-isbn" name="isbn" required pattern="97[89](-?[0-9]){10}" data-pattern-message="Введіть 13 цифр, що починаються з 978 або 979, наприклад 978-966-2355-57-4" maxlength="17" aria-describedby="book-edit-form-isbn-hint book-edit-form-isbn-error" value="978-966-2355-57-4">
-            </p>
-            <p class="form__hint" id="book-edit-form-isbn-hint">13 цифр, що починаються з 978 або 979; дефіси необов'язкові. Наприклад: 978-966-2355-57-4.</p>
-            <p class="form__error" id="book-edit-form-isbn-error"></p>
-          </div>
-          <div class="form__cell">
-            <p class="form__field">
-              <label for="book-edit-form-genre">Жанр</label>
-              <select id="book-edit-form-genre" name="genre" required data-missing-message="Оберіть жанр" aria-describedby="book-edit-form-genre-error">
-                <option value="">Оберіть жанр</option>
-              <option value="classic">Класика</option>
-              <option value="modern">Сучасна проза</option>
-              <option value="sci-fi" selected>Фантастика</option>
-              <option value="fantasy">Фентезі</option>
-              <option value="poetry">Поезія</option>
-              <option value="detective">Детектив</option>
-              <option value="programming">Програмування</option>
-              </select>
-            </p>
-            <p class="form__error" id="book-edit-form-genre-error"></p>
-          </div>
-          <div class="form__cell">
-            <p class="form__field">
-              <label for="book-edit-form-year">Рік першого видання</label>
-              <input type="number" id="book-edit-form-year" name="year" required min="1450" max="2099" step="1" aria-describedby="book-edit-form-year-hint book-edit-form-year-error" value="1949">
-            </p>
-            <p class="form__hint" id="book-edit-form-year-hint">Ціле число від 1450 до поточного року.</p>
-            <p class="form__error" id="book-edit-form-year-error"></p>
-          </div>
-          <div class="form__cell">
-            <p class="form__field">
-              <label for="book-edit-form-pages">Кількість сторінок</label>
-              <input type="number" id="book-edit-form-pages" name="pages" required min="1" max="5000" step="1" aria-describedby="book-edit-form-pages-hint book-edit-form-pages-error" value="314">
-            </p>
-            <p class="form__hint" id="book-edit-form-pages-hint">Ціле число від 1 до 5000.</p>
-            <p class="form__error" id="book-edit-form-pages-error"></p>
-          </div>
-          <div class="form__cell">
-            <p class="form__field">
-              <label for="book-edit-form-added-at">Дата додавання до каталогу</label>
-              <input type="date" id="book-edit-form-added-at" name="addedAt" required min="2024-01-01" max="2099-12-31" aria-describedby="book-edit-form-added-at-hint book-edit-form-added-at-error" value="2026-12-21">
-            </p>
-            <p class="form__hint" id="book-edit-form-added-at-hint">Дата від 01.01.2024 до сьогодні.</p>
-            <p class="form__error" id="book-edit-form-added-at-error"></p>
-          </div>
-        </fieldset>
-        <fieldset class="form__group">
-          <legend class="form__legend">Опис і стан</legend>
-          <div class="form__cell">
-            <p class="form__field">
-              <label for="book-edit-form-cover">Обкладинка</label>
-              <input type="file" id="book-edit-form-cover" name="cover" accept=".jpg,.jpeg,.webp,.avif" aria-describedby="book-edit-form-cover-hint book-edit-form-cover-error">
-            </p>
-            <p class="form__hint" id="book-edit-form-cover-hint">Поточна обкладинка: 1984-640.jpg. Залиште поле порожнім, щоб її не змінювати. Файл JPEG, WebP або AVIF, необов'язкове.</p>
-            <p class="form__error" id="book-edit-form-cover-error"></p>
-          </div>
-          <div class="form__cell form__cell--wide">
-            <p class="form__field">
-              <label for="book-edit-form-description">Опис</label>
-              <textarea id="book-edit-form-description" name="description" rows="4" cols="50" maxlength="500" aria-describedby="book-edit-form-description-hint book-edit-form-description-error">Антиутопія про державу, яка стежить за кожним кроком громадян і переписує минуле. Звідси вирази «Старший брат» і «новомова».</textarea>
-            </p>
-            <p class="form__hint" id="book-edit-form-description-hint">До 500 символів.</p>
-            <p class="form__error" id="book-edit-form-description-error"></p>
-          </div>
-          <p class="form__check">
-            <label><input type="checkbox" name="isRead" value="true" checked> Прочитано</label>
+          </fieldset>
+          <p class="form__actions">
+            <button type="submit" class="button button--primary">Зберегти зміни</button>
+            <button type="reset" class="button button--secondary">Скасувати зміни</button>
           </p>
-        </fieldset>
-        <p class="form__actions">
-          <button type="submit" class="button button--primary">Зберегти зміни</button>
-          <button type="reset" class="button button--secondary">Скасувати зміни</button>
-        </p>
-      </form>
-    </section>
+        </form>
 
-    <p class="back-link"><a href="admin.html"><span aria-hidden="true">←</span> Повернутися до адміністрування</a></p>
+        <!-- Filled by js/preview.js after a successful submit -->
+        <section class="preview" id="book-edit-form-preview" aria-labelledby="book-edit-form-preview-heading" tabindex="-1" hidden>
+          <h3 id="book-edit-form-preview-heading">Попередній перегляд</h3>
+          <p>Усі поля заповнено правильно. Дані поки не зберігаються: сервер з'явиться пізніше.</p>
+          <ul class="catalog__list"></ul>
+          <h4>Об'єкт для сервера (JSON)</h4>
+          <pre class="preview__json"></pre>
+        </section>
+
+        <!-- One card without data: js/card.js clones it for every book -->
+        <template id="book-card-template">
+          <li class="catalog__item">
+            <article class="book-card">
+              <h3 class="book-card__title"><a href="details.html"></a></h3>
+              <img class="book-card__cover" src="data:," sizes="240px" width="160" height="240" alt="" loading="lazy">
+              <p class="book-card__author"></p>
+              <!-- Keeps its grid row even while the description is hidden -->
+              <div class="book-card__text">
+                <p class="book-card__description" hidden></p>
+              </div>
+              <div class="book-card__actions">
+                <button type="button" class="card-button card-button--favorite" data-action="favorite" aria-pressed="false">У вибране</button>
+                <button type="button" class="card-button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+              </div>
+              <div class="book-card__footer">
+                <dl class="book-card__tags">
+                  <div>
+                    <dt class="visually-hidden">Жанр</dt>
+                    <dd class="book-card__genre"></dd>
+                  </div>
+                  <div>
+                    <dt class="visually-hidden">Стан</dt>
+                    <dd class="book-card__status"></dd>
+                  </div>
+                </dl>
+                <dl class="book-card__stats">
+                  <div>
+                    <dt>Сторінок</dt>
+                    <dd class="book-card__pages"><data value=""></data></dd>
+                  </div>
+                  <div>
+                    <dt>Рік</dt>
+                    <dd class="book-card__year"><time datetime="2026"></time></dd>
+                  </div>
+                </dl>
+                <p class="book-card__added">Додано <time datetime="2026-01-01"></time></p>
+              </div>
+            </article>
+          </li>
+        </template>
+      </section>
+
+      <p class="back-link"><a href="admin.html"><span aria-hidden="true">←</span> Повернутися до адміністрування</a></p>
+    </div>
   </main>
 
   <!-- Shared footer: identical on every page except aria-current -->

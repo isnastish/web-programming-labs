@@ -36,3 +36,21 @@ export function formDataToItem(formData, id) {
     isRead: formData.has('isRead'),
   };
 }
+
+// Sets properties, not attributes: current values change, defaults do not
+export function fillForm(form, item) {
+  for (const [name, value] of Object.entries(item)) {
+    const field = form.elements[name];
+    if (field === undefined) {
+      continue;
+    }
+    if (field.type === 'checkbox') {
+      field.checked = value;
+    } else if (field.type === 'file') {
+      // A script may only clear a file field
+      field.value = '';
+    } else {
+      field.value = value ?? '';
+    }
+  }
+}

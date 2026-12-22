@@ -98,17 +98,18 @@ export function renderDetails(container, book, template) {
   container.replaceChildren(fragment);
 }
 
-export function renderNotFound(container, catalogUrl) {
+// link: { url, text } – where to go from here
+export function renderNotFound(container, { url, text }) {
   const heading = document.createElement('h1');
   heading.textContent = 'Позицію не знайдено';
   const link = document.createElement('a');
-  link.href = catalogUrl;
-  link.textContent = 'Повернутися до каталогу';
+  link.href = url;
+  link.textContent = text;
   const back = document.createElement('p');
   back.append(link);
   container.replaceChildren(
     heading,
-    createParagraph('Такої книги в каталозі немає. Перевірте адресу або поверніться до каталогу.'),
+    createParagraph('Такої книги в каталозі немає. Перевірте адресу сторінки.'),
     back,
   );
 }

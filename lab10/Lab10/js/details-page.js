@@ -17,7 +17,7 @@ const book = findBook(books, id);
 if (book === null) {
   document.title = `Позицію не знайдено – ${SITE_NAME}`;
   updateBreadcrumbs(breadcrumbs, 'Позицію не знайдено');
-  renderNotFound(container, 'index.html');
+  renderNotFound(container, { url: 'index.html', text: 'Повернутися до каталогу' });
 } else {
   document.title = `${book.title} – ${SITE_NAME}`;
   updateBreadcrumbs(breadcrumbs, book.title, book.genre);
