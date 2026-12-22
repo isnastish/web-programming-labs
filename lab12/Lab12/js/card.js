@@ -1,17 +1,20 @@
 import { requireElement } from './dom.js';
-import { buildDetailsUrl, formatDate, formatGenre, formatNumber, formatReadStatus } from './format.js';
+import { buildDetailsUrl, formatDate, formatGenre, formatNumber, formatReadAction, formatReadStatus } from './format.js';
 import { createHighlightedText } from './highlight.js';
 export const NO_COVER = {
     cover: 'images/covers/no-cover-320.jpg',
     coverLarge: 'images/covers/no-cover-640.jpg',
     imageAlt: 'Обкладинки ще немає',
 };
-function showReadStatus(card, isRead) {
+// Also used by the "mark-read" action
+export function showReadStatus(card, isRead) {
     card.dataset.read = String(isRead);
     const status = requireElement('.book-card__status', HTMLElement, card);
     status.textContent = formatReadStatus(isRead);
     status.classList.toggle('book-card__status--read', isRead);
     status.classList.toggle('book-card__status--unread', !isRead);
+    requireElement('[data-action="mark-read"]', HTMLButtonElement, card)
+        .textContent = formatReadAction(isRead);
 }
 // Builds one catalog item from book data and returns it without inserting.
 // Data goes only through text nodes, attributes and properties.

@@ -79,6 +79,9 @@ export function formatGenre(genre) {
 export function formatStatusFilter(status) {
     return STATUS_FILTER_LABELS[status];
 }
+export function formatReadAction(isRead) {
+    return isRead ? 'Позначити непрочитаною' : 'Позначити прочитаною';
+}
 export function formatReadStatus(isRead) {
     return isRead ? 'Прочитано' : 'Не прочитано';
 }

@@ -106,6 +106,10 @@ export function formatStatusFilter(status: StatusFilter): string {
   return STATUS_FILTER_LABELS[status];
 }
 
+export function formatReadAction(isRead: boolean): string {
+  return isRead ? 'Позначити непрочитаною' : 'Позначити прочитаною';
+}
+
 export function formatReadStatus(isRead: boolean): string {
   return isRead ? 'Прочитано' : 'Не прочитано';
 }

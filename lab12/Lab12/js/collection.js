@@ -102,6 +102,10 @@ export function countByCategory(books) {
     }
     return counts;
 }
+// Returns a new array: the data itself is never changed
+export function setReadStatus(books, id, isRead) {
+    return books.map((book) => (book.id === id ? { ...book, isRead } : book));
+}
 export function findById(items, id) {
     return items.find((item) => item.id === id);
 }

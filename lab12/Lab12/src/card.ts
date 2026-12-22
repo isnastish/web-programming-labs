@@ -1,5 +1,5 @@
 import { requireElement } from './dom.js';
-import { buildDetailsUrl, formatDate, formatGenre, formatNumber, formatReadStatus } from './format.js';
+import { buildDetailsUrl, formatDate, formatGenre, formatNumber, formatReadAction, formatReadStatus } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import type { Book } from './types/book.js';
 
@@ -20,12 +20,15 @@ export const NO_COVER = {
   imageAlt: 'Обкладинки ще немає',
 };
 
-function showReadStatus(card: HTMLElement, isRead: boolean): void {
+// Also used by the "mark-read" action
+export function showReadStatus(card: HTMLElement, isRead: boolean): void {
   card.dataset.read = String(isRead);
   const status = requireElement('.book-card__status', HTMLElement, card);
   status.textContent = formatReadStatus(isRead);
   status.classList.toggle('book-card__status--read', isRead);
   status.classList.toggle('book-card__status--unread', !isRead);
+  requireElement('[data-action="mark-read"]', HTMLButtonElement, card)
+    .textContent = formatReadAction(isRead);
 }
 
 // Builds one catalog item from book data and returns it without inserting.

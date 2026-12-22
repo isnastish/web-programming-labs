@@ -141,6 +141,11 @@ export function countByCategory(books: readonly Book[]): Record<Genre, number> {
   return counts;
 }
 
+// Returns a new array: the data itself is never changed
+export function setReadStatus(books: readonly Book[], id: string, isRead: boolean): Book[] {
+  return books.map((book) => (book.id === id ? { ...book, isRead } : book));
+}
+
 export function findById<T extends { id: string }>(items: readonly T[], id: string): T | undefined {
   return items.find((item) => item.id === id);
 }
