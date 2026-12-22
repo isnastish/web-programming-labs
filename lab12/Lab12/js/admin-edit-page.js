@@ -25,8 +25,8 @@ function showBook(book) {
     requireElement('[data-current-cover]', HTMLElement).textContent = book.cover.split('/').at(-1);
     fillForm(form, book);
     setupFormValidation(form, {
-        rules: BOOK_RULES,
-        dependents: BOOK_DEPENDENTS,
+        rules: new Map(Object.entries(BOOK_RULES)),
+        dependents: new Map(Object.entries(BOOK_DEPENDENTS)),
         summary: requireElement('#book-edit-form-summary', HTMLElement),
         getContext: () => ({ items: books, currentId: book.id, today: toIsoDate(new Date()) }),
         onValid: (formData) => {

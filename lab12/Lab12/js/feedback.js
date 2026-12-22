@@ -5,7 +5,7 @@ import { REVIEW_RULES } from './validators.js';
 const form = requireElement('#review-form', HTMLFormElement);
 const status = requireElement('#review-status', HTMLParagraphElement);
 setupFormValidation(form, {
-    rules: REVIEW_RULES,
+    rules: new Map(Object.entries(REVIEW_RULES)),
     summary: requireElement('#review-form-summary', HTMLElement),
     getContext: () => ({}),
     onValid: () => {

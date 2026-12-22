@@ -16,8 +16,8 @@ function hidePreview() {
 }
 
 setupFormValidation(form, {
-  rules: BOOK_RULES,
-  dependents: BOOK_DEPENDENTS,
+  rules: new Map(Object.entries(BOOK_RULES)),
+  dependents: new Map(Object.entries(BOOK_DEPENDENTS)),
   summary: requireElement('#book-form-summary', HTMLElement),
   getContext: () => ({ items: books, currentId: null, today: toIsoDate(new Date()) }),
   // The catalog itself does not change: the new book is only shown
