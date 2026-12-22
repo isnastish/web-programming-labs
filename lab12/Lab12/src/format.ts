@@ -114,6 +114,10 @@ export function formatReadStatus(isRead: boolean): string {
   return isRead ? 'Прочитано' : 'Не прочитано';
 }
 
+export function formatPageTitle(text: string): string {
+  return `${text} – Моя бібліотека`;
+}
+
 // baseUrl is a parameter, so the function does not depend on the current page.
 export function buildDetailsUrl(id: string, baseUrl: string): string {
   const url = new URL('details.html', baseUrl);
