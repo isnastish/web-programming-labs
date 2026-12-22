@@ -3,6 +3,7 @@
 const LOCALE = 'uk-UA';
 
 const numberFormat = new Intl.NumberFormat(LOCALE);
+const averageFormat = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
 // Dates are parsed as midnight UTC, so they are formatted in UTC too;
 // otherwise a time zone behind UTC would show the previous day.
 const dateFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'long', timeZone: 'UTC' });
@@ -24,6 +25,10 @@ const BOOK_FORMS = { one: 'книга', few: 'книги', many: 'книг', oth
 
 export function formatNumber(value) {
   return numberFormat.format(value);
+}
+
+export function formatAverage(value) {
+  return averageFormat.format(value);
 }
 
 export function formatDate(isoDate) {

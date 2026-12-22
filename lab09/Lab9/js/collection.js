@@ -68,3 +68,44 @@ export function applyFilters(books, state) {
   return filterByStatus(filterByCategory(found, state.genre), state.status)
     .toSorted(getComparator(state.sort));
 }
+
+// One pass over the array. An empty array gives null instead of NaN or Infinity.
+export function calculateStats(books) {
+  const initial = {
+    count: 0,
+    totalPages: 0,
+    minPages: Infinity,
+    maxPages: -Infinity,
+    oldestYear: Infinity,
+    newestYear: -Infinity,
+    readCount: 0,
+  };
+  const result = books.reduce((acc, book) => ({
+    count: acc.count + 1,
+    totalPages: acc.totalPages + book.pages,
+    minPages: Math.min(acc.minPages, book.pages),
+    maxPages: Math.max(acc.maxPages, book.pages),
+    oldestYear: Math.min(acc.oldestYear, book.year),
+    newestYear: Math.max(acc.newestYear, book.year),
+    readCount: acc.readCount + (book.isRead ? 1 : 0),
+  }), initial);
+
+  const isEmpty = result.count === 0;
+  return {
+    count: result.count,
+    averagePages: isEmpty ? null : result.totalPages / result.count,
+    minPages: isEmpty ? null : result.minPages,
+    maxPages: isEmpty ? null : result.maxPages,
+    oldestYear: isEmpty ? null : result.oldestYear,
+    newestYear: isEmpty ? null : result.newestYear,
+    readCount: result.readCount,
+  };
+}
+
+// { genre: number of books }; a genre without books has no key
+export function countByCategory(books) {
+  return books.reduce((counts, book) => ({
+    ...counts,
+    [book.genre]: (counts[book.genre] ?? 0) + 1,
+  }), {});
+}
