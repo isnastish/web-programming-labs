@@ -14,23 +14,26 @@ import {
 } from './filters.js';
 import { formatFoundCount } from './format.js';
 import { renderStats } from './stats.js';
+import type { Book } from './types/book.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
+import type { FilterState } from './types/filter-state.js';
 
 const SEARCH_DELAY_MS = 250;
 
 const form = requireElement('#filters-form', HTMLFormElement);
+const queryField = requireElement('#filter-query', HTMLInputElement);
 const list = requireElement('#book-list', HTMLUListElement);
 const template = requireElement('#book-card-template', HTMLTemplateElement);
 const stats = requireElement('#catalog-stats', HTMLDListElement);
 const catalogCount = requireElement('#catalog-count', HTMLParagraphElement);
 const favoritesCount = requireElement('#favorites-count', HTMLParagraphElement);
 
-const favorites = new Set();
+const favorites = new Set<string>();
 let library = books;
-let shown = [];
+let shown: readonly Book[] = [];
 let state = parseFilterState(window.location.search);
 
-function updatePage(nextState) {
+function updatePage(nextState: FilterState): void {
   state = nextState;
   shown = applyFilters(library, state);
   renderCatalog(list, shown, template, {
@@ -44,7 +47,7 @@ function updatePage(nextState) {
   history.replaceState(null, '', buildFilterUrl(state, window.location.href));
 }
 
-function changeFavorite(id, isFavorite) {
+function changeFavorite(id: string, isFavorite: boolean): void {
   if (isFavorite) {
     favorites.add(id);
   } else {
@@ -55,17 +58,17 @@ function changeFavorite(id, isFavorite) {
 
 // The card is already updated. The list is not rebuilt, so the pressed button
 // keeps the focus and the card stays until the filters change.
-function changeReadStatus(id, isRead) {
+function changeReadStatus(id: string, isRead: boolean): void {
   library = setReadStatus(library, id, isRead);
   shown = setReadStatus(shown, id, isRead);
   renderStats(stats, shown);
 }
 
-const updateAfterPause = debounce(() => updatePage(readFilterState(form)), SEARCH_DELAY_MS);
+const updateAfterPause = debounce(() => updatePage(readFilterState(new FormData(form))), SEARCH_DELAY_MS);
 
 // Radio buttons and the list also fire "input", but only typing has to wait
 form.addEventListener('input', (event) => {
-  if (event.target.name === 'query') {
+  if (event.target === queryField) {
     updateAfterPause();
   }
 });
@@ -73,14 +76,14 @@ form.addEventListener('input', (event) => {
 // The search field fires "change" when it loses focus. Its text is already
 // applied, and rebuilding the cards at that moment would lose a click on them.
 form.addEventListener('change', (event) => {
-  if (event.target.name !== 'query') {
-    updatePage(readFilterState(form));
+  if (event.target !== queryField) {
+    updatePage(readFilterState(new FormData(form)));
   }
 });
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  updatePage(readFilterState(form));
+  updatePage(readFilterState(new FormData(form)));
 });
 
 // "reset" fires before the fields change, so they still hold the old values
@@ -89,7 +92,7 @@ form.addEventListener('reset', () => {
   updatePage(DEFAULT_STATE);
   if (isButtonInList) {
     // The pressed button is gone with the empty state; do not lose the focus
-    form.elements.query.focus();
+    queryField.focus();
   }
 });
 

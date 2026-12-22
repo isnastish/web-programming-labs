@@ -12,6 +12,7 @@ import { renderStats } from './stats.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 const SEARCH_DELAY_MS = 250;
 const form = requireElement('#filters-form', HTMLFormElement);
+const queryField = requireElement('#filter-query', HTMLInputElement);
 const list = requireElement('#book-list', HTMLUListElement);
 const template = requireElement('#book-card-template', HTMLTemplateElement);
 const stats = requireElement('#catalog-stats', HTMLDListElement);
@@ -50,23 +51,23 @@ function changeReadStatus(id, isRead) {
     shown = setReadStatus(shown, id, isRead);
     renderStats(stats, shown);
 }
-const updateAfterPause = debounce(() => updatePage(readFilterState(form)), SEARCH_DELAY_MS);
+const updateAfterPause = debounce(() => updatePage(readFilterState(new FormData(form))), SEARCH_DELAY_MS);
 // Radio buttons and the list also fire "input", but only typing has to wait
 form.addEventListener('input', (event) => {
-    if (event.target.name === 'query') {
+    if (event.target === queryField) {
         updateAfterPause();
     }
 });
 // The search field fires "change" when it loses focus. Its text is already
 // applied, and rebuilding the cards at that moment would lose a click on them.
 form.addEventListener('change', (event) => {
-    if (event.target.name !== 'query') {
-        updatePage(readFilterState(form));
+    if (event.target !== queryField) {
+        updatePage(readFilterState(new FormData(form)));
     }
 });
 form.addEventListener('submit', (event) => {
     event.preventDefault();
-    updatePage(readFilterState(form));
+    updatePage(readFilterState(new FormData(form)));
 });
 // "reset" fires before the fields change, so they still hold the old values
 form.addEventListener('reset', () => {
@@ -74,7 +75,7 @@ form.addEventListener('reset', () => {
     updatePage(DEFAULT_STATE);
     if (isButtonInList) {
         // The pressed button is gone with the empty state; do not lose the focus
-        form.elements.query.focus();
+        queryField.focus();
     }
 });
 list.addEventListener('click', (event) => handleCatalogClick(event, list, {
