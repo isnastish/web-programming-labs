@@ -1328,6 +1328,23 @@
     text-align: center;
   }
 
+  /* --- Card: subgrid on two levels ------------------------------------------ */
+  /* Five rows: title, cover, author, description, footer. A subgrid passes its
+     tracks only to direct children, so the list item takes the rows of the
+     catalog first and then hands them over to the card inside it. */
+  .catalog__item,
+  .book-card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-s);
+  }
+
+  .book-card__cover {
+    justify-self: center;
+  }
+
   /* ==== end of grid block ==== */
 }
 
