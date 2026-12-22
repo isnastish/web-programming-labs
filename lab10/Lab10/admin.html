@@ -10,6 +10,7 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/admin-page.js"></script>
 </head>
 <body class="layout">
   <a class="skip-link" href="#main">Перейти до змісту</a>
@@ -332,6 +333,57 @@
           <button type="reset" class="button button--secondary">Очистити</button>
         </p>
       </form>
+
+      <!-- Filled by js/preview.js after a successful submit -->
+      <section class="preview" id="book-form-preview" aria-labelledby="book-form-preview-heading" tabindex="-1" hidden>
+        <h3 id="book-form-preview-heading">Попередній перегляд</h3>
+        <p>Усі поля заповнено правильно. Дані поки не зберігаються: сервер з'явиться пізніше.</p>
+        <ul class="catalog__list"></ul>
+        <h4>Об'єкт для сервера (JSON)</h4>
+        <pre class="preview__json"></pre>
+      </section>
+
+      <!-- One card without data: js/card.js clones it for every book -->
+      <template id="book-card-template">
+        <li class="catalog__item">
+          <article class="book-card">
+            <h3 class="book-card__title"><a href="details.html"></a></h3>
+            <img class="book-card__cover" src="data:," sizes="240px" width="160" height="240" alt="" loading="lazy">
+            <p class="book-card__author"></p>
+            <!-- Keeps its grid row even while the description is hidden -->
+            <div class="book-card__text">
+              <p class="book-card__description" hidden></p>
+            </div>
+            <div class="book-card__actions">
+              <button type="button" class="card-button card-button--favorite" data-action="favorite" aria-pressed="false">У вибране</button>
+              <button type="button" class="card-button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+            </div>
+            <div class="book-card__footer">
+              <dl class="book-card__tags">
+                <div>
+                  <dt class="visually-hidden">Жанр</dt>
+                  <dd class="book-card__genre"></dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">Стан</dt>
+                  <dd class="book-card__status"></dd>
+                </div>
+              </dl>
+              <dl class="book-card__stats">
+                <div>
+                  <dt>Сторінок</dt>
+                  <dd class="book-card__pages"><data value=""></data></dd>
+                </div>
+                <div>
+                  <dt>Рік</dt>
+                  <dd class="book-card__year"><time datetime="2026"></time></dd>
+                </div>
+              </dl>
+              <p class="book-card__added">Додано <time datetime="2026-01-01"></time></p>
+            </div>
+          </article>
+        </li>
+      </template>
     </section>
   </main>
 
