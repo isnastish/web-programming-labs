@@ -1,19 +1,67 @@
-// Entry point of the catalog page: finds elements and connects the modules.
+// Entry point of the catalog page: finds elements, keeps the state,
+// registers handlers and redraws the page from the state.
 import { createCatalogClickHandler } from './actions.js';
 import { renderCatalog } from './catalog.js';
+import { applyFilters } from './collection.js';
 import { books } from './data.js';
+import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
-import { formatBookCount } from './format.js';
+import { DEFAULT_STATE, readFilterState } from './filters.js';
+import { formatFoundCount } from './format.js';
 import { renderStats } from './stats.js';
 
+const SEARCH_DELAY_MS = 250;
+
+const form = requireElement('#filters-form');
 const list = requireElement('#book-list');
 const template = requireElement('#book-card-template');
+const stats = requireElement('#catalog-stats');
 const catalogCount = requireElement('#catalog-count');
 const favoritesCount = requireElement('#favorites-count');
-const stats = requireElement('#catalog-stats');
 
-list.addEventListener('click', createCatalogClickHandler(favoritesCount));
+const favorites = new Set();
+let state = DEFAULT_STATE;
 
-const shown = renderCatalog(list, books, template);
-catalogCount.textContent = `У каталозі ${formatBookCount(shown)}.`;
-renderStats(stats, books);
+function updatePage(nextState) {
+  state = nextState;
+  const found = applyFilters(books, state);
+  renderCatalog(list, found, template, favorites);
+  renderStats(stats, found);
+  catalogCount.textContent = formatFoundCount(found.length, books.length);
+}
+
+const updateAfterPause = debounce(() => updatePage(readFilterState(form)), SEARCH_DELAY_MS);
+
+// Radio buttons and the list also fire "input", but only typing has to wait
+form.addEventListener('input', (event) => {
+  if (event.target.name === 'query') {
+    updateAfterPause();
+  }
+});
+
+// The search field fires "change" when it loses focus. Its text is already
+// applied, and rebuilding the cards at that moment would lose a click on them.
+form.addEventListener('change', (event) => {
+  if (event.target.name !== 'query') {
+    updatePage(readFilterState(form));
+  }
+});
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  updatePage(readFilterState(form));
+});
+
+// "reset" fires before the fields change, so they still hold the old values
+form.addEventListener('reset', () => {
+  const isButtonInList = list.contains(document.activeElement);
+  updatePage(DEFAULT_STATE);
+  if (isButtonInList) {
+    // The pressed button is gone with the empty state; do not lose the focus
+    form.elements.query.focus();
+  }
+});
+
+list.addEventListener('click', createCatalogClickHandler(favoritesCount, favorites));
+
+updatePage(state);

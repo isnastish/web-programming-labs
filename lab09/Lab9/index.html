@@ -32,7 +32,7 @@
     <search class="site-header__search">
       <form class="header-search" action="index.html" method="get">
         <label class="header-search__label" for="site-search">Пошук книги</label>
-        <input class="header-search__input" type="search" id="site-search" name="q" placeholder="Назва, автор" autocomplete="off">
+        <input class="header-search__input" type="search" id="site-search" name="query" placeholder="Назва, автор" autocomplete="off">
         <button type="submit" class="button button--primary">Знайти</button>
       </form>
     </search>
@@ -47,10 +47,10 @@
     <section class="filters" id="filters" aria-labelledby="filters-heading">
       <h2 id="filters-heading">Пошук і фільтри</h2>
       <search>
-        <form class="form form--filters" id="filters-form" method="get">
+        <form class="form form--filters" id="filters-form" method="get" autocomplete="off">
           <p class="form__field form__field--query">
             <label for="filter-query">Назва або автор</label>
-            <input type="search" id="filter-query" name="q" autocomplete="off">
+            <input type="search" id="filter-query" name="query" maxlength="100">
           </p>
           <p class="form__field form__field--sort">
             <label for="filter-sort">Сортувати</label>
@@ -62,11 +62,11 @@
               <option value="date-desc">за датою додавання: спочатку нові</option>
             </select>
           </p>
-          <!-- Chips are ordinary radio buttons: keyboard arrows, no JavaScript -->
+          <!-- Chips are ordinary radio buttons, so the arrow keys work -->
           <fieldset class="form__group form__group--chips">
             <legend class="form__legend">Жанр</legend>
             <div class="chips">
-              <label class="chip"><input class="chip__input" type="radio" name="genre" value="" checked> Усі</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="all" checked> Усі</label>
               <label class="chip"><input class="chip__input" type="radio" name="genre" value="classic"> Класика</label>
               <label class="chip"><input class="chip__input" type="radio" name="genre" value="modern"> Сучасна проза</label>
               <label class="chip"><input class="chip__input" type="radio" name="genre" value="sci-fi"> Фантастика</label>
@@ -100,7 +100,8 @@
 
     <section class="catalog" id="catalog" aria-labelledby="catalog-heading">
       <h2 id="catalog-heading">Книги</h2>
-      <p class="catalog__count" id="catalog-count"></p>
+      <!-- Live region: js/main.js changes only its text -->
+      <p class="catalog__count" id="catalog-count" aria-live="polite"></p>
       <noscript>
         <p class="notice">Каталог будує JavaScript. Увімкніть його в налаштуваннях браузера, щоб побачити книги.</p>
       </noscript>

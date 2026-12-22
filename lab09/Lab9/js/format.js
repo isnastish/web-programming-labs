@@ -43,6 +43,10 @@ export function formatBookCount(count) {
   return `${formatNumber(count)} ${pluralize(count, BOOK_FORMS)}`;
 }
 
+export function formatFoundCount(found, total) {
+  return `Знайдено: ${formatBookCount(found)} з ${formatNumber(total)}.`;
+}
+
 export function formatGenre(genre) {
   return GENRE_LABELS[genre] ?? genre;
 }

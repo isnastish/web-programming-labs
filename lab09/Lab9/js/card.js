@@ -2,7 +2,7 @@ import { buildDetailsUrl, formatDate, formatGenre, formatNumber, formatReadStatu
 
 // Builds one catalog item from book data and returns it without inserting.
 // Data goes only through textContent, attributes and properties.
-export function createCard(book, template) {
+export function createCard(book, template, isFavorite = false) {
   const fragment = template.content.cloneNode(true);
   const card = fragment.querySelector('.book-card');
   const titleId = `book-${book.id}-title`;
@@ -51,6 +51,7 @@ export function createCard(book, template) {
   for (const button of card.querySelectorAll('[data-action]')) {
     button.setAttribute('aria-describedby', titleId);
   }
+  card.querySelector('[data-action="favorite"]').setAttribute('aria-pressed', String(isFavorite));
   card.querySelector('[data-action="toggle-description"]').setAttribute('aria-controls', description.id);
 
   return fragment.firstElementChild;
