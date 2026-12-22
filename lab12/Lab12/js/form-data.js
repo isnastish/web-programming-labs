@@ -1,50 +1,86 @@
-// Pure conversion between form values and the book model (docs/model.md).
+// Conversion between form values and the book model (docs/model.md).
+import { setFieldValue } from './form-fields.js';
+import { parseOptionalNumber, readFile, readText } from './form-values.js';
 import { normalizeText } from './format.js';
-function toText(value) {
-    const text = normalizeText(String(value ?? ''));
-    return text === '' ? null : text;
+import { isGenre } from './guards.js';
+const PARSE_MESSAGES = {
+    genre: 'Такого жанру немає в каталозі. Оберіть жанр зі списку',
+    year: 'Введіть рік числом',
+    pages: 'Введіть кількість сторінок числом',
+};
+export function getParseMessage(field) {
+    return PARSE_MESSAGES[field] ?? 'Заповніть це поле';
 }
-// Number('') is 0, so an empty field has to be handled separately
-function toNumber(value) {
-    const text = String(value ?? '').trim();
-    return text === '' ? null : Number(text);
-}
-function toFileName(file) {
-    return file instanceof File && file.size > 0 ? file.name : null;
-}
-// Empty optional fields become null; an unchecked checkbox is not in FormData.
-export function formDataToItem(formData, id) {
+// Validation has already checked the fields, but the markup can be changed,
+// and the compiler sees only strings. So the values are checked here again.
+export function formDataToItem(data) {
+    const title = normalizeText(readText(data, 'title'));
+    if (title === '') {
+        return { ok: false, field: 'title' };
+    }
+    const author = normalizeText(readText(data, 'author'));
+    if (author === '') {
+        return { ok: false, field: 'author' };
+    }
+    const isbn = normalizeText(readText(data, 'isbn'));
+    if (isbn === '') {
+        return { ok: false, field: 'isbn' };
+    }
+    const genre = readText(data, 'genre');
+    if (!isGenre(genre)) {
+        return { ok: false, field: 'genre' };
+    }
+    const year = parseOptionalNumber(readText(data, 'year'));
+    if (year === null) {
+        return { ok: false, field: 'year' };
+    }
+    const pages = parseOptionalNumber(readText(data, 'pages'));
+    if (pages === null) {
+        return { ok: false, field: 'pages' };
+    }
+    const addedAt = readText(data, 'addedAt');
+    if (addedAt === '') {
+        return { ok: false, field: 'addedAt' };
+    }
+    const description = normalizeText(readText(data, 'description'));
     return {
-        id,
-        title: toText(formData.get('title')),
-        author: toText(formData.get('author')),
-        isbn: toText(formData.get('isbn')),
-        genre: toText(formData.get('genre')),
-        year: toNumber(formData.get('year')),
-        pages: toNumber(formData.get('pages')),
-        addedAt: toText(formData.get('addedAt')),
-        cover: toFileName(formData.get('cover')),
-        description: toText(formData.get('description')),
-        isRead: formData.has('isRead'),
+        ok: true,
+        item: {
+            title,
+            author,
+            isbn,
+            genre,
+            year,
+            pages,
+            addedAt,
+            cover: readFile(data, 'cover')?.name ?? null,
+            description: description === '' ? null : description,
+            // An unchecked checkbox is not in FormData
+            isRead: data.has('isRead'),
+        },
     };
 }
-// Sets properties, not attributes: current values change, defaults do not
-export function fillForm(form, item) {
-    for (const [name, value] of Object.entries(item)) {
-        const field = form.elements[name];
-        if (field === undefined) {
-            continue;
-        }
-        if (field.type === 'checkbox') {
-            field.checked = value;
-        }
-        else if (field.type === 'file') {
-            // A script may only clear a file field
-            field.value = '';
-        }
-        else {
-            field.value = value ?? '';
-        }
+// Sets properties, not attributes: current values change, defaults do not.
+// A script may only clear a file field.
+export function fillForm(form, book) {
+    const values = {
+        id: book.id,
+        title: book.title,
+        author: book.author,
+        isbn: book.isbn,
+        genre: book.genre,
+        year: String(book.year),
+        pages: String(book.pages),
+        addedAt: book.addedAt,
+        cover: '',
+        description: book.description ?? '',
+    };
+    for (const [name, value] of Object.entries(values)) {
+        setFieldValue(form, name, value);
+    }
+    const isRead = form.elements.namedItem('isRead');
+    if (isRead instanceof HTMLInputElement) {
+        isRead.checked = book.isRead;
     }
 }
 //# sourceMappingURL=form-data.js.map

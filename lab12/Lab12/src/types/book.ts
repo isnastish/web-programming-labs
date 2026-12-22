@@ -43,3 +43,10 @@ export interface Book {
 }
 
 export type NewBook = Omit<Book, 'id'>;
+
+// The fields of the forms on admin.html and admin-edit.html.
+// The rest of NewBook has no fields in the forms yet.
+export type BookDraft = Pick<NewBook,
+  | 'title' | 'author' | 'isbn' | 'genre' | 'year' | 'pages'
+  | 'addedAt' | 'cover' | 'description' | 'isRead'
+>;

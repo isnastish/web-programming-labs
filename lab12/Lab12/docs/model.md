@@ -71,4 +71,4 @@
 | `SORT_KEYS` | `SortKey` | `title-asc`, `year-asc`, `pages-asc`, `pages-desc`, `date-desc` | `src/types/filter-state.ts` |
 | `STATUS_FILTERS` | `StatusFilter` | `all`, `read`, `unread` | `src/types/filter-state.ts` |
 
-`NewBook` — книга без `id`: `Omit<Book, 'id'>`.
+`NewBook` — книга без `id`: `Omit<Book, 'id'>`. `BookDraft` — лише ті поля `NewBook`, які є у формах адміністрування (`Pick`).
