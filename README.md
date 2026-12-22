@@ -13,5 +13,6 @@
 | 6 | Компонування елементів інтерфейсу засобами Flexbox | [lab06/Lab6](lab06/Lab6/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab06/Lab6/) |
 | 7 | Компонування сторінок засобами CSS Grid | [lab07/Lab7](lab07/Lab7/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab07/Lab7/) |
 | 8 | Динамічні сторінки на JavaScript | [lab08/Lab8](lab08/Lab8/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab08/Lab8/) |
+| 9 | Пошук, фільтрація, сортування та статистика каталогу | [lab09/Lab9](lab09/Lab9/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab09/Lab9/) |
 
 Лабораторна робота № 1 виконана в окремому репозиторії `web_programming`, усі наступні — тут, кожна у своїй папці `labNN/LabN/`.
