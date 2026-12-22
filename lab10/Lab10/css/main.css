@@ -958,6 +958,7 @@
   .form__check:has([aria-invalid="true"]) label::before,
   .form__group--options[aria-invalid="true"] > .form__legend::before {
     content: "⚠ ";
+    content: "⚠ " / "";   /* the sign is not a part of the field name */
     color: var(--color-error);
   }
 
@@ -1427,7 +1428,7 @@
   }
 
   /* The link after a form does not touch its border */
-  :is(section, article, .form) + .back-link {
+  :is(section, article, .form, .form__status) + .back-link {
     margin-block-start: var(--space-l);
   }
 
