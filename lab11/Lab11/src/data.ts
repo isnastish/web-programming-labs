@@ -1,7 +1,9 @@
 // Catalog data. Field names match the dictionary in docs/model.md.
 // Edition records come from Open Library (see sourceUrl of each book).
 
-export const books = [
+import type { Book } from './types/book.js';
+
+export const books: readonly Book[] = [
   {
     id: '1984',
     title: '1984',
@@ -10,6 +12,7 @@ export const books = [
     genre: 'sci-fi',
     year: 1949,
     pages: 314,
+    series: null,
     originalLanguage: 'англійська',
     addedAt: '2026-12-21',
     cover: 'images/covers/1984-320.jpg',
@@ -39,6 +42,7 @@ export const books = [
     genre: 'sci-fi',
     year: 1965,
     pages: 412,
+    series: 'Хроніки Дюни',
     originalLanguage: 'англійська',
     addedAt: '2026-12-21',
     cover: 'images/covers/dune-320.jpg',
@@ -65,6 +69,7 @@ export const books = [
     genre: 'fantasy',
     year: 1937,
     pages: 310,
+    series: null,
     originalLanguage: 'англійська',
     addedAt: '2026-12-21',
     cover: 'images/covers/hobbit-320.jpg',
@@ -91,6 +96,7 @@ export const books = [
     genre: 'fantasy',
     year: 1997,
     pages: 223,
+    series: 'Гаррі Поттер',
     originalLanguage: 'англійська',
     addedAt: '2026-12-21',
     cover: 'images/covers/harry-potter-320.jpg',
@@ -117,6 +123,7 @@ export const books = [
     genre: 'classic',
     year: 1925,
     pages: 218,
+    series: null,
     originalLanguage: 'англійська',
     addedAt: '2026-12-21',
     cover: 'images/covers/great-gatsby-320.jpg',
@@ -143,6 +150,7 @@ export const books = [
     genre: 'poetry',
     year: 1840,
     pages: 114,
+    series: null,
     originalLanguage: 'українська',
     addedAt: '2026-12-21',
     cover: 'images/covers/kobzar-320.jpg',
@@ -169,6 +177,7 @@ export const books = [
     genre: 'programming',
     year: 2008,
     pages: 464,
+    series: 'Robert C. Martin Series',
     originalLanguage: 'англійська',
     addedAt: '2026-12-21',
     cover: 'images/covers/clean-code-320.jpg',
@@ -195,6 +204,7 @@ export const books = [
     genre: 'programming',
     year: 1999,
     pages: 352,
+    series: null,
     originalLanguage: 'англійська',
     addedAt: '2026-12-21',
     cover: 'images/covers/pragmatic-programmer-320.jpg',
@@ -220,6 +230,7 @@ export const books = [
     genre: 'modern',
     year: 1991,
     pages: 445,
+    series: null,
     originalLanguage: 'португальська',
     addedAt: '2026-12-22',
     cover: 'images/covers/gospel-jesus-christ-320.jpg',
@@ -246,6 +257,7 @@ export const books = [
     genre: 'modern',
     year: 2017,
     pages: 336,
+    series: null,
     originalLanguage: 'українська',
     addedAt: '2026-12-22',
     cover: 'images/covers/internat-320.jpg',
@@ -270,6 +282,7 @@ export const books = [
     genre: 'modern',
     year: 2006,
     pages: 352,
+    series: null,
     originalLanguage: 'англійська',
     addedAt: '2026-12-22',
     cover: 'images/covers/eat-pray-love-320.jpg',
@@ -296,6 +309,7 @@ export const books = [
     genre: 'modern',
     year: 2005,
     pages: 220,
+    series: null,
     originalLanguage: 'українська',
     addedAt: '2026-12-22',
     cover: 'images/covers/gudzyk-320.jpg',
