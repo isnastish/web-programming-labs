@@ -25,6 +25,7 @@ const STATUS_FILTER_LABELS = { all: 'Усі', read: 'Прочитані', unread
 
 export const STATUS_FILTERS = Object.keys(STATUS_FILTER_LABELS);
 
+const SYMBOL_FORMS = { one: 'символ', few: 'символи', many: 'символів', other: 'символу' };
 const BOOK_FORMS = { one: 'книга', few: 'книги', many: 'книг', other: 'книги' };
 
 export function formatNumber(value) {
@@ -39,12 +40,23 @@ export function formatDate(isoDate) {
   return dateFormat.format(new Date(isoDate));
 }
 
+// YYYY-MM-DD in the local time zone; toISOString() would give the UTC day
+export function toIsoDate(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
 export function pluralize(count, forms) {
   return forms[pluralRules.select(count)];
 }
 
 export function formatBookCount(count) {
   return `${formatNumber(count)} ${pluralize(count, BOOK_FORMS)}`;
+}
+
+export function formatSymbolCount(count) {
+  return `${formatNumber(count)} ${pluralize(count, SYMBOL_FORMS)}`;
 }
 
 export function formatFoundCount(found, total) {
