@@ -165,23 +165,29 @@
     <section class="review" id="review" aria-labelledby="review-heading">
       <h2 id="review-heading">Відгук</h2>
       <p>Розкажіть, яким для вас був роман «1984». Форма надсилається методом GET, тож відповіді видно в адресному рядку.</p>
-      <form class="form" id="review-form" method="get">
+      <form class="form form--grid" id="review-form" method="get">
         <input type="hidden" name="bookId" value="1984">
-        <p class="form__field">
-          <label for="review-name">Ім'я</label>
-          <input type="text" id="review-name" name="name" autocomplete="name" maxlength="60" aria-describedby="review-name-hint">
-        </p>
-        <p class="form__hint" id="review-name-hint">Необов'язково. Ім'я буде показано під відгуком.</p>
-        <p class="form__field">
-          <label for="review-email">Електронна пошта</label>
-          <input type="email" id="review-email" name="email" autocomplete="email" required maxlength="254" aria-describedby="review-email-hint">
-        </p>
-        <p class="form__hint" id="review-email-hint">Не публікується, потрібна лише для зв'язку щодо відгуку.</p>
-        <p class="form__field">
-          <label for="review-phone">Телефон</label>
-          <input type="tel" id="review-phone" name="phone" autocomplete="tel" pattern="\+380[0-9]{9}" maxlength="13" aria-describedby="review-phone-hint">
-        </p>
-        <p class="form__hint" id="review-phone-hint">Необов'язково. Формат: +380 і 9 цифр без пробілів, наприклад +380501112233.</p>
+        <div class="form__cell">
+          <p class="form__field">
+            <label for="review-name">Ім'я</label>
+            <input type="text" id="review-name" name="name" autocomplete="name" maxlength="60" aria-describedby="review-name-hint">
+          </p>
+          <p class="form__hint" id="review-name-hint">Необов'язково. Ім'я буде показано під відгуком.</p>
+        </div>
+        <div class="form__cell">
+          <p class="form__field">
+            <label for="review-email">Електронна пошта</label>
+            <input type="email" id="review-email" name="email" autocomplete="email" required maxlength="254" aria-describedby="review-email-hint">
+          </p>
+          <p class="form__hint" id="review-email-hint">Не публікується, потрібна лише для зв'язку щодо відгуку.</p>
+        </div>
+        <div class="form__cell">
+          <p class="form__field">
+            <label for="review-phone">Телефон</label>
+            <input type="tel" id="review-phone" name="phone" autocomplete="tel" pattern="\+380[0-9]{9}" maxlength="13" aria-describedby="review-phone-hint">
+          </p>
+          <p class="form__hint" id="review-phone-hint">Необов'язково. Формат: +380 і 9 цифр без пробілів, наприклад +380501112233.</p>
+        </div>
         <fieldset class="form__group form__group--options">
           <legend class="form__legend">Оцінка від 1 (погано) до 5 (чудово)</legend>
           <label><input type="radio" name="rating" value="1" required> 1</label>
@@ -190,21 +196,25 @@
           <label><input type="radio" name="rating" value="4"> 4</label>
           <label><input type="radio" name="rating" value="5"> 5</label>
         </fieldset>
-        <p class="form__field">
-          <label for="review-format">У якому форматі читали</label>
-          <input type="text" id="review-format" name="format" list="review-formats" maxlength="40" aria-describedby="review-format-hint">
-        </p>
-        <p class="form__hint" id="review-format-hint">Оберіть зі списку або введіть свій варіант.</p>
+        <div class="form__cell">
+          <p class="form__field">
+            <label for="review-format">У якому форматі читали</label>
+            <input type="text" id="review-format" name="format" list="review-formats" maxlength="40" aria-describedby="review-format-hint">
+          </p>
+          <p class="form__hint" id="review-format-hint">Оберіть зі списку або введіть свій варіант.</p>
+        </div>
         <datalist id="review-formats">
           <option value="Паперова книга"></option>
           <option value="Електронна книга"></option>
           <option value="Аудіокнига"></option>
         </datalist>
-        <p class="form__field">
-          <label for="review-comment">Коментар</label>
-          <textarea id="review-comment" name="comment" rows="5" cols="50" minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
-        </p>
-        <p class="form__hint" id="review-comment-hint">Необов'язково. Якщо пишете коментар, залиште від 10 до 500 символів.</p>
+        <div class="form__cell form__cell--wide">
+          <p class="form__field">
+            <label for="review-comment">Коментар</label>
+            <textarea id="review-comment" name="comment" rows="5" cols="50" minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
+          </p>
+          <p class="form__hint" id="review-comment-hint">Необов'язково. Якщо пишете коментар, залиште від 10 до 500 символів.</p>
+        </div>
         <p class="form__check">
           <label><input type="checkbox" name="recommend" value="true"> Рекомендую цю книгу</label>
         </p>

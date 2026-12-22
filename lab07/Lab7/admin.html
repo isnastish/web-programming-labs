@@ -170,18 +170,20 @@
 
     <section id="add-book" aria-labelledby="add-book-heading">
       <h2 id="add-book-heading">Додати книгу</h2>
-      <form class="form" id="book-form" method="get" autocomplete="off">
+      <form class="form form--grid" id="book-form" method="get" autocomplete="off">
         <fieldset class="form__group">
           <legend class="form__legend">Основні дані</legend>
           <p class="form__field">
             <label for="book-form-title">Назва</label>
             <input type="text" id="book-form-title" name="title" required minlength="1" maxlength="120">
           </p>
-          <p class="form__field">
-            <label for="book-form-author">Автор</label>
-            <input type="text" id="book-form-author" name="author" required minlength="2" maxlength="100" list="book-form-authors" aria-describedby="book-form-author-hint">
-          </p>
-          <p class="form__hint" id="book-form-author-hint">Оберіть автора зі списку або введіть нового.</p>
+          <div class="form__cell">
+            <p class="form__field">
+              <label for="book-form-author">Автор</label>
+              <input type="text" id="book-form-author" name="author" required minlength="2" maxlength="100" list="book-form-authors" aria-describedby="book-form-author-hint">
+            </p>
+            <p class="form__hint" id="book-form-author-hint">Оберіть автора зі списку або введіть нового.</p>
+          </div>
           <datalist id="book-form-authors">
           <option value="Джордж Орвелл"></option>
           <option value="Френк Герберт"></option>
@@ -192,11 +194,13 @@
           <option value="Роберт Мартін"></option>
           <option value="Ендрю Гант, Девід Томас"></option>
           </datalist>
-          <p class="form__field">
-            <label for="book-form-isbn">ISBN</label>
-            <input type="text" id="book-form-isbn" name="isbn" required pattern="97[89](-?[0-9]){10}" maxlength="17" aria-describedby="book-form-isbn-hint">
-          </p>
-          <p class="form__hint" id="book-form-isbn-hint">13 цифр, що починаються з 978 або 979; дефіси необов'язкові. Наприклад: 978-966-2355-57-4.</p>
+          <div class="form__cell">
+            <p class="form__field">
+              <label for="book-form-isbn">ISBN</label>
+              <input type="text" id="book-form-isbn" name="isbn" required pattern="97[89](-?[0-9]){10}" maxlength="17" aria-describedby="book-form-isbn-hint">
+            </p>
+            <p class="form__hint" id="book-form-isbn-hint">13 цифр, що починаються з 978 або 979; дефіси необов'язкові. Наприклад: 978-966-2355-57-4.</p>
+          </div>
           <p class="form__field">
             <label for="book-form-genre">Жанр</label>
             <select id="book-form-genre" name="genre" required>
@@ -208,34 +212,44 @@
             <option value="programming">Програмування</option>
             </select>
           </p>
-          <p class="form__field">
-            <label for="book-form-year">Рік першого видання</label>
-            <input type="number" id="book-form-year" name="year" required min="1450" max="2026" step="1" aria-describedby="book-form-year-hint">
-          </p>
-          <p class="form__hint" id="book-form-year-hint">Ціле число від 1450 до 2026.</p>
-          <p class="form__field">
-            <label for="book-form-pages">Кількість сторінок</label>
-            <input type="number" id="book-form-pages" name="pages" required min="1" max="5000" step="1" aria-describedby="book-form-pages-hint">
-          </p>
-          <p class="form__hint" id="book-form-pages-hint">Ціле число від 1 до 5000.</p>
-          <p class="form__field">
-            <label for="book-form-added-at">Дата додавання до каталогу</label>
-            <input type="date" id="book-form-added-at" name="addedAt" required min="2024-01-01" max="2026-12-31" aria-describedby="book-form-added-at-hint">
-          </p>
-          <p class="form__hint" id="book-form-added-at-hint">Дата від 01.01.2024 до 31.12.2026.</p>
+          <div class="form__cell">
+            <p class="form__field">
+              <label for="book-form-year">Рік першого видання</label>
+              <input type="number" id="book-form-year" name="year" required min="1450" max="2026" step="1" aria-describedby="book-form-year-hint">
+            </p>
+            <p class="form__hint" id="book-form-year-hint">Ціле число від 1450 до 2026.</p>
+          </div>
+          <div class="form__cell">
+            <p class="form__field">
+              <label for="book-form-pages">Кількість сторінок</label>
+              <input type="number" id="book-form-pages" name="pages" required min="1" max="5000" step="1" aria-describedby="book-form-pages-hint">
+            </p>
+            <p class="form__hint" id="book-form-pages-hint">Ціле число від 1 до 5000.</p>
+          </div>
+          <div class="form__cell">
+            <p class="form__field">
+              <label for="book-form-added-at">Дата додавання до каталогу</label>
+              <input type="date" id="book-form-added-at" name="addedAt" required min="2024-01-01" max="2026-12-31" aria-describedby="book-form-added-at-hint">
+            </p>
+            <p class="form__hint" id="book-form-added-at-hint">Дата від 01.01.2024 до 31.12.2026.</p>
+          </div>
         </fieldset>
         <fieldset class="form__group">
           <legend class="form__legend">Опис і стан</legend>
-          <p class="form__field">
-            <label for="book-form-cover">Обкладинка</label>
-            <input type="file" id="book-form-cover" name="cover" accept=".jpg,.jpeg,.webp,.avif" aria-describedby="book-form-cover-hint">
-          </p>
-          <p class="form__hint" id="book-form-cover-hint">Файл JPEG, WebP або AVIF, необов'язкове.</p>
-          <p class="form__field">
-            <label for="book-form-description">Опис</label>
-            <textarea id="book-form-description" name="description" rows="4" cols="50" maxlength="500" aria-describedby="book-form-description-hint"></textarea>
-          </p>
-          <p class="form__hint" id="book-form-description-hint">До 500 символів.</p>
+          <div class="form__cell">
+            <p class="form__field">
+              <label for="book-form-cover">Обкладинка</label>
+              <input type="file" id="book-form-cover" name="cover" accept=".jpg,.jpeg,.webp,.avif" aria-describedby="book-form-cover-hint">
+            </p>
+            <p class="form__hint" id="book-form-cover-hint">Файл JPEG, WebP або AVIF, необов'язкове.</p>
+          </div>
+          <div class="form__cell form__cell--wide">
+            <p class="form__field">
+              <label for="book-form-description">Опис</label>
+              <textarea id="book-form-description" name="description" rows="4" cols="50" maxlength="500" aria-describedby="book-form-description-hint"></textarea>
+            </p>
+            <p class="form__hint" id="book-form-description-hint">До 500 символів.</p>
+          </div>
           <p class="form__check">
             <label><input type="checkbox" name="isRead" value="true"> Прочитано</label>
           </p>

@@ -1192,14 +1192,6 @@
   }
 
   /* --- Forms: radio rows, checkbox alignment, actions in table cells ------- */
-  /* The rating radios stand in a row; the legend is not a flex item */
-  .form__group--options {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-xs) var(--space-l);
-  }
-
   /* A box and its text are centred on the cross axis, whatever the font */
   .form__group--options label,
   .form__check label {
@@ -1329,6 +1321,15 @@
     margin-block: 0;
   }
 
+  /* The author stands right under the title, the back link away from the form */
+  .book-details > .book-details__author {
+    margin-block-start: calc(-1 * var(--space-m));
+  }
+
+  .book-details {
+    margin-block-end: var(--space-l);
+  }
+
   .book-details__figure {
     max-inline-size: 22rem;
   }
@@ -1356,6 +1357,49 @@
   .meta-list :is(dt, dd) {
     overflow-wrap: anywhere;
     hyphens: auto;
+  }
+
+  /* --- Forms: a grid of fields -------------------------------------------- */
+  .form--grid {
+    max-inline-size: none;
+  }
+
+  /* The form and every fieldset are separate grids; the legend stays the
+     heading of its group and does not take a cell */
+  .form--grid,
+  .form--grid > .form__group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-m) var(--space-l);
+    align-items: start;
+  }
+
+  /* A fieldset is not narrower than its content by default; 0 lets it shrink */
+  .form--grid > .form__group {
+    min-inline-size: 0;
+  }
+
+  .form--grid :is(.form__field, .form__hint, .form__check),
+  .form--grid > :is(.form__group, .form__actions) {
+    margin-block: 0;
+  }
+
+  /* A field and its hint share one cell */
+  .form__cell {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  /* Whole-width items: groups, multi-line fields, checkboxes, buttons */
+  .form--grid > :is(.form__group, .form__actions),
+  .form--grid :is(.form__cell--wide, .form__check) {
+    grid-column: 1 / -1;
+  }
+
+  /* Rating: equal narrow columns for the radios */
+  .form--grid > .form__group--options {
+    grid-template-columns: repeat(auto-fill, 3.5rem);
+    gap: var(--space-xs) var(--space-s);
   }
 
   /* ==== end of grid block ==== */
