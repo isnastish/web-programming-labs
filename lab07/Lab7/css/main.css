@@ -301,8 +301,10 @@
     max-inline-size: var(--measure);
   }
 
+  /* A very long word breaks instead of widening the page */
   .prose p {
     max-inline-size: var(--measure);
+    overflow-wrap: break-word;
   }
 
   /* --- Site header -------------------------------------------------------- */
@@ -660,14 +662,14 @@
   /* --- Definition list: each term/value pair is a separate row --------------- */
   .meta-list {
     max-inline-size: 36rem;
-    padding: var(--space-s) var(--space-l);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-m);
     background-color: var(--color-surface);
+    overflow: hidden;
   }
 
   .meta-list > div {
-    padding-block: var(--space-s);
+    padding: var(--space-s) var(--space-l);
   }
 
   .meta-list > div + div {
@@ -1173,45 +1175,6 @@
     gap: 0.4em;
   }
 
-  /* --- Book details: cover and characteristics side by side --------------- */
-  .book-details__summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: var(--space-l) var(--space-xl);
-    margin-block-end: var(--space-l);
-  }
-
-  /* The cover does not grow past 18rem; the characteristics take the rest
-     and move under the cover when less than 20rem is left */
-  .book-details__figure {
-    flex: 0 1 18rem;
-    margin: 0;
-  }
-
-  .book-details__summary > section {
-    flex: 1 1 20rem;
-    min-inline-size: 0;
-  }
-
-  /* Each term/value pair is a row; every term has the same width, so the
-     values start on one line. On a narrow screen the value wraps under. */
-  .meta-list > div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-xs) var(--space-m);
-  }
-
-  .meta-list dt {
-    flex: 0 0 11rem;
-  }
-
-  .meta-list dd {
-    flex: 1 1 8rem;
-    min-inline-size: 0;
-  }
-
   /* "On this page": title and links in one row that wraps */
   .page-toc {
     display: flex;
@@ -1343,6 +1306,56 @@
 
   .book-card__cover {
     justify-self: center;
+  }
+
+  /* --- Book page: cover and characteristics share a row ------------------- */
+  /* Two columns while each gets at least 20rem, otherwise one under another */
+  .book-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-l) var(--space-xl);
+    align-items: start;
+  }
+
+  /* Everything takes the whole width except the cover and characteristics.
+     1 / -1 stays correct with one column, span 2 would add a second one. */
+  .book-details > :not(.book-details__figure, .book-details__characteristics) {
+    grid-column: 1 / -1;
+  }
+
+  /* gap sets the distance between the parts, so their own margins are reset */
+  .book-details > *,
+  .book-details__characteristics > :is(h2, .meta-list) {
+    margin-block: 0;
+  }
+
+  .book-details__figure {
+    max-inline-size: 22rem;
+  }
+
+  .book-details__characteristics {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  /* Terms in the first column, values in the second. Each pair is a subgrid,
+     so all pairs share the two columns of the list. */
+  .meta-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-m);
+  }
+
+  .meta-list > div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+
+  .meta-list :is(dt, dd) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
   /* ==== end of grid block ==== */
