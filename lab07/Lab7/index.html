@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог книг – Моя бібліотека</title>
+  <meta name="description" content="Особиста бібліотека Олексія Євтушенка: каталог книг з жанром, роком видання, кількістю сторінок і позначкою «прочитано».">
+  <meta name="author" content="Євтушенко Олексій">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- Shared header: identical on every page except aria-current -->
+  <header class="site-header">
+    <div class="site-header__brand">
+      <p class="site-header__logo"><a href="index.html">Моя бібліотека</a></p>
+      <p class="site-header__tagline">Особиста бібліотека Олексія Євтушенка, студента групи ІНЗ-41с.</p>
+    </div>
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html" aria-current="page">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+    <search class="site-header__search">
+      <form class="header-search" action="index.html" method="get">
+        <label class="header-search__label" for="site-search">Пошук книги</label>
+        <input class="header-search__input" type="search" id="site-search" name="q" placeholder="Назва, автор" autocomplete="off">
+        <button type="submit" class="button button--primary">Знайти</button>
+      </form>
+    </search>
+    <!-- Placeholder for the login modal (later labs) -->
+    <button type="button" class="button button--secondary site-header__login">Увійти</button>
+  </header>
+
+  <main id="main" class="page">
+    <h1>Каталог книг</h1>
+    <p class="page__intro">Книги, які я прочитав або збираюся прочитати: від класики й фантастики до книг про програмування.</p>
+
+    <section class="filters" id="filters" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Пошук і фільтри</h2>
+      <search>
+        <form class="form form--filters" id="filters-form" method="get">
+          <p class="form__field form__field--query">
+            <label for="filter-query">Назва або автор</label>
+            <input type="search" id="filter-query" name="q" autocomplete="off">
+          </p>
+          <p class="form__field form__field--sort">
+            <label for="filter-sort">Сортувати</label>
+            <select id="filter-sort" name="sort">
+              <option value="title">за назвою</option>
+              <option value="year">за роком видання</option>
+              <option value="pages">за кількістю сторінок</option>
+            </select>
+          </p>
+          <!-- Chips are ordinary radio buttons: keyboard arrows, no JavaScript -->
+          <fieldset class="form__group form__group--chips">
+            <legend class="form__legend">Жанр</legend>
+            <div class="chips">
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="" checked> Усі</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="classic"> Класика</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="sci-fi"> Фантастика</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="fantasy"> Фентезі</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="poetry"> Поезія</label>
+              <label class="chip"><input class="chip__input" type="radio" name="genre" value="programming"> Програмування</label>
+            </div>
+          </fieldset>
+          <fieldset class="form__group form__group--chips">
+            <legend class="form__legend">Стан</legend>
+            <div class="chips">
+              <label class="chip"><input class="chip__input" type="radio" name="status" value="all" checked> Усі</label>
+              <label class="chip"><input class="chip__input" type="radio" name="status" value="read"> Прочитані</label>
+              <label class="chip"><input class="chip__input" type="radio" name="status" value="unread"> Непрочитані</label>
+            </div>
+          </fieldset>
+          <p class="form__actions">
+            <button type="submit" class="button button--primary">Застосувати</button>
+            <button type="reset" class="button button--secondary">Скинути</button>
+          </p>
+        </form>
+      </search>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Книги</h2>
+      <p class="catalog__count" id="catalog-count">У каталозі <data value="8">8</data> книг.</p>
+
+      <ul class="catalog__list" id="book-list">
+        <li>
+          <article class="book-card" id="book-1984" aria-labelledby="book-1984-title" data-genre="sci-fi" data-read="true">
+            <h3 class="book-card__title" id="book-1984-title"><a href="details.html?id=1984">1984</a></h3>
+            <img class="book-card__cover" src="images/covers/1984-320.jpg"
+                 srcset="images/covers/1984-320.jpg 320w, images/covers/1984-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «1984» Джорджа Орвелла" title="«1984», Джордж Орвелл"
+                 fetchpriority="high">
+            <p class="book-card__author">Джордж Орвелл</p>
+            <p class="book-card__description">Антиутопія про державу, яка стежить за кожним кроком громадян і переписує минуле. Звідси вирази «Старший брат» і «новомова».</p>
+            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
+            <div class="book-card__footer">
+              <dl class="book-card__tags">
+                <div>
+                  <dt class="visually-hidden">Жанр</dt>
+                  <dd class="book-card__genre">Фантастика</dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">Стан</dt>
+                  <dd class="book-card__status book-card__status--read">Прочитано</dd>
+                </div>
+              </dl>
+              <dl class="book-card__stats">
+                <div>
+                  <dt>Сторінок</dt>
+                  <dd class="book-card__pages"><data value="314">314</data></dd>
+                </div>
+                <div>
+                  <dt>Рік</dt>
+                  <dd class="book-card__year"><time datetime="1949">1949</time></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-dune" aria-labelledby="book-dune-title" data-genre="sci-fi" data-read="true">
+            <h3 class="book-card__title" id="book-dune-title"><a href="details.html?id=dune">Дюна</a></h3>
+            <img class="book-card__cover" src="images/covers/dune-320.jpg"
+                 srcset="images/covers/dune-320.jpg 320w, images/covers/dune-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Дюна» Френка Герберта" title="«Дюна», Френк Герберт"
+                 loading="lazy">
+            <p class="book-card__author">Френк Герберт</p>
+            <p class="book-card__description">Пустельна планета Арракіс, єдине джерело найціннішої речовини у Всесвіті, і боротьба знатних родів за владу над нею.</p>
+            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
+            <div class="book-card__footer">
+              <dl class="book-card__tags">
+                <div>
+                  <dt class="visually-hidden">Жанр</dt>
+                  <dd class="book-card__genre">Фантастика</dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">Стан</dt>
+                  <dd class="book-card__status book-card__status--read">Прочитано</dd>
+                </div>
+              </dl>
+              <dl class="book-card__stats">
+                <div>
+                  <dt>Сторінок</dt>
+                  <dd class="book-card__pages"><data value="412">412</data></dd>
+                </div>
+                <div>
+                  <dt>Рік</dt>
+                  <dd class="book-card__year"><time datetime="1965">1965</time></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-hobbit" aria-labelledby="book-hobbit-title" data-genre="fantasy" data-read="true">
+            <h3 class="book-card__title" id="book-hobbit-title"><a href="details.html?id=hobbit">Гобіт, або Туди і звідти</a></h3>
+            <img class="book-card__cover" src="images/covers/hobbit-320.jpg"
+                 srcset="images/covers/hobbit-320.jpg 320w, images/covers/hobbit-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Гобіт, або Туди і звідти» Дж. Р. Р. Толкіна" title="«Гобіт, або Туди і звідти», Дж. Р. Р. Толкін"
+                 loading="lazy">
+            <p class="book-card__author">Дж. Р. Р. Толкін</p>
+            <p class="book-card__description">Більбо Беґінс неохоче вирушає з гномами по скарб, який охороняє дракон Смауг. Передісторія «Володаря перснів».</p>
+            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
+            <div class="book-card__footer">
+              <dl class="book-card__tags">
+                <div>
+                  <dt class="visually-hidden">Жанр</dt>
+                  <dd class="book-card__genre">Фентезі</dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">Стан</dt>
+                  <dd class="book-card__status book-card__status--read">Прочитано</dd>
+                </div>
+              </dl>
+              <dl class="book-card__stats">
+                <div>
+                  <dt>Сторінок</dt>
+                  <dd class="book-card__pages"><data value="310">310</data></dd>
+                </div>
+                <div>
+                  <dt>Рік</dt>
+                  <dd class="book-card__year"><time datetime="1937">1937</time></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-harry-potter" aria-labelledby="book-harry-potter-title" data-genre="fantasy" data-read="true">
+            <h3 class="book-card__title" id="book-harry-potter-title"><a href="details.html?id=harry-potter">Гаррі Поттер і філософський камінь</a></h3>
+            <img class="book-card__cover" src="images/covers/harry-potter-320.jpg"
+                 srcset="images/covers/harry-potter-320.jpg 320w, images/covers/harry-potter-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Гаррі Поттер і філософський камінь» Дж. К. Роулінг" title="«Гаррі Поттер і філософський камінь», Дж. К. Роулінг"
+                 loading="lazy">
+            <p class="book-card__author">Дж. К. Роулінг</p>
+            <p class="book-card__description">Одинадцятирічний хлопчик дізнається, що він чарівник, і вперше їде до школи магії Гоґвортс.</p>
+            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
+            <div class="book-card__footer">
+              <dl class="book-card__tags">
+                <div>
+                  <dt class="visually-hidden">Жанр</dt>
+                  <dd class="book-card__genre">Фентезі</dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">Стан</dt>
+                  <dd class="book-card__status book-card__status--read">Прочитано</dd>
+                </div>
+              </dl>
+              <dl class="book-card__stats">
+                <div>
+                  <dt>Сторінок</dt>
+                  <dd class="book-card__pages"><data value="223">223</data></dd>
+                </div>
+                <div>
+                  <dt>Рік</dt>
+                  <dd class="book-card__year"><time datetime="1997">1997</time></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-great-gatsby" aria-labelledby="book-great-gatsby-title" data-genre="classic" data-read="false">
+            <h3 class="book-card__title" id="book-great-gatsby-title"><a href="details.html?id=great-gatsby">Великий Гетсбі</a></h3>
+            <img class="book-card__cover" src="images/covers/great-gatsby-320.jpg"
+                 srcset="images/covers/great-gatsby-320.jpg 320w, images/covers/great-gatsby-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Великий Гетсбі» Ф. Скотта Фіцджеральда" title="«Великий Гетсбі», Ф. Скотт Фіцджеральд"
+                 loading="lazy">
+            <p class="book-card__author">Ф. Скотт Фіцджеральд</p>
+            <p class="book-card__description">Нью-Йорк 1920-х: таємничий мільйонер Джей Гетсбі влаштовує розкішні вечірки, щоб повернути жінку зі свого минулого.</p>
+            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
+            <div class="book-card__footer">
+              <dl class="book-card__tags">
+                <div>
+                  <dt class="visually-hidden">Жанр</dt>
+                  <dd class="book-card__genre">Класика</dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">Стан</dt>
+                  <dd class="book-card__status book-card__status--unread">Не прочитано</dd>
+                </div>
+              </dl>
+              <dl class="book-card__stats">
+                <div>
+                  <dt>Сторінок</dt>
+                  <dd class="book-card__pages"><data value="218">218</data></dd>
+                </div>
+                <div>
+                  <dt>Рік</dt>
+                  <dd class="book-card__year"><time datetime="1925">1925</time></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-kobzar" aria-labelledby="book-kobzar-title" data-genre="poetry" data-read="false">
+            <h3 class="book-card__title" id="book-kobzar-title"><a href="details.html?id=kobzar">Кобзар</a></h3>
+            <img class="book-card__cover" src="images/covers/kobzar-320.jpg"
+                 srcset="images/covers/kobzar-320.jpg 320w, images/covers/kobzar-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Кобзар» Тараса Шевченка" title="«Кобзар», Тарас Шевченко"
+                 loading="lazy">
+            <p class="book-card__author">Тарас Шевченко</p>
+            <p class="book-card__description">Перша збірка поезій Шевченка, вісім творів. Згодом назва «Кобзар» перейшла на всі збірки його віршів.</p>
+            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
+            <div class="book-card__footer">
+              <dl class="book-card__tags">
+                <div>
+                  <dt class="visually-hidden">Жанр</dt>
+                  <dd class="book-card__genre">Поезія</dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">Стан</dt>
+                  <dd class="book-card__status book-card__status--unread">Не прочитано</dd>
+                </div>
+              </dl>
+              <dl class="book-card__stats">
+                <div>
+                  <dt>Сторінок</dt>
+                  <dd class="book-card__pages"><data value="114">114</data></dd>
+                </div>
+                <div>
+                  <dt>Рік</dt>
+                  <dd class="book-card__year"><time datetime="1840">1840</time></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-clean-code" aria-labelledby="book-clean-code-title" data-genre="programming" data-read="true">
+            <h3 class="book-card__title" id="book-clean-code-title"><a href="details.html?id=clean-code">Чистий код</a></h3>
+            <img class="book-card__cover" src="images/covers/clean-code-320.jpg"
+                 srcset="images/covers/clean-code-320.jpg 320w, images/covers/clean-code-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Чистий код» Роберта Мартіна" title="«Чистий код», Роберт Мартін"
+                 loading="lazy">
+            <p class="book-card__author">Роберт Мартін</p>
+            <p class="book-card__description">Як називати змінні, ділити код на короткі функції та писати так, щоб код було легко читати й змінювати іншим.</p>
+            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
+            <div class="book-card__footer">
+              <dl class="book-card__tags">
+                <div>
+                  <dt class="visually-hidden">Жанр</dt>
+                  <dd class="book-card__genre">Програмування</dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">Стан</dt>
+                  <dd class="book-card__status book-card__status--read">Прочитано</dd>
+                </div>
+              </dl>
+              <dl class="book-card__stats">
+                <div>
+                  <dt>Сторінок</dt>
+                  <dd class="book-card__pages"><data value="464">464</data></dd>
+                </div>
+                <div>
+                  <dt>Рік</dt>
+                  <dd class="book-card__year"><time datetime="2008">2008</time></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="book-card" id="book-pragmatic-programmer" aria-labelledby="book-pragmatic-programmer-title" data-genre="programming" data-read="false">
+            <h3 class="book-card__title" id="book-pragmatic-programmer-title"><a href="details.html?id=pragmatic-programmer">Прагматичний програміст</a></h3>
+            <img class="book-card__cover" src="images/covers/pragmatic-programmer-320.jpg"
+                 srcset="images/covers/pragmatic-programmer-320.jpg 320w, images/covers/pragmatic-programmer-640.jpg 640w"
+                 sizes="(min-width: 40em) 160px, 45vw" width="160" height="240"
+                 alt="Обкладинка книги «Прагматичний програміст» Ендрю Ганта і Девіда Томаса" title="«Прагматичний програміст», Ендрю Гант і Девід Томас"
+                 loading="lazy">
+            <p class="book-card__author">Ендрю Гант, Девід Томас</p>
+            <p class="book-card__description">Поради про ремесло розробника: відповідальність за код, принцип DRY, автоматизація рутини та постійне навчання.</p>
+            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
+            <div class="book-card__footer">
+              <dl class="book-card__tags">
+                <div>
+                  <dt class="visually-hidden">Жанр</dt>
+                  <dd class="book-card__genre">Програмування</dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">Стан</dt>
+                  <dd class="book-card__status book-card__status--unread">Не прочитано</dd>
+                </div>
+              </dl>
+              <dl class="book-card__stats">
+                <div>
+                  <dt>Сторінок</dt>
+                  <dd class="book-card__pages"><data value="352">352</data></dd>
+                </div>
+                <div>
+                  <dt>Рік</dt>
+                  <dd class="book-card__year"><time datetime="1999">1999</time></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <aside class="quote" aria-labelledby="quote-heading">
+    <h2 id="quote-heading">Цитата</h2>
+    <figure class="quote__figure">
+      <blockquote class="quote__text">
+        <p>Хто багато читає, той багато знає.</p>
+      </blockquote>
+      <figcaption class="quote__source">Українське прислів'я</figcaption>
+    </figure>
+  </aside>
+
+  <!-- Shared footer: identical on every page except aria-current -->
+  <footer class="site-footer">
+    <p class="site-footer__about">Моя бібліотека — навчальний проєкт з дисципліни «Клієнтські технології вебпрограмування».</p>
+    <nav class="site-footer__nav" aria-label="Посилання в підвалі">
+      <ul>
+        <li><a href="index.html" aria-current="page">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+        <li><a href="admin.html">Адміністрування</a></li>
+      </ul>
+    </nav>
+    <address class="site-footer__address">
+      Автор: Олексій Євтушенко, група ІНЗ-41с.
+      GitHub: <a href="https://github.com/isnastish">github.com/isnastish</a>
+    </address>
+    <p class="site-footer__copyright"><small>© <time datetime="2026">2026</time> Олексій Євтушенко</small></p>
+  </footer>
+</body>
+</html>
