@@ -1399,7 +1399,7 @@
   }
 
   /* The link after a form does not touch its border */
-  :is(section, article) + .back-link {
+  :is(section, article, .form) + .back-link {
     margin-block-start: var(--space-l);
   }
 
