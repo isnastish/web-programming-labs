@@ -55,6 +55,13 @@ export function hasShownError(field) {
   return getErrorTarget(field).getAttribute('aria-invalid') === 'true';
 }
 
+// [{ field, message }] for the errors that are on the page now
+function getShownErrors(form) {
+  return getFields(form)
+    .filter(hasShownError)
+    .map((field) => ({ field, message: getErrorElement(field)?.textContent ?? '' }));
+}
+
 export function showFieldError(field, message) {
   const element = getErrorElement(field);
   if (element !== null) {
@@ -115,4 +122,91 @@ export function renderErrorSummary(summary, errors) {
   }));
   summary.setAttribute('aria-labelledby', heading.id);
   summary.replaceChildren(heading, list);
+}
+
+const CHOICE_TYPES = ['radio', 'checkbox', 'select-one', 'file'];
+
+const isChoice = (field) => CHOICE_TYPES.includes(field.type);
+
+// Late to complain, quick to forgive: a field is first checked when the user
+// leaves it; while its error is shown, it is checked on every input.
+// dependents: { author: ['title'] } – title is checked again with author
+export function setupFormValidation(form, options) {
+  const { rules, dependents = {}, getContext, summary, onValid, onInvalid, onReset } = options;
+  // Fields checked at least once: the others are not to be complained about yet
+  const checkedNames = new Set();
+
+  // Without JavaScript this line does not run and the browser checks the form
+  form.noValidate = true;
+
+  function update(field) {
+    checkedNames.add(field.name);
+    updateField(field, rules, getContext());
+  }
+
+  function updateDependents(field, isNeeded) {
+    (dependents[field.name] ?? [])
+      .map((name) => form.elements[name])
+      .filter(isNeeded)
+      .forEach(update);
+  }
+
+  // Corrected fields disappear from the summary
+  function refreshSummary() {
+    if (!summary.hidden) {
+      renderErrorSummary(summary, getShownErrors(form));
+    }
+  }
+
+  form.addEventListener('focusout', (event) => {
+    const field = event.target;
+    // An error that appears during a click would move the button away from the
+    // pointer; the buttons check or reset the whole form themselves
+    const isButtonNext = event.relatedTarget?.closest('button')?.form === form;
+    if (!getFields(form).includes(field) || isChoice(field) || isButtonNext) {
+      return;
+    }
+    update(field);
+    updateDependents(field, (dependent) => checkedNames.has(dependent.name));
+    refreshSummary();
+  });
+
+  form.addEventListener('input', (event) => {
+    const field = event.target;
+    if (!isChoice(field) && hasShownError(field)) {
+      update(field);
+    }
+    updateDependents(field, hasShownError);
+    refreshSummary();
+  });
+
+  form.addEventListener('change', (event) => {
+    if (isChoice(event.target)) {
+      update(event.target);
+      refreshSummary();
+    }
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const errors = validateForm(form, rules, getContext());
+    getFields(form).forEach((field) => checkedNames.add(field.name));
+    renderErrorSummary(summary, errors);
+    if (errors.length > 0) {
+      onInvalid?.();
+      summary.focus();
+    } else {
+      onValid(new FormData(form));
+    }
+  });
+
+  form.addEventListener('reset', (event) => {
+    for (const field of getFields(form)) {
+      field.setCustomValidity('');
+      clearFieldError(field);
+    }
+    checkedNames.clear();
+    renderErrorSummary(summary, []);
+    onReset?.(event);
+  });
 }
