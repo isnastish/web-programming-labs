@@ -1,8 +1,9 @@
 import { buildDetailsUrl, formatDate, formatGenre, formatNumber, formatReadStatus } from './format.js';
+import { createHighlightedText } from './highlight.js';
 
 // Builds one catalog item from book data and returns it without inserting.
-// Data goes only through textContent, attributes and properties.
-export function createCard(book, template, isFavorite = false) {
+// Data goes only through text nodes, attributes and properties.
+export function createCard(book, template, { query = '', isFavorite = false } = {}) {
   const fragment = template.content.cloneNode(true);
   const card = fragment.querySelector('.book-card');
   const titleId = `book-${book.id}-title`;
@@ -17,14 +18,15 @@ export function createCard(book, template, isFavorite = false) {
   title.id = titleId;
   const link = title.querySelector('a');
   link.href = buildDetailsUrl(book.id, template.baseURI);
-  link.textContent = book.title;
+  link.replaceChildren(...createHighlightedText(book.title, query));
 
   const cover = card.querySelector('.book-card__cover');
   cover.alt = book.imageAlt;
   cover.srcset = `${book.cover} 320w, ${book.coverLarge} 640w`;
   cover.src = book.cover;
 
-  card.querySelector('.book-card__author').textContent = book.author;
+  card.querySelector('.book-card__author')
+    .replaceChildren(...createHighlightedText(book.author, query));
   card.querySelector('.book-card__genre').textContent = formatGenre(book.genre);
 
   const status = card.querySelector('.book-card__status');

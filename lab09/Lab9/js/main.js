@@ -25,7 +25,12 @@ let state = DEFAULT_STATE;
 function updatePage(nextState) {
   state = nextState;
   const found = applyFilters(books, state);
-  renderCatalog(list, found, template, favorites);
+  renderCatalog(list, found, template, {
+    state,
+    total: books.length,
+    favorites,
+    formId: form.id,
+  });
   renderStats(stats, found);
   catalogCount.textContent = formatFoundCount(found.length, books.length);
 }

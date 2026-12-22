@@ -1,19 +1,58 @@
 import { createCard } from './card.js';
+import { formatGenre, formatStatusFilter } from './format.js';
 
-export function createEmptyState(message = 'Нічого не знайдено') {
+export function createEmptyState(message) {
   const item = document.createElement('li');
   item.className = 'catalog__empty';
-  item.textContent = message;
+  const text = document.createElement('p');
+  text.textContent = message;
+  item.append(text);
   return item;
 }
 
-// Replaces the whole list in one call and returns the number of cards.
-export function renderCatalog(list, books, template, favorites) {
-  if (books.length === 0) {
-    list.replaceChildren(createEmptyState());
-    return 0;
+// Names the conditions, for example: запит «кава», жанр «Детектив»
+export function describeFilters(state) {
+  const parts = [];
+  const query = state.query.trim();
+  if (query !== '') {
+    parts.push(`запит «${query}»`);
   }
-  const cards = books.map((book) => createCard(book, template, favorites.has(book.id)));
-  list.replaceChildren(...cards);
-  return cards.length;
+  parts.push(state.genre === 'all' ? 'усі жанри' : `жанр «${formatGenre(state.genre)}»`);
+  if (state.status !== 'all') {
+    parts.push(`стан «${formatStatusFilter(state.status)}»`);
+  }
+  return parts.join(', ');
+}
+
+// type="reset" with the form attribute resets the filter form from outside it
+function createResetButton(formId) {
+  const button = document.createElement('button');
+  button.type = 'reset';
+  button.setAttribute('form', formId);
+  button.className = 'button button--secondary';
+  button.textContent = 'Скинути фільтри';
+  return button;
+}
+
+export function createNothingFound(state, formId) {
+  const item = createEmptyState(`Нічого не знайдено: ${describeFilters(state)}.`);
+  item.append(createResetButton(formId));
+  return item;
+}
+
+// Replaces the whole list in one call. total is the size of the whole catalog:
+// it tells "no books at all" from "no books for these filters".
+export function renderCatalog(list, books, template, { state, total, favorites, formId }) {
+  if (total === 0) {
+    list.replaceChildren(createEmptyState('У каталозі ще немає книг.'));
+    return;
+  }
+  if (books.length === 0) {
+    list.replaceChildren(createNothingFound(state, formId));
+    return;
+  }
+  list.replaceChildren(...books.map((book) => createCard(book, template, {
+    query: state.query,
+    isFavorite: favorites.has(book.id),
+  })));
 }

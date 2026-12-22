@@ -21,6 +21,10 @@ const GENRE_LABELS = {
 
 export const GENRES = Object.keys(GENRE_LABELS);
 
+const STATUS_FILTER_LABELS = { all: 'Усі', read: 'Прочитані', unread: 'Непрочитані' };
+
+export const STATUS_FILTERS = Object.keys(STATUS_FILTER_LABELS);
+
 const BOOK_FORMS = { one: 'книга', few: 'книги', many: 'книг', other: 'книги' };
 
 export function formatNumber(value) {
@@ -49,6 +53,10 @@ export function formatFoundCount(found, total) {
 
 export function formatGenre(genre) {
   return GENRE_LABELS[genre] ?? genre;
+}
+
+export function formatStatusFilter(status) {
+  return STATUS_FILTER_LABELS[status] ?? status;
 }
 
 export function formatReadStatus(isRead) {
