@@ -2,11 +2,11 @@
 import { requireElement } from './dom.js';
 import { setupFormValidation } from './form-validation.js';
 import { REVIEW_RULES } from './validators.js';
-const form = requireElement('#review-form');
-const status = requireElement('#review-status');
+const form = requireElement('#review-form', HTMLFormElement);
+const status = requireElement('#review-status', HTMLParagraphElement);
 setupFormValidation(form, {
     rules: REVIEW_RULES,
-    summary: requireElement('#review-form-summary'),
+    summary: requireElement('#review-form-summary', HTMLElement),
     getContext: () => ({}),
     onValid: () => {
         // reset() clears the old status too, so the new text comes after it

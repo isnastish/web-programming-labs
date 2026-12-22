@@ -1,8 +1,9 @@
-// Finds a required element and fails loudly if the markup does not have it.
-export function requireElement(selector, root = document) {
+// Finds a required element and checks its class while the page is running.
+// instanceof is false for null too, so one check covers both cases.
+export function requireElement(selector, type, root = document) {
     const element = root.querySelector(selector);
-    if (element === null) {
-        throw new Error(`Required element not found: ${selector}`);
+    if (!(element instanceof type)) {
+        throw new Error(`Не знайдено елемент ${selector} потрібного типу`);
     }
     return element;
 }

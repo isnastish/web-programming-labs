@@ -4,10 +4,10 @@ import { books } from './data.js';
 import { renderDetails, renderNotFound, showReview, updateBackLinks, updateBreadcrumbs } from './details.js';
 import { requireElement } from './dom.js';
 const SITE_NAME = 'Моя бібліотека';
-const container = requireElement('#book-root');
-const template = requireElement('#book-details-template');
-const breadcrumbs = requireElement('.breadcrumbs');
-const review = requireElement('#review');
+const container = requireElement('#book-root', HTMLElement);
+const template = requireElement('#book-details-template', HTMLTemplateElement);
+const breadcrumbs = requireElement('.breadcrumbs', HTMLElement);
+const review = requireElement('#review', HTMLElement);
 // The id comes from the visitor, so it is only compared with known ids
 const id = new URLSearchParams(window.location.search).get('id');
 const result = lookupItem(books, id);

@@ -2,7 +2,7 @@ import { normalize } from './collection.js';
 
 // Returns strings and a <mark> element for replaceChildren().
 // Data never becomes markup: strings are inserted as text nodes.
-export function createHighlightedText(text, query) {
+export function createHighlightedText(text: string, query: string): (string | HTMLElement)[] {
   const needle = normalize(query);
   const index = text.toLocaleLowerCase('uk-UA').indexOf(needle);
   if (needle === '' || index === -1) {

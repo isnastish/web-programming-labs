@@ -18,12 +18,12 @@ import { DEFAULT_STATE } from './types/filter-state.js';
 
 const SEARCH_DELAY_MS = 250;
 
-const form = requireElement('#filters-form');
-const list = requireElement('#book-list');
-const template = requireElement('#book-card-template');
-const stats = requireElement('#catalog-stats');
-const catalogCount = requireElement('#catalog-count');
-const favoritesCount = requireElement('#favorites-count');
+const form = requireElement('#filters-form', HTMLFormElement);
+const list = requireElement('#book-list', HTMLUListElement);
+const template = requireElement('#book-card-template', HTMLTemplateElement);
+const stats = requireElement('#catalog-stats', HTMLDListElement);
+const catalogCount = requireElement('#catalog-count', HTMLParagraphElement);
+const favoritesCount = requireElement('#favorites-count', HTMLParagraphElement);
 
 const favorites = new Set();
 let state = parseFilterState(window.location.search);

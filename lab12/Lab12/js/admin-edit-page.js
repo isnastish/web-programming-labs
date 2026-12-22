@@ -9,25 +9,25 @@ import { toIsoDate } from './format.js';
 import { renderPreview } from './preview.js';
 import { BOOK_DEPENDENTS, BOOK_RULES } from './validators.js';
 const SITE_NAME = 'Моя бібліотека';
-const root = requireElement('#edit-root');
-const breadcrumb = requireElement('.breadcrumbs [aria-current="page"]');
+const root = requireElement('#edit-root', HTMLElement);
+const breadcrumb = requireElement('.breadcrumbs [aria-current="page"]', HTMLElement);
 function setPageTitle(text) {
     document.title = `${text} – ${SITE_NAME}`;
     breadcrumb.textContent = text;
 }
 function showBook(book) {
-    const form = requireElement('#book-edit-form');
-    const preview = requireElement('#book-edit-form-preview');
-    const template = requireElement('#book-card-template');
+    const form = requireElement('#book-edit-form', HTMLFormElement);
+    const preview = requireElement('#book-edit-form-preview', HTMLElement);
+    const template = requireElement('#book-card-template', HTMLTemplateElement);
     const title = `Редагування: ${book.title}`;
     setPageTitle(title);
-    requireElement('h1', root).textContent = title;
-    requireElement('[data-current-cover]').textContent = book.cover.split('/').at(-1);
+    requireElement('h1', HTMLHeadingElement, root).textContent = title;
+    requireElement('[data-current-cover]', HTMLElement).textContent = book.cover.split('/').at(-1);
     fillForm(form, book);
     setupFormValidation(form, {
         rules: BOOK_RULES,
         dependents: BOOK_DEPENDENTS,
-        summary: requireElement('#book-edit-form-summary'),
+        summary: requireElement('#book-edit-form-summary', HTMLElement),
         getContext: () => ({ items: books, currentId: book.id, today: toIsoDate(new Date()) }),
         onValid: (formData) => {
             const item = formDataToItem(formData, formData.get('id'));

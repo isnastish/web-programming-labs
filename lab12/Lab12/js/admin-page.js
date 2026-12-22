@@ -6,16 +6,16 @@ import { setupFormValidation } from './form-validation.js';
 import { toIsoDate } from './format.js';
 import { renderPreview } from './preview.js';
 import { BOOK_DEPENDENTS, BOOK_RULES } from './validators.js';
-const form = requireElement('#book-form');
-const preview = requireElement('#book-form-preview');
-const template = requireElement('#book-card-template');
+const form = requireElement('#book-form', HTMLFormElement);
+const preview = requireElement('#book-form-preview', HTMLElement);
+const template = requireElement('#book-card-template', HTMLTemplateElement);
 function hidePreview() {
     preview.hidden = true;
 }
 setupFormValidation(form, {
     rules: BOOK_RULES,
     dependents: BOOK_DEPENDENTS,
-    summary: requireElement('#book-form-summary'),
+    summary: requireElement('#book-form-summary', HTMLElement),
     getContext: () => ({ items: books, currentId: null, today: toIsoDate(new Date()) }),
     // The catalog itself does not change: the new book is only shown
     onValid: (formData) => {
