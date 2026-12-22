@@ -11,5 +11,6 @@
 | 4 | Вебформи та елементи керування | [lab04/Lab4](lab04/Lab4/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab04/Lab4/) |
 | 5 | Розробка стилів відображення CSS | [lab05/Lab5](lab05/Lab5/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab05/Lab5/) |
 | 6 | Компонування елементів інтерфейсу засобами Flexbox | [lab06/Lab6](lab06/Lab6/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab06/Lab6/) |
+| 7 | Компонування сторінок засобами CSS Grid | [lab07/Lab7](lab07/Lab7/) | [відкрити](https://isnastish.github.io/web-programming-labs/lab07/Lab7/) |
 
 Лабораторна робота № 1 виконана в окремому репозиторії `web_programming`, усі наступні — тут, кожна у своїй папці `labNN/LabN/`.
