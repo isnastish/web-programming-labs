@@ -1,0 +1,1457 @@
+/* ==========================================================================
+   Моя бібліотека — main stylesheet
+   One file for every page. Rules live in cascade layers, so a later layer
+   wins over an earlier one regardless of selector specificity.
+   No id selectors, no !important, no style attributes in the markup.
+   ========================================================================== */
+
+@layer reset, base, components, utilities;
+
+/* ==========================================================================
+   Layer: reset
+   Predictable box model and form controls; no visual decisions here.
+   ========================================================================== */
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  img,
+  video {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* Form controls do not inherit the page font by default */
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+/* ==========================================================================
+   Layer: base
+   Design tokens and document-level typography.
+   ========================================================================== */
+
+@layer base {
+  /* --- Design tokens (light theme) -------------------------------------- */
+  :root {
+    color-scheme: light dark;
+
+    /* Colours: warm paper palette */
+    --color-bg: #f6f0e4;            /* page background, old paper */
+    --color-surface: #fffdf8;       /* cards, header, footer, form panels */
+    --color-text: #2a2119;          /* main text, headings */
+    --color-text-muted: #5c4f42;    /* hints, captions, secondary data */
+    --color-accent: #8f3a1c;        /* links, primary button, current page, numbers */
+    --color-accent-hover: #6f2b13;  /* accent on hover */
+    --color-on-accent: #fffdf8;     /* text on an accent background */
+    --color-border: #8c7b68;        /* card, field and table borders (3:1 or more) */
+    --color-focus: #1d5fb0;         /* keyboard focus ring */
+    --color-error: #b02a1f;         /* invalid field border and marker */
+    --color-success: #2e6a3a;       /* "read" status */
+    --color-row: #f1e8d6;           /* striped table rows, hover backgrounds */
+
+    /* Genre badges: background and text for each genre */
+    --genre-classic-bg: #f3e2c4;
+    --genre-classic-text: #6b3f0c;
+    --genre-sci-fi-bg: #dce8f4;
+    --genre-sci-fi-text: #1b4670;
+    --genre-fantasy-bg: #e9e0f5;
+    --genre-fantasy-text: #4a3474;
+    --genre-poetry-bg: #f5dde8;
+    --genre-poetry-text: #74193f;
+    --genre-programming-bg: #dcedd8;
+    --genre-programming-text: #285628;
+
+    /* Fonts: serif headings for the book theme, system sans for text */
+    --font-heading: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-size-s: 0.875rem;
+    --font-size-m: 1rem;
+    --font-size-l: 1.25rem;
+    --line-height: 1.6;
+
+    /* Spacing scale */
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2.5rem;
+
+    /* Radii and shadows */
+    --radius-s: 0.25rem;
+    --radius-m: 0.5rem;
+    --radius-l: 0.75rem;
+    --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgb(42 33 25 / 0.08), 0 4px 14px rgb(42 33 25 / 0.08);
+
+    /* Sizes */
+    --measure: 65ch;                /* readable line length */
+    --page-width: 60rem;            /* content column */
+  }
+
+  /* --- Dark theme: the same tokens, new values; component rules unchanged - */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #1b1713;           /* warm near-black, like a reading lamp at night */
+      --color-surface: #26211b;
+      --color-text: #eee6d8;
+      --color-text-muted: #bcae9b;
+      --color-accent: #f0a47c;
+      --color-accent-hover: #f6c3a5;
+      --color-on-accent: #1b1713;
+      --color-border: #8e806f;
+      --color-focus: #8ab8ff;
+      --color-error: #ff8f84;
+      --color-success: #8fd19a;
+      --color-row: #2e2821;
+
+      --genre-classic-bg: #3d2f1c;
+      --genre-classic-text: #f2d3a2;
+      --genre-sci-fi-bg: #1e3247;
+      --genre-sci-fi-text: #b9d6f2;
+      --genre-fantasy-bg: #33284a;
+      --genre-fantasy-text: #d8c9f2;
+      --genre-poetry-bg: #46202f;
+      --genre-poetry-text: #f3c0d4;
+      --genre-programming-bg: #22381f;
+      --genre-programming-text: #bfe3b8;
+
+      --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.35);
+    }
+  }
+
+  /* --- Document typography ---------------------------------------------- */
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-m);
+    line-height: var(--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin-block: var(--space-l) var(--space-s);
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    text-wrap: balance;
+    /* A long word ("Адміністрування") is hyphenated or broken on a 320px
+       screen instead of pushing the page sideways */
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  h1 {
+    margin-block-start: 0;
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: var(--font-size-l);
+  }
+
+  p,
+  ul,
+  ol,
+  dl,
+  figure,
+  blockquote,
+  table {
+    margin-block: 0 var(--space-m);
+  }
+
+  figure,
+  blockquote {
+    margin-inline: 0;
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 1.5em;
+  }
+
+  li + li {
+    margin-block-start: var(--space-xs);
+  }
+
+  ::marker {
+    color: var(--color-accent);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin-inline-start: 0;
+  }
+
+  small {
+    font-size: var(--font-size-s);
+  }
+
+  code {
+    padding-inline: 0.3em;
+    border-radius: var(--radius-s);
+    background-color: var(--color-row);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* --- Links ------------------------------------------------------------- */
+  a {
+    color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    color: var(--color-accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Visible keyboard focus everywhere; the outline is replaced, never removed */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* --- Tables (striping and alignment live in the data-table component) -- */
+  table {
+    border-collapse: collapse;
+  }
+
+  caption {
+    padding-block: var(--space-s);
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding: var(--space-s) var(--space-m);
+    text-align: start;
+    vertical-align: top;
+  }
+}
+
+/* ==========================================================================
+   Layer: components
+   BEM blocks. Every selector is a class (plus attributes or pseudo-classes
+   for states that the markup already describes).
+   Layout of blocks into rows and grids comes in labs 6-7 (Flexbox, Grid).
+   ========================================================================== */
+
+@layer components {
+  /* --- Skip link: hidden until it receives keyboard focus ---------------- */
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-s);
+    inset-inline-start: var(--space-s);
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius-m);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* --- Page column -------------------------------------------------------- */
+  .page {
+    inline-size: 100%;
+    max-inline-size: var(--page-width);
+    margin-inline: auto;
+    padding: var(--space-xl) var(--space-m);
+  }
+
+  .page__intro {
+    max-inline-size: var(--measure);
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+  }
+
+  /* Text pages: limit the line length of running text */
+  .page--text :is(p, li, figcaption, address) {
+    max-inline-size: var(--measure);
+  }
+
+  /* A very long word breaks instead of widening the page */
+  .prose p {
+    max-inline-size: var(--measure);
+    overflow-wrap: break-word;
+  }
+
+  /* --- Site header -------------------------------------------------------- */
+  .site-header {
+    padding-block: var(--space-m);
+    padding-inline: max(var(--space-m), calc((100% - var(--page-width)) / 2 + var(--space-m)));
+    border-block-end: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .site-header__logo {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .site-header__logo a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header__logo a::before {
+    content: "❦ ";
+    color: var(--color-accent);
+  }
+
+  .site-header__tagline {
+    margin-block: var(--space-xs) 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  /* --- Main navigation: the current page is taken from aria-current ------ */
+  .site-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a {
+    display: inline-block;
+    padding: 0.4em 1em;
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-nav a:hover {
+    border-color: var(--color-border);
+    background-color: var(--color-row);
+  }
+
+  /* "page" on the page itself, "true" on a book page inside the catalog */
+  .site-nav a:is([aria-current="page"], [aria-current="true"]) {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* --- Buttons: primary (submit) and secondary (reset, other) ------------- */
+  .button {
+    display: inline-block;
+    padding: 0.55em 1.25em;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button--primary {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .button--primary:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+  }
+
+  .button--secondary {
+    background-color: transparent;
+    color: var(--color-accent);
+  }
+
+  .button--secondary:hover {
+    background-color: var(--color-row);
+    color: var(--color-accent-hover);
+  }
+
+  .button:focus-visible {
+    outline-offset: 3px;
+  }
+
+  /* --- Back link and breadcrumbs ------------------------------------------ */
+  .back-link a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .back-link a:hover {
+    text-decoration: underline;
+  }
+
+  .breadcrumbs ol {
+    margin: 0 0 var(--space-m);
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-size-s);
+  }
+
+  /* Separator comes from CSS, not from a character in the markup */
+  .breadcrumbs li + li::before {
+    content: "›";
+    margin-inline-end: 0.5em;
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumbs [aria-current="page"] {
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  /* --- "On this page" box --------------------------------------------------- */
+  .page-toc {
+    margin-block-end: var(--space-l);
+    padding: var(--space-m) var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .page-toc__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  .page-toc ul {
+    margin: 0;
+  }
+
+  /* --- Catalog ---------------------------------------------------------------- */
+  .catalog__count {
+    color: var(--color-text-muted);
+  }
+
+  .catalog__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* --- Genre colours: each genre sets the badge tokens for its block ------- */
+  [data-genre="classic"] {
+    --badge-bg: var(--genre-classic-bg);
+    --badge-text: var(--genre-classic-text);
+  }
+
+  [data-genre="sci-fi"] {
+    --badge-bg: var(--genre-sci-fi-bg);
+    --badge-text: var(--genre-sci-fi-text);
+  }
+
+  [data-genre="fantasy"] {
+    --badge-bg: var(--genre-fantasy-bg);
+    --badge-text: var(--genre-fantasy-text);
+  }
+
+  [data-genre="poetry"] {
+    --badge-bg: var(--genre-poetry-bg);
+    --badge-text: var(--genre-poetry-text);
+  }
+
+  [data-genre="programming"] {
+    --badge-bg: var(--genre-programming-bg);
+    --badge-text: var(--genre-programming-text);
+  }
+
+  /* --- Book card -------------------------------------------------------------- */
+  .book-card {
+    padding: var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .book-card__title {
+    margin: 0;
+    font-size: 1.375rem;
+  }
+
+  .book-card__title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .book-card__title a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .book-card__cover {
+    inline-size: 100%;
+    max-inline-size: 15rem;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-card);
+  }
+
+  .book-card__author {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  /* Footer lists: the term is a small muted label, the value has no indent */
+  .book-card__footer dl {
+    margin: 0;
+  }
+
+  .book-card__footer dd {
+    margin: 0;
+  }
+
+  .book-card__stats dt {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+    font-weight: 400;
+  }
+
+  .book-card__stats {
+    padding-block-start: var(--space-s);
+    border-block-start: 1px dashed var(--color-border);
+  }
+
+  .book-card__genre {
+    padding: 0.15em 0.7em;
+    border-radius: var(--radius-pill);
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    font-size: var(--font-size-s);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Numbers stand out: accent colour, bold, digits of equal width */
+  .book-card__pages,
+  .book-card__year {
+    color: var(--color-accent);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .book-card__description {
+    max-inline-size: var(--measure);
+    margin: 0;
+  }
+
+  /* --- Read status: a symbol and the word, never colour alone -------------- */
+  .book-card__status,
+  .status {
+    font-weight: 600;
+  }
+
+  .book-card__status--read,
+  .status--read {
+    color: var(--color-success);
+  }
+
+  .book-card__status--read::before,
+  .status--read::before {
+    content: "✓ ";
+  }
+
+  .book-card__status--unread {
+    color: var(--color-text-muted);
+  }
+
+  .book-card__status--unread::before {
+    content: "○ ";
+  }
+
+  /* A card of an unread book looks different: dashed border, no shadow,
+     muted cover. :has() lets the card react to its status inside. */
+  .book-card:has(.book-card__status--unread) {
+    border-style: dashed;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .book-card:has(.book-card__status--unread) .book-card__cover {
+    filter: grayscale(0.7);
+    opacity: 0.85;
+  }
+
+  /* --- Quote aside on the catalog page --------------------------------------- */
+  .quote {
+    inline-size: 100%;
+    max-inline-size: var(--page-width);
+    margin-inline: auto;
+    padding: 0 var(--space-m) var(--space-l);
+  }
+
+  .quote__text {
+    margin-block-end: var(--space-xs);
+    padding-inline-start: var(--space-m);
+    border-inline-start: 4px solid var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-l);
+    font-style: italic;
+  }
+
+  .quote__text p {
+    margin: 0;
+  }
+
+  .quote__source {
+    color: var(--color-text-muted);
+  }
+
+  .quote__source::before {
+    content: "— ";
+  }
+
+  /* --- Book details page --------------------------------------------------------- */
+  .book-details__author {
+    margin-block-start: calc(-1 * var(--space-xs));
+    color: var(--color-text-muted);
+    font-size: var(--font-size-l);
+  }
+
+  .book-details__figure img {
+    inline-size: 100%;
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-card);
+  }
+
+  .book-details__figure figcaption,
+  .book-details__source {
+    max-inline-size: var(--measure);
+    margin-block-start: var(--space-s);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  /* --- Definition list: each term/value pair is a separate row --------------- */
+  .meta-list {
+    max-inline-size: 36rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .meta-list > div {
+    padding: var(--space-s) var(--space-l);
+  }
+
+  .meta-list > div + div {
+    border-block-start: 1px dashed var(--color-border);
+  }
+
+  .meta-list dt {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .meta-list dd {
+    font-weight: 600;
+  }
+
+  /* --- Data table --------------------------------------------------------------- */
+  .data-table {
+    inline-size: 100%;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .data-table caption {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .data-table thead th {
+    border-block-end: 2px solid var(--color-text);
+    background-color: var(--color-row);
+    font-weight: 700;
+  }
+
+  .data-table tbody tr:nth-child(even) {
+    background-color: var(--color-row);
+  }
+
+  .data-table tbody th {
+    font-weight: 600;
+  }
+
+  .data-table__num {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  /* A table wider than the screen scrolls inside its box; tabindex="0" in the
+     markup lets keyboard users scroll it with the arrow keys. position:
+     relative keeps the visually hidden link text inside the scrolling box. */
+  .table-scroll {
+    position: relative;
+    margin-block-end: var(--space-m);
+    overflow-x: auto;
+  }
+
+  .table-scroll > .data-table {
+    margin-block-end: 0;
+  }
+
+  /* --- Video and disclosures (about page) ----------------------------------- */
+  .video__player {
+    display: block;
+    border-radius: var(--radius-m);
+    background-color: #000;
+  }
+
+  .video__caption {
+    margin-block-start: var(--space-s);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  .disclosure {
+    max-inline-size: 48rem;
+    margin-block-end: var(--space-s);
+    padding-inline: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .disclosure__summary {
+    padding-block: var(--space-s);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Own marker instead of the triangle: plus when closed, minus when open */
+  .disclosure__summary::marker {
+    content: "+  ";
+    font-weight: 700;
+  }
+
+  .disclosure[open] > .disclosure__summary::marker {
+    content: "−  ";
+  }
+
+  .disclosure[open] > .disclosure__summary {
+    border-block-end: 1px dashed var(--color-border);
+  }
+
+  .disclosure > p {
+    margin-block: var(--space-s) var(--space-m);
+  }
+
+  /* --- Author block (about page) ------------------------------------------------ */
+  .author__avatar {
+    display: block;
+    margin-block-end: var(--space-m);
+    border: 3px solid var(--color-surface);
+    border-radius: 50%;
+    box-shadow: var(--shadow-card);
+  }
+
+  .author__contacts {
+    font-style: normal;
+  }
+
+  /* --- Review section on the book page ------------------------------------------ */
+  .review {
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  /* --- Site footer ----------------------------------------------------------------- */
+  .site-footer {
+    padding-block: var(--space-l);
+    padding-inline: max(var(--space-m), calc((100% - var(--page-width)) / 2 + var(--space-m)));
+    border-block-start: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  .site-footer__nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__nav a[aria-current="page"] {
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+  }
+
+  .site-footer__address {
+    font-style: normal;
+  }
+}
+
+/* ==========================================================================
+   Layer: components (continued) — forms
+   Admin add/edit forms, the visitor review form and the catalog filters.
+   ========================================================================== */
+
+@layer components {
+  .form {
+    max-inline-size: 36rem;
+    padding: var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* --- Field row: label above the control --------------------------------- */
+  .form__field {
+    margin-block: 0 var(--space-m);
+  }
+
+  /* A field followed by its hint keeps them close together */
+  .form__field:has(+ .form__hint) {
+    margin-block-end: var(--space-xs);
+  }
+
+  .form__field > label {
+    display: block;
+    margin-block-end: var(--space-xs);
+    font-weight: 600;
+  }
+
+  /* Text-like controls: same width, visible border (3:1 against the panel) */
+  .form__field > :is(input, select, textarea) {
+    display: block;
+    inline-size: 100%;
+    padding: 0.5em 0.75em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .form__field > textarea {
+    resize: vertical;
+  }
+
+  .form__field > :is(input, select, textarea):hover {
+    border-color: var(--color-text);
+  }
+
+  /* Hint linked with aria-describedby: muted and smaller */
+  .form__hint {
+    margin-block: 0 var(--space-m);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  /* --- Groups ---------------------------------------------------------------- */
+  .form__group {
+    margin: 0 0 var(--space-l);
+    padding: var(--space-s) var(--space-l) var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+  }
+
+  .form__legend {
+    padding-inline: var(--space-xs);
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .form__check {
+    margin-block: 0 var(--space-s);
+  }
+
+  /* Checkboxes and radios take the accent colour */
+  .form :is([type="checkbox"], [type="radio"]) {
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+
+  .form__actions {
+    margin-block: var(--space-l) 0;
+  }
+
+  /* --- Invalid value after the user has interacted with the field -----------
+     Border colour changes AND gets thicker (inset shadow), and the label gets a
+     warning sign, so the error is not shown by colour alone. */
+  .form__field > :user-invalid {
+    border-color: var(--color-error);
+    box-shadow: inset 0 0 0 1px var(--color-error);
+  }
+
+  .form__field:has(> :user-invalid) > label::before,
+  .form__check:has(:user-invalid) label::before,
+  .form__group--options:has(:user-invalid) > .form__legend::before {
+    content: "⚠ ";
+    color: var(--color-error);
+  }
+
+  .form__field:has(> :user-invalid) + .form__hint {
+    color: var(--color-error);
+  }
+
+  /* --- Catalog filters: a lighter panel ------------------------------------- */
+  .form--filters {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Layer: components (continued) — Flexbox layout (lab 6)
+   One-dimensional layout of the components. Space between items always comes
+   from gap; an auto margin is used only to push an item to the end of an axis.
+   The visual order always follows the markup: no order, no *-reverse.
+   ========================================================================== */
+
+@layer components {
+  /* In flex lists gap sets the spacing, so the base "li + li" margin is reset;
+     otherwise every item but the first would sit lower in a row */
+  :is(.site-nav, .breadcrumbs, .site-footer__nav, .page-toc, .catalog__list) li {
+    margin-block-start: 0;
+  }
+
+  /* --- Site header: brand, navigation, search pushed to the end, login ---- */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  .site-header__brand {
+    flex: 0 1 16rem;
+    min-inline-size: 0;
+  }
+
+  /* The auto margin takes all free space of the row, so the search and the
+     login button move to its end */
+  .site-header__search {
+    flex: 0 1 17rem;
+    margin-inline-start: auto;
+  }
+
+  .site-header__login {
+    flex: none;
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  /* Search form: label on its own line, the field takes the rest of the row */
+  .header-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-s);
+  }
+
+  .header-search__label {
+    flex-basis: 100%;
+    font-size: var(--font-size-s);
+    font-weight: 600;
+  }
+
+  .header-search__input {
+    flex: 1 1 8rem;
+    min-inline-size: 0;
+    padding: 0.5em 1em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .header-search .button {
+    flex: none;
+  }
+
+  /* --- Breadcrumbs: the separator is inside its item, so they wrap together */
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) 0.5em;
+  }
+
+  .breadcrumbs li {
+    display: flex;
+    align-items: baseline;
+  }
+
+  /* --- Site footer: blocks spread along the row, copyright on its own row -- */
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-m) var(--space-xl);
+  }
+
+  .site-footer__about {
+    flex: 1 1 16rem;
+  }
+
+  .site-footer__address {
+    flex: 1 1 14rem;
+  }
+
+  .site-footer__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-m);
+  }
+
+  .site-footer__copyright {
+    flex-basis: 100%;
+  }
+
+  /* --- Catalog filters: query and sort share a row, chip groups below ----- */
+  .form--filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-m) var(--space-l);
+    max-inline-size: none;
+  }
+
+  .form--filters > :is(.form__field, .form__group, .form__actions) {
+    margin: 0;
+  }
+
+  /* The query field gets twice as much of the free space as the sort field */
+  .form__field--query {
+    flex: 2 1 16rem;
+  }
+
+  .form__field--sort {
+    flex: 1 1 12rem;
+  }
+
+  /* A chip group is as wide as its chips; groups that do not fit wrap */
+  .form__group--chips {
+    flex: 1 1 auto;
+  }
+
+  .form--filters > .form__actions {
+    flex-basis: 100%;
+  }
+
+  /* --- Chips: radio buttons that look like pills --------------------------- */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35em 1em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* The radio is hidden visually but stays focusable and in the accessibility
+     tree; display: none would remove it from both. It covers the whole chip. */
+  .chip > .chip__input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    border-color: var(--color-text);
+    background-color: var(--color-row);
+  }
+
+  /* Selected: filled with the accent AND marked with a tick, not colour alone */
+  .chip:has(.chip__input:checked) {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .chip:has(.chip__input:checked)::before {
+    content: "✓";
+    margin-inline-end: 0.4em;
+  }
+
+  .chip:has(.chip__input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* A long title wraps inside the card instead of widening it */
+  .book-card__title {
+    overflow-wrap: anywhere;
+  }
+
+  .book-card__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  /* Genre badge and read status in one row, centred on the cross axis */
+  .book-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-s);
+  }
+
+  /* Pages at the start, year at the end; labels and numbers on one baseline */
+  .book-card__stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-m);
+  }
+
+  .book-card__stats > div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+  }
+
+  /* "On this page": title and links in one row that wraps */
+  .page-toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-l);
+  }
+
+  .page-toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+
+  /* --- Forms: radio rows, checkbox alignment, actions in table cells ------- */
+  /* A box and its text are centred on the cross axis, whatever the font */
+  .form__group--options label,
+  .form__check label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding-block: var(--space-xs);
+  }
+
+  /* Links inside one table cell; the table itself keeps display: table */
+  .table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    margin: 0;
+  }
+
+  /* --- Form buttons: main and secondary action side by side, wrap if narrow */
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+}
+
+/* ==========================================================================
+   Layer: components (continued) — CSS Grid layout (lab 7)
+   Two-dimensional layout: page frame, catalog, book page, form fields.
+   No media queries: auto-fill, auto-fit, minmax() and min() choose the number
+   of columns. The visual order always follows the markup.
+   ========================================================================== */
+
+@layer components {
+  /* --- Page frame: the 1fr row pushes the footer to the window bottom ------ */
+  /* minmax(0, 1fr) lets the column be narrower than its longest content */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    min-block-size: 100dvh;
+  }
+
+  /* The catalog page also has a quote between the main content and the footer */
+  .layout:has(> .quote) {
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "quote"
+      "footer";
+  }
+
+  .layout > .site-header {
+    grid-area: header;
+  }
+
+  .layout > .page {
+    grid-area: main;
+  }
+
+  .layout > .quote {
+    grid-area: quote;
+  }
+
+  .layout > .site-footer {
+    grid-area: footer;
+  }
+
+  /* --- Catalog: as many columns of at least 16rem as fit ------------------- */
+  /* auto-fill keeps empty columns, so a few cards do not stretch; min(100%, …)
+     prevents overflow when the list itself is narrower than 16rem */
+  .catalog__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-l);
+  }
+
+  /* Empty state ("nothing found"): the whole width of the grid */
+  .catalog__empty {
+    grid-column: 1 / -1;
+    padding: var(--space-xl) var(--space-m);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-l);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  /* --- Card: subgrid on two levels ------------------------------------------ */
+  /* Five rows: title, cover, author, description, footer. A subgrid passes its
+     tracks only to direct children, so the list item takes the rows of the
+     catalog first and then hands them over to the card inside it. */
+  .catalog__item,
+  .book-card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-s);
+  }
+
+  .book-card__cover {
+    justify-self: center;
+  }
+
+  /* --- Book page: cover and characteristics share a row ------------------- */
+  /* Two columns while each gets at least 20rem, otherwise one under another */
+  .book-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-l) var(--space-xl);
+    align-items: start;
+  }
+
+  /* Everything takes the whole width except the cover and characteristics.
+     1 / -1 stays correct with one column, span 2 would add a second one. */
+  .book-details > :not(.book-details__figure, .book-details__characteristics) {
+    grid-column: 1 / -1;
+  }
+
+  /* gap sets the distance between the parts, so their own margins are reset */
+  .book-details > *,
+  .book-details__characteristics > :is(h2, .meta-list) {
+    margin-block: 0;
+  }
+
+  /* The author stands right under the title */
+  .book-details > .book-details__author {
+    margin-block-start: calc(-1 * var(--space-m));
+  }
+
+  .book-details__figure {
+    max-inline-size: 22rem;
+  }
+
+  .book-details__characteristics {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  /* Terms in the first column, values in the second. Each pair is a subgrid,
+     so all pairs share the two columns of the list. */
+  .meta-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-m);
+  }
+
+  .meta-list > div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+
+  .meta-list :is(dt, dd) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  /* --- Forms: a grid of fields -------------------------------------------- */
+  .form--grid {
+    max-inline-size: none;
+  }
+
+  /* The form and every fieldset are separate grids; the legend stays the
+     heading of its group and does not take a cell */
+  .form--grid,
+  .form--grid > .form__group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-m) var(--space-l);
+    align-items: start;
+  }
+
+  /* A fieldset is not narrower than its content by default; 0 lets it shrink */
+  .form--grid > .form__group {
+    min-inline-size: 0;
+  }
+
+  .form--grid :is(.form__field, .form__hint, .form__check),
+  .form--grid > :is(.form__group, .form__actions) {
+    margin-block: 0;
+  }
+
+  /* A field and its hint share one cell */
+  .form__cell {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  /* Whole-width items: groups, multi-line fields, checkboxes, buttons */
+  .form--grid > :is(.form__group, .form__actions),
+  .form--grid :is(.form__cell--wide, .form__check) {
+    grid-column: 1 / -1;
+  }
+
+  /* Rating: equal narrow columns for the radios */
+  .form--grid > .form__group--options {
+    grid-template-columns: repeat(auto-fill, 3.5rem);
+    gap: var(--space-xs) var(--space-s);
+  }
+
+  /* The link after a form does not touch its border */
+  :is(section, article) + .back-link {
+    margin-block-start: var(--space-l);
+  }
+
+  /* --- Pseudo-classes and pseudo-elements on grid items --------------------- */
+  /* Every second term/value pair is shaded, so a row is easy to follow */
+  .meta-list > div:nth-child(even) {
+    background-color: var(--color-row);
+  }
+
+  /* The only book left after filtering stands in the middle of the list */
+  .catalog__item:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: 20rem;
+  }
+
+  /* Genre strip on the top edge of a card. ::before of a grid container is a
+     grid item: without position: absolute it takes the first row and moves
+     the title, cover and the other parts one row down. */
+  .book-card {
+    position: relative;
+  }
+
+  .book-card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: var(--space-l);
+    block-size: 0.375rem;
+    border-end-start-radius: var(--radius-m);
+    border-end-end-radius: var(--radius-m);
+    background-color: var(--badge-text);
+  }
+}
+
+/* ==========================================================================
+   Layer: utilities
+   Single-purpose helpers that must win over components.
+   ========================================================================== */
+
+@layer utilities {
+  /* Hidden on screen, still read by screen readers (card labels "Жанр", "Стан") */
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+    white-space: nowrap;
+  }
+}
