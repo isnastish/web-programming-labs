@@ -3,7 +3,9 @@
 // values of other fields and limits from the field attributes.
 import { normalize } from './collection.js';
 import { formatSymbolCount, normalizeText } from './format.js';
-const isSameText = (a, b) => normalize(normalizeText(a)) === normalize(normalizeText(b));
+function isSameText(a, b) {
+    return normalize(normalizeText(a)) === normalize(normalizeText(b));
+}
 // minlength counts spaces and ignores values set by a script; this rule does not
 export function validateTrimmedLength(value, context) {
     if (value === '') {
@@ -19,9 +21,14 @@ export function validateTrimmedLength(value, context) {
 }
 // Depends on two fields: the same title by another author is allowed
 export function validateTitleUnique(value, context) {
+    const { author } = context.values;
+    // A form value may also be a file or be missing
+    if (typeof author !== 'string') {
+        return '';
+    }
     const isDuplicate = context.items.some((item) => item.id !== context.currentId
         && isSameText(item.title, value)
-        && isSameText(item.author, context.values.author ?? ''));
+        && isSameText(item.author, author));
     return isDuplicate ? 'Книга цього автора з такою назвою вже є в каталозі' : '';
 }
 // ISBN-13: digits multiplied by 1, 3, 1, 3… must add up to a multiple of 10
@@ -54,7 +61,7 @@ export function validateFileType(value, context) {
         ? ''
         : `Оберіть файл одного з типів: ${extensions.join(', ')}`;
 }
-// Keys are the name attributes from docs/model.md
+// satisfies checks that every key is a field of the model
 export const BOOK_RULES = {
     title: [validateTrimmedLength, validateTitleUnique],
     author: [validateTrimmedLength],
@@ -64,7 +71,9 @@ export const BOOK_RULES = {
     cover: [validateFileType],
 };
 // When the key field changes, the listed fields are checked again
-export const BOOK_DEPENDENTS = { author: ['title'] };
+export const BOOK_DEPENDENTS = {
+    author: ['title'],
+};
 export const REVIEW_RULES = {
     comment: [validateTrimmedLength],
 };
