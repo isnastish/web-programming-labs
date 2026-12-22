@@ -73,6 +73,12 @@
     --genre-poetry-text: #74193f;
     --genre-programming-bg: #dcedd8;
     --genre-programming-text: #285628;
+    --genre-modern-bg: #d5ebe8;
+    --genre-modern-text: #17514a;
+    --genre-detective-bg: #e5e1da;
+    --genre-detective-text: #403a33;
+    --color-mark: #ffd75e;          /* found text in the catalog */
+    --color-on-mark: #2a2119;
 
     /* Fonts: serif headings for the book theme, system sans for text */
     --font-heading: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -128,6 +134,12 @@
       --genre-poetry-text: #f3c0d4;
       --genre-programming-bg: #22381f;
       --genre-programming-text: #bfe3b8;
+      --genre-modern-bg: #17393a;
+      --genre-modern-text: #b0e0da;
+      --genre-detective-bg: #3a352e;
+      --genre-detective-text: #ded6c9;
+      --color-mark: #f2c14e;
+      --color-on-mark: #1b1713;
 
       --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.35);
     }
@@ -486,6 +498,16 @@
   [data-genre="programming"] {
     --badge-bg: var(--genre-programming-bg);
     --badge-text: var(--genre-programming-text);
+  }
+
+  [data-genre="modern"] {
+    --badge-bg: var(--genre-modern-bg);
+    --badge-text: var(--genre-modern-text);
+  }
+
+  [data-genre="detective"] {
+    --badge-bg: var(--genre-detective-bg);
+    --badge-text: var(--genre-detective-text);
   }
 
   /* --- Book card -------------------------------------------------------------- */

@@ -10,11 +10,15 @@ const pluralRules = new Intl.PluralRules(LOCALE);
 
 const GENRE_LABELS = {
   classic: 'Класика',
+  modern: 'Сучасна проза',
   'sci-fi': 'Фантастика',
   fantasy: 'Фентезі',
   poetry: 'Поезія',
+  detective: 'Детектив',
   programming: 'Програмування',
 };
+
+export const GENRES = Object.keys(GENRE_LABELS);
 
 const BOOK_FORMS = { one: 'книга', few: 'книги', many: 'книг', other: 'книги' };
 

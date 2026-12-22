@@ -10,7 +10,7 @@
 | `title` | назва | рядок | `input type="text"` | `required`, `minlength="1"`, `maxlength="120"` |
 | `author` | автор | рядок | `input type="text"` + `datalist` наявних авторів | `required`, `minlength="2"`, `maxlength="100"` |
 | `isbn` | ISBN одного з видань | рядок | `input type="text"` | `required`, `pattern="97[89](-?[0-9]){10}"`: 13 цифр, починається з 978 або 979, дефіси необов'язкові |
-| `genre` | жанр | рядок з переліку: `classic`, `sci-fi`, `fantasy`, `poetry`, `programming` | `select` з порожнім першим пунктом | `required` |
+| `genre` | жанр | рядок з переліку: `classic`, `modern`, `sci-fi`, `fantasy`, `poetry`, `detective`, `programming` | `select` з порожнім першим пунктом | `required` |
 | `year` | рік першого видання | ціле число | `input type="number"` | `required`, `min="1450"`, `max="2026"`, `step="1"` |
 | `pages` | кількість сторінок | ціле число | `input type="number"` | `required`, `min="1"`, `max="5000"`, `step="1"` |
 | `addedAt` | дата додавання до каталогу | дата `YYYY-MM-DD` | `input type="date"` | `required`, `min="2024-01-01"`, `max="2026-12-31"` |

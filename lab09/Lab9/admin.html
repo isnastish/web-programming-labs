@@ -43,7 +43,7 @@
 
     <section id="books" aria-labelledby="books-heading">
       <h2 id="books-heading">Книги в каталозі</h2>
-      <p>На цьому етапі посилання «Відкрити» ведуть на сторінку книги «1984», а «Редагувати» — на форму, заповнену її даними.</p>
+      <p>Посилання «Відкрити» веде на сторінку книги. «Редагувати» поки що завжди відкриває форму з даними книги «1984».</p>
       <!-- A wide table scrolls inside this box, not the whole page -->
       <div class="table-scroll" role="region" aria-labelledby="books-table-caption" tabindex="0">
         <table class="data-table">
@@ -163,6 +163,58 @@
                 </p>
               </td>
             </tr>
+            <tr>
+              <th scope="row">Євангелія від Ісуса Христа</th>
+              <td>Сучасна проза</td>
+              <td class="data-table__num"><data value="1991">1991</data></td>
+              <td class="data-table__num"><data value="445">445</data></td>
+              <td>Не прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=gospel-jesus-christ">Відкрити<span class="visually-hidden"> «Євангелія від Ісуса Христа»</span></a>
+                  <a href="admin-edit.html?id=gospel-jesus-christ">Редагувати<span class="visually-hidden"> «Євангелія від Ісуса Христа»</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Інтернат</th>
+              <td>Сучасна проза</td>
+              <td class="data-table__num"><data value="2017">2017</data></td>
+              <td class="data-table__num"><data value="336">336</data></td>
+              <td>Не прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=internat">Відкрити<span class="visually-hidden"> «Інтернат»</span></a>
+                  <a href="admin-edit.html?id=internat">Редагувати<span class="visually-hidden"> «Інтернат»</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Їсти, молитися, кохати</th>
+              <td>Сучасна проза</td>
+              <td class="data-table__num"><data value="2006">2006</data></td>
+              <td class="data-table__num"><data value="352">352</data></td>
+              <td>Не прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=eat-pray-love">Відкрити<span class="visually-hidden"> «Їсти, молитися, кохати»</span></a>
+                  <a href="admin-edit.html?id=eat-pray-love">Редагувати<span class="visually-hidden"> «Їсти, молитися, кохати»</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Ґудзик</th>
+              <td>Сучасна проза</td>
+              <td class="data-table__num"><data value="2005">2005</data></td>
+              <td class="data-table__num"><data value="220">220</data></td>
+              <td>Не прочитано</td>
+              <td>
+                <p class="table-actions">
+                  <a href="details.html?id=gudzyk">Відкрити<span class="visually-hidden"> «Ґудзик»</span></a>
+                  <a href="admin-edit.html?id=gudzyk">Редагувати<span class="visually-hidden"> «Ґудзик»</span></a>
+                </p>
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -193,6 +245,10 @@
           <option value="Тарас Шевченко"></option>
           <option value="Роберт Мартін"></option>
           <option value="Ендрю Гант, Девід Томас"></option>
+          <option value="Жозе Сарамаго"></option>
+          <option value="Сергій Жадан"></option>
+          <option value="Елізабет Гілберт"></option>
+          <option value="Ірен Роздобудько"></option>
           </datalist>
           <div class="form__cell">
             <p class="form__field">
@@ -206,9 +262,11 @@
             <select id="book-form-genre" name="genre" required>
               <option value="">Оберіть жанр</option>
             <option value="classic">Класика</option>
+            <option value="modern">Сучасна проза</option>
             <option value="sci-fi">Фантастика</option>
             <option value="fantasy">Фентезі</option>
             <option value="poetry">Поезія</option>
+            <option value="detective">Детектив</option>
             <option value="programming">Програмування</option>
             </select>
           </p>
