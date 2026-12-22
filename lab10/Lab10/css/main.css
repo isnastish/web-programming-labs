@@ -942,20 +942,26 @@
 
   /* --- Invalid value after the user has interacted with the field -----------
      Border colour changes AND gets thicker (inset shadow), and the label gets a
-     warning sign, so the error is not shown by colour alone. */
-  .form__field > :user-invalid {
+     warning sign, so the error is not shown by colour alone.
+     :user-invalid works without JavaScript. With it the script sets novalidate
+     and aria-invalid, so the look and the error text appear together. */
+  .form:not([novalidate]) .form__field > :user-invalid,
+  .form__field > [aria-invalid="true"] {
     border-color: var(--color-error);
     box-shadow: inset 0 0 0 1px var(--color-error);
   }
 
-  .form__field:has(> :user-invalid) > label::before,
-  .form__check:has(:user-invalid) label::before,
-  .form__group--options:has(:user-invalid) > .form__legend::before {
+  .form:not([novalidate]) .form__field:has(> :user-invalid) > label::before,
+  .form:not([novalidate]) .form__check:has(:user-invalid) label::before,
+  .form:not([novalidate]) .form__group--options:has(:user-invalid) > .form__legend::before,
+  .form__field:has(> [aria-invalid="true"]) > label::before,
+  .form__check:has([aria-invalid="true"]) label::before,
+  .form__group--options[aria-invalid="true"] > .form__legend::before {
     content: "⚠ ";
     color: var(--color-error);
   }
 
-  .form__field:has(> :user-invalid) + .form__hint {
+  .form:not([novalidate]) .form__field:has(> :user-invalid) + .form__hint {
     color: var(--color-error);
   }
 
@@ -1567,6 +1573,86 @@
 
   .catalog__empty .button {
     margin-block-start: var(--space-s);
+  }
+}
+
+/* ==========================================================================
+   Layer: components (continued) — form validation (lab 10)
+   ========================================================================== */
+
+@layer components {
+  .form__error {
+    margin: 0;
+    color: var(--color-error);
+    font-size: var(--font-size-s);
+    font-weight: 600;
+  }
+
+  /* No error: the element takes neither space nor a grid gap */
+  .form__error:empty {
+    display: none;
+  }
+
+  .form__group--options > .form__error {
+    grid-column: 1 / -1;
+  }
+
+  /* A link from the summary leaves room for the label above the field */
+  .form :is(input, select, textarea) {
+    scroll-margin-block-start: 5rem;
+  }
+
+  .form-summary {
+    margin-block-end: var(--space-l);
+    padding: var(--space-m) var(--space-l);
+    border: 2px solid var(--color-error);
+    border-inline-start-width: 0.5rem;
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .form-summary > h3 {
+    margin-block-start: 0;
+  }
+
+  .form-summary > ul {
+    margin-block-end: 0;
+  }
+
+  .form-summary a {
+    color: var(--color-error);
+  }
+
+  :is(.form-summary, .preview):focus {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* --- Result of a successful submit --------------------------------------- */
+  .preview {
+    margin-block-start: var(--space-l);
+  }
+
+  .preview__json {
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-s);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .form__status:not(:empty) {
+    margin-block: var(--space-m) 0;
+    padding: var(--space-m) var(--space-l);
+    border: 1px solid var(--color-success);
+    border-inline-start-width: 0.5rem;
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+    color: var(--color-success);
+    font-weight: 600;
   }
 }
 

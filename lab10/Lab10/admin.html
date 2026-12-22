@@ -222,6 +222,8 @@
 
     <section id="add-book" aria-labelledby="add-book-heading">
       <h2 id="add-book-heading">Додати книгу</h2>
+      <!-- Filled by js/form-validation.js after a failed submit; tabindex lets the script focus it -->
+      <div class="form-summary" id="book-form-summary" role="group" tabindex="-1" hidden></div>
       <form class="form form--grid" id="book-form" method="get" autocomplete="off">
         <fieldset class="form__group">
           <legend class="form__legend">Основні дані</legend>

@@ -50,6 +50,8 @@
 
     <section id="edit-book" aria-labelledby="edit-book-heading">
       <h2 id="edit-book-heading">Дані книги</h2>
+      <!-- Filled by js/form-validation.js after a failed submit; tabindex lets the script focus it -->
+      <div class="form-summary" id="book-edit-form-summary" role="group" tabindex="-1" hidden></div>
       <form class="form form--grid" id="book-edit-form" method="get" autocomplete="off">
         <input type="hidden" name="id" value="1984">
         <fieldset class="form__group">

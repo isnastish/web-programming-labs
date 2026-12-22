@@ -110,6 +110,8 @@
     <section class="review" id="review" aria-labelledby="review-heading" hidden>
       <h2 id="review-heading">Відгук</h2>
       <p>Розкажіть, якою для вас була книга «<span data-book-title></span>». Форма надсилається методом GET, тож відповіді видно в адресному рядку.</p>
+      <!-- Filled by js/form-validation.js after a failed submit; tabindex lets the script focus it -->
+      <div class="form-summary" id="review-form-summary" role="group" tabindex="-1" hidden></div>
       <form class="form form--grid" id="review-form" method="get">
         <input type="hidden" name="bookId" value="">
         <div class="form__cell">
