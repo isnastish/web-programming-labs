@@ -8,6 +8,7 @@
   <meta name="author" content="Євтушенко Олексій">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body class="layout">
   <a class="skip-link" href="#main">Перейти до змісту</a>
@@ -85,290 +86,51 @@
 
     <section class="catalog" id="catalog" aria-labelledby="catalog-heading">
       <h2 id="catalog-heading">Книги</h2>
-      <p class="catalog__count" id="catalog-count">У каталозі <data value="8">8</data> книг.</p>
+      <p class="catalog__count" id="catalog-count"></p>
+      <noscript>
+        <p class="notice">Каталог будує JavaScript. Увімкніть його в налаштуваннях браузера, щоб побачити книги.</p>
+      </noscript>
 
-      <ul class="catalog__list" id="book-list">
+      <!-- Filled by js/main.js -->
+      <ul class="catalog__list" id="book-list"></ul>
+
+      <!-- One card without data: js/card.js clones it for every book -->
+      <template id="book-card-template">
         <li class="catalog__item">
-          <article class="book-card" id="book-1984" aria-labelledby="book-1984-title" data-genre="sci-fi" data-read="true">
-            <h3 class="book-card__title" id="book-1984-title"><a href="details.html?id=1984">1984</a></h3>
-            <img class="book-card__cover" src="images/covers/1984-320.jpg"
-                 srcset="images/covers/1984-320.jpg 320w, images/covers/1984-640.jpg 640w"
-                 sizes="240px" width="160" height="240"
-                 alt="Обкладинка книги «1984» Джорджа Орвелла" title="«1984», Джордж Орвелл"
-                 fetchpriority="high">
-            <p class="book-card__author">Джордж Орвелл</p>
-            <p class="book-card__description">Антиутопія про державу, яка стежить за кожним кроком громадян і переписує минуле. Звідси вирази «Старший брат» і «новомова».</p>
-            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
+          <article class="book-card">
+            <h3 class="book-card__title"><a href="details.html"></a></h3>
+            <img class="book-card__cover" src="data:," sizes="240px" width="160" height="240" alt="" loading="lazy">
+            <p class="book-card__author"></p>
+            <!-- Keeps its grid row even while the description is hidden -->
+            <div class="book-card__text">
+              <p class="book-card__description"></p>
+            </div>
             <div class="book-card__footer">
               <dl class="book-card__tags">
                 <div>
                   <dt class="visually-hidden">Жанр</dt>
-                  <dd class="book-card__genre">Фантастика</dd>
+                  <dd class="book-card__genre"></dd>
                 </div>
                 <div>
                   <dt class="visually-hidden">Стан</dt>
-                  <dd class="book-card__status book-card__status--read">Прочитано</dd>
+                  <dd class="book-card__status"></dd>
                 </div>
               </dl>
               <dl class="book-card__stats">
                 <div>
                   <dt>Сторінок</dt>
-                  <dd class="book-card__pages"><data value="314">314</data></dd>
+                  <dd class="book-card__pages"><data value=""></data></dd>
                 </div>
                 <div>
                   <dt>Рік</dt>
-                  <dd class="book-card__year"><time datetime="1949">1949</time></dd>
+                  <dd class="book-card__year"><time datetime="2026"></time></dd>
                 </div>
               </dl>
+              <p class="book-card__added">Додано <time datetime="2026-01-01"></time></p>
             </div>
           </article>
         </li>
-        <li class="catalog__item">
-          <article class="book-card" id="book-dune" aria-labelledby="book-dune-title" data-genre="sci-fi" data-read="true">
-            <h3 class="book-card__title" id="book-dune-title"><a href="details.html?id=dune">Дюна</a></h3>
-            <img class="book-card__cover" src="images/covers/dune-320.jpg"
-                 srcset="images/covers/dune-320.jpg 320w, images/covers/dune-640.jpg 640w"
-                 sizes="240px" width="160" height="240"
-                 alt="Обкладинка книги «Дюна» Френка Герберта" title="«Дюна», Френк Герберт"
-                 loading="lazy">
-            <p class="book-card__author">Френк Герберт</p>
-            <p class="book-card__description">Пустельна планета Арракіс, єдине джерело найціннішої речовини у Всесвіті, і боротьба знатних родів за владу над нею.</p>
-            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
-            <div class="book-card__footer">
-              <dl class="book-card__tags">
-                <div>
-                  <dt class="visually-hidden">Жанр</dt>
-                  <dd class="book-card__genre">Фантастика</dd>
-                </div>
-                <div>
-                  <dt class="visually-hidden">Стан</dt>
-                  <dd class="book-card__status book-card__status--read">Прочитано</dd>
-                </div>
-              </dl>
-              <dl class="book-card__stats">
-                <div>
-                  <dt>Сторінок</dt>
-                  <dd class="book-card__pages"><data value="412">412</data></dd>
-                </div>
-                <div>
-                  <dt>Рік</dt>
-                  <dd class="book-card__year"><time datetime="1965">1965</time></dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="book-card" id="book-hobbit" aria-labelledby="book-hobbit-title" data-genre="fantasy" data-read="true">
-            <h3 class="book-card__title" id="book-hobbit-title"><a href="details.html?id=hobbit">Гобіт, або Туди і звідти</a></h3>
-            <img class="book-card__cover" src="images/covers/hobbit-320.jpg"
-                 srcset="images/covers/hobbit-320.jpg 320w, images/covers/hobbit-640.jpg 640w"
-                 sizes="240px" width="160" height="240"
-                 alt="Обкладинка книги «Гобіт, або Туди і звідти» Дж. Р. Р. Толкіна" title="«Гобіт, або Туди і звідти», Дж. Р. Р. Толкін"
-                 loading="lazy">
-            <p class="book-card__author">Дж. Р. Р. Толкін</p>
-            <p class="book-card__description">Більбо Беґінс неохоче вирушає з гномами по скарб, який охороняє дракон Смауг. Передісторія «Володаря перснів».</p>
-            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
-            <div class="book-card__footer">
-              <dl class="book-card__tags">
-                <div>
-                  <dt class="visually-hidden">Жанр</dt>
-                  <dd class="book-card__genre">Фентезі</dd>
-                </div>
-                <div>
-                  <dt class="visually-hidden">Стан</dt>
-                  <dd class="book-card__status book-card__status--read">Прочитано</dd>
-                </div>
-              </dl>
-              <dl class="book-card__stats">
-                <div>
-                  <dt>Сторінок</dt>
-                  <dd class="book-card__pages"><data value="310">310</data></dd>
-                </div>
-                <div>
-                  <dt>Рік</dt>
-                  <dd class="book-card__year"><time datetime="1937">1937</time></dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="book-card" id="book-harry-potter" aria-labelledby="book-harry-potter-title" data-genre="fantasy" data-read="true">
-            <h3 class="book-card__title" id="book-harry-potter-title"><a href="details.html?id=harry-potter">Гаррі Поттер і філософський камінь</a></h3>
-            <img class="book-card__cover" src="images/covers/harry-potter-320.jpg"
-                 srcset="images/covers/harry-potter-320.jpg 320w, images/covers/harry-potter-640.jpg 640w"
-                 sizes="240px" width="160" height="240"
-                 alt="Обкладинка книги «Гаррі Поттер і філософський камінь» Дж. К. Роулінг" title="«Гаррі Поттер і філософський камінь», Дж. К. Роулінг"
-                 loading="lazy">
-            <p class="book-card__author">Дж. К. Роулінг</p>
-            <p class="book-card__description">Одинадцятирічний хлопчик дізнається, що він чарівник, і вперше їде до школи магії Гоґвортс.</p>
-            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
-            <div class="book-card__footer">
-              <dl class="book-card__tags">
-                <div>
-                  <dt class="visually-hidden">Жанр</dt>
-                  <dd class="book-card__genre">Фентезі</dd>
-                </div>
-                <div>
-                  <dt class="visually-hidden">Стан</dt>
-                  <dd class="book-card__status book-card__status--read">Прочитано</dd>
-                </div>
-              </dl>
-              <dl class="book-card__stats">
-                <div>
-                  <dt>Сторінок</dt>
-                  <dd class="book-card__pages"><data value="223">223</data></dd>
-                </div>
-                <div>
-                  <dt>Рік</dt>
-                  <dd class="book-card__year"><time datetime="1997">1997</time></dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="book-card" id="book-great-gatsby" aria-labelledby="book-great-gatsby-title" data-genre="classic" data-read="false">
-            <h3 class="book-card__title" id="book-great-gatsby-title"><a href="details.html?id=great-gatsby">Великий Гетсбі</a></h3>
-            <img class="book-card__cover" src="images/covers/great-gatsby-320.jpg"
-                 srcset="images/covers/great-gatsby-320.jpg 320w, images/covers/great-gatsby-640.jpg 640w"
-                 sizes="240px" width="160" height="240"
-                 alt="Обкладинка книги «Великий Гетсбі» Ф. Скотта Фіцджеральда" title="«Великий Гетсбі», Ф. Скотт Фіцджеральд"
-                 loading="lazy">
-            <p class="book-card__author">Ф. Скотт Фіцджеральд</p>
-            <p class="book-card__description">Нью-Йорк 1920-х: таємничий мільйонер Джей Гетсбі влаштовує розкішні вечірки, щоб повернути жінку зі свого минулого.</p>
-            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
-            <div class="book-card__footer">
-              <dl class="book-card__tags">
-                <div>
-                  <dt class="visually-hidden">Жанр</dt>
-                  <dd class="book-card__genre">Класика</dd>
-                </div>
-                <div>
-                  <dt class="visually-hidden">Стан</dt>
-                  <dd class="book-card__status book-card__status--unread">Не прочитано</dd>
-                </div>
-              </dl>
-              <dl class="book-card__stats">
-                <div>
-                  <dt>Сторінок</dt>
-                  <dd class="book-card__pages"><data value="218">218</data></dd>
-                </div>
-                <div>
-                  <dt>Рік</dt>
-                  <dd class="book-card__year"><time datetime="1925">1925</time></dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="book-card" id="book-kobzar" aria-labelledby="book-kobzar-title" data-genre="poetry" data-read="false">
-            <h3 class="book-card__title" id="book-kobzar-title"><a href="details.html?id=kobzar">Кобзар</a></h3>
-            <img class="book-card__cover" src="images/covers/kobzar-320.jpg"
-                 srcset="images/covers/kobzar-320.jpg 320w, images/covers/kobzar-640.jpg 640w"
-                 sizes="240px" width="160" height="240"
-                 alt="Обкладинка книги «Кобзар» Тараса Шевченка" title="«Кобзар», Тарас Шевченко"
-                 loading="lazy">
-            <p class="book-card__author">Тарас Шевченко</p>
-            <p class="book-card__description">Перша збірка поезій Шевченка, вісім творів. Згодом назва «Кобзар» перейшла на всі збірки його віршів.</p>
-            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
-            <div class="book-card__footer">
-              <dl class="book-card__tags">
-                <div>
-                  <dt class="visually-hidden">Жанр</dt>
-                  <dd class="book-card__genre">Поезія</dd>
-                </div>
-                <div>
-                  <dt class="visually-hidden">Стан</dt>
-                  <dd class="book-card__status book-card__status--unread">Не прочитано</dd>
-                </div>
-              </dl>
-              <dl class="book-card__stats">
-                <div>
-                  <dt>Сторінок</dt>
-                  <dd class="book-card__pages"><data value="114">114</data></dd>
-                </div>
-                <div>
-                  <dt>Рік</dt>
-                  <dd class="book-card__year"><time datetime="1840">1840</time></dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="book-card" id="book-clean-code" aria-labelledby="book-clean-code-title" data-genre="programming" data-read="true">
-            <h3 class="book-card__title" id="book-clean-code-title"><a href="details.html?id=clean-code">Чистий код</a></h3>
-            <img class="book-card__cover" src="images/covers/clean-code-320.jpg"
-                 srcset="images/covers/clean-code-320.jpg 320w, images/covers/clean-code-640.jpg 640w"
-                 sizes="240px" width="160" height="240"
-                 alt="Обкладинка книги «Чистий код» Роберта Мартіна" title="«Чистий код», Роберт Мартін"
-                 loading="lazy">
-            <p class="book-card__author">Роберт Мартін</p>
-            <p class="book-card__description">Як називати змінні, ділити код на короткі функції та писати так, щоб код було легко читати й змінювати іншим.</p>
-            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
-            <div class="book-card__footer">
-              <dl class="book-card__tags">
-                <div>
-                  <dt class="visually-hidden">Жанр</dt>
-                  <dd class="book-card__genre">Програмування</dd>
-                </div>
-                <div>
-                  <dt class="visually-hidden">Стан</dt>
-                  <dd class="book-card__status book-card__status--read">Прочитано</dd>
-                </div>
-              </dl>
-              <dl class="book-card__stats">
-                <div>
-                  <dt>Сторінок</dt>
-                  <dd class="book-card__pages"><data value="464">464</data></dd>
-                </div>
-                <div>
-                  <dt>Рік</dt>
-                  <dd class="book-card__year"><time datetime="2008">2008</time></dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="book-card" id="book-pragmatic-programmer" aria-labelledby="book-pragmatic-programmer-title" data-genre="programming" data-read="false">
-            <h3 class="book-card__title" id="book-pragmatic-programmer-title"><a href="details.html?id=pragmatic-programmer">Прагматичний програміст</a></h3>
-            <img class="book-card__cover" src="images/covers/pragmatic-programmer-320.jpg"
-                 srcset="images/covers/pragmatic-programmer-320.jpg 320w, images/covers/pragmatic-programmer-640.jpg 640w"
-                 sizes="240px" width="160" height="240"
-                 alt="Обкладинка книги «Прагматичний програміст» Ендрю Ганта і Девіда Томаса" title="«Прагматичний програміст», Ендрю Гант і Девід Томас"
-                 loading="lazy">
-            <p class="book-card__author">Ендрю Гант, Девід Томас</p>
-            <p class="book-card__description">Поради про ремесло розробника: відповідальність за код, принцип DRY, автоматизація рутини та постійне навчання.</p>
-            <!-- Card footer: pushed to the bottom, so it lines up in cards of a row -->
-            <div class="book-card__footer">
-              <dl class="book-card__tags">
-                <div>
-                  <dt class="visually-hidden">Жанр</dt>
-                  <dd class="book-card__genre">Програмування</dd>
-                </div>
-                <div>
-                  <dt class="visually-hidden">Стан</dt>
-                  <dd class="book-card__status book-card__status--unread">Не прочитано</dd>
-                </div>
-              </dl>
-              <dl class="book-card__stats">
-                <div>
-                  <dt>Сторінок</dt>
-                  <dd class="book-card__pages"><data value="352">352</data></dd>
-                </div>
-                <div>
-                  <dt>Рік</dt>
-                  <dd class="book-card__year"><time datetime="1999">1999</time></dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </li>
-      </ul>
+      </template>
     </section>
   </main>
 

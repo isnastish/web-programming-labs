@@ -1437,6 +1437,26 @@
 }
 
 /* ==========================================================================
+   Layer: components (continued) — states set by JavaScript (lab 8)
+   ========================================================================== */
+
+@layer components {
+  .book-card__added {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  /* Message for visitors without JavaScript */
+  .notice {
+    padding: var(--space-m) var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+}
+
+/* ==========================================================================
    Layer: utilities
    Single-purpose helpers that must win over components.
    ========================================================================== */
@@ -1453,5 +1473,10 @@
     clip: rect(0, 0, 0, 0);
     border: 0;
     white-space: nowrap;
+  }
+
+  /* The attribute wins over any display set in the components layer */
+  [hidden] {
+    display: none;
   }
 }
